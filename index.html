@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add('js');</script>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#080808">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mousa Dar Ali — QA Engineer</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mousadarali.github.io/Mousa-Dar-Ali-QA/">
+<meta property="og:title" content="Mousa Dar Ali — QA Engineer">
+<meta property="og:description" content="QA Engineer in Amman, Jordan. Manual, API, Katalon automation and JMeter performance testing for web, iOS and Android.">
+<meta property="og:image" content="https://mousadarali.github.io/Mousa-Dar-Ali-QA/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Mousa Dar Ali, QA Engineer in Amman, Jordan. Manual, API, Katalon automation and JMeter performance testing for web, iOS and Android.">
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{ font-family:'Inter'; src:url(fonts/inter-latin.woff2) format('woff2'); font-weight:100 900; font-display:swap; }
+  @font-face{ font-family:'Manrope'; src:url(fonts/manrope-latin.woff2) format('woff2'); font-weight:200 800; font-display:swap; }
+</style>
+<style>
+  :root{
+    --bg: #080808;
+    --surface: #101115;
+    --surface-2: #17181e;
+    --border: #22232b;
+    --text: #ececf2;
+    --text-dim: #9fa1ad;
+    --text-dimmer: #868896;
+    --accent: #6db3ff;
+    --accent-soft: rgba(109,179,255,.16);
+    --accent-2: #a9d2ff;
+    --warn: #f5b942;
+    --bullet-inner: #000000;
+    --radius: 18px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  .hero-photo-glow{ background:radial-gradient(circle, rgba(109,179,255,.28), transparent 70%); }
+  .hero-photo{ box-shadow:0 30px 60px -20px rgba(0,0,0,.6), 0 0 40px -10px rgba(109,179,255,.35); }
+  .qa-console{ box-shadow:0 20px 40px -14px rgba(0,0,0,.55); }
+  .contact-box{
+    background:
+      radial-gradient(ellipse 600px 300px at 50% 0%, rgba(109,179,255,.14), transparent 70%),
+      var(--surface);
+  }
+  h1,h2,h3,h4{ font-family:'Manrope', sans-serif; font-weight:700; letter-spacing:-0.01em; }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  .mono{ font-family:'Inter', sans-serif; }
+  ::selection{ background:var(--accent); color:#ffffff; }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:6px;
+  }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .wrap{ padding:0 20px; } }
+
+  .eyebrow{
+    font-family:'Inter', sans-serif;
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:10px; height:10px; border-radius:50%;
+    background:var(--accent);
+    box-shadow: inset 0 0 0 2.5px var(--bullet-inner);
+    display:inline-block;
+    flex-shrink:0;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px;
+    background:rgba(8,8,8,.78);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  nav.scrolled{ border-color:var(--border); background:rgba(8,8,8,.94); }
+  .logo{
+    font-family:'Manrope', sans-serif;
+    font-weight:700; font-size:19px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{ color:var(--accent); }
+  .nav-links{ display:flex; gap:34px; align-items:center; }
+  .nav-links a{
+    font-size:14.5px; color:var(--text-dim);
+    transition:color .2s ease;
+  }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-cta{
+    font-size:14px; font-weight:500;
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    padding:9px 18px;
+    border-radius:99px;
+    display:flex; align-items:center; gap:8px;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .nav-cta:hover{ border-color:var(--accent); background:var(--accent-soft); }
+  .nav-right{ display:flex; align-items:center; gap:14px; }
+  .nav-toggle{ display:none; }
+  @media (max-width:800px){
+    .nav-links{ display:none; }
+    nav{ padding:16px 20px; }
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;
+    padding:140px 0 84px;
+    overflow:hidden;
+  }
+  .dot-grid{
+    position:absolute; inset:0;
+    background-image: radial-gradient(var(--border) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(ellipse 900px 500px at 20% 20%, black 10%, transparent 70%);
+    opacity:.6;
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap:50px;
+    align-items:center;
+    position:relative;
+  }
+  @media (max-width:900px){
+    .hero-grid{ grid-template-columns:1fr; }
+  }
+  .hero-text h1{
+    font-size:clamp(38px, 5.6vw, 62px);
+    line-height:1.04;
+    margin-top:18px;
+  }
+  .hero-text h1 .accent{ color:var(--accent); }
+  .hero-sub{
+    color:var(--text-dim);
+    font-size:17px;
+    max-width:540px;
+    margin-top:22px;
+  }
+  .hero-sub b{ color:#ffffff; font-weight:600; }
+  .hero-actions{ display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+  .btn{
+    font-family:'Inter', sans-serif;
+    font-weight:600; font-size:14.5px;
+    padding:14px 26px;
+    border-radius:99px;
+    display:inline-flex; align-items:center; gap:9px;
+    transition:transform .2s ease, background .2s ease, border-color .2s ease;
+    border:1px solid transparent;
+    cursor:pointer;
+  }
+  .btn-primary{ background:var(--accent); color:#ffffff; }
+  .btn-primary:hover{ transform:translateY(-2px); }
+  .btn-ghost{ background:transparent; border-color:var(--border); color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--text-dim); transform:translateY(-2px); }
+
+  .hero-photo-wrap{
+    position:relative;
+    display:flex; justify-content:center;
+  }
+  .hero-photo-glow{
+    position:absolute;
+    width:340px; height:340px;
+    background:radial-gradient(circle, rgba(109,179,255,.25), transparent 70%);
+    filter:blur(10px);
+    z-index:0;
+  }
+  @property --ring{ syntax:'<angle>'; inherits:false; initial-value:0deg; }
+  .hero-photo{
+    position:relative; z-index:1;
+    width:310px; height:310px;
+    border-radius:50%;
+    padding:4px;
+    background:conic-gradient(from var(--ring), rgba(109,179,255,.10) 0deg, rgba(109,179,255,.10) 210deg, #6db3ff 290deg, #a9d2ff 350deg, rgba(109,179,255,.10) 360deg);
+    animation: ringSpin 10s linear infinite;
+  }
+  @keyframes ringSpin{ to{ --ring:360deg; } }
+  .hero-photo img, .hero-photo video{
+    display:block; width:100%; height:100%;
+    object-fit:cover; object-position:center 22%;
+    border-radius:50%;
+    background:var(--surface);
+  }
+
+  /* signature: floating QA console */
+  .qa-console{
+    position:absolute; z-index:2;
+    bottom:-26px; left:-40px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:14px 16px;
+    width:230px;
+    box-shadow:0 20px 40px -14px rgba(16,25,43,.16);
+  }
+  @media (max-width:900px){ .qa-console{ left:0; bottom:-20px; } }
+  @media (max-width:600px){
+    .hero-photo-wrap{ flex-direction:column; align-items:center; }
+    .hero-photo{ width:260px; height:260px; }
+    .qa-console{ position:relative; left:auto; bottom:auto; margin-top:-28px; }
+  }
+  @keyframes floaty{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-8px); }
+  }
+  .qa-console-title{
+    font-family:'Inter', sans-serif;
+    font-size:11px; color:var(--text-dimmer);
+    letter-spacing:.08em; text-transform:uppercase;
+    margin-bottom:9px;
+  }
+  .qa-console-row{
+    display:flex; align-items:center; gap:8px;
+    font-family:'Inter', sans-serif;
+    font-size:12.5px;
+    color:var(--text-dim);
+    padding:4px 0;
+    opacity:0;
+    animation: rowIn .4s ease forwards;
+  }
+  .qa-console-row .check{
+    width:14px; height:14px;
+    border-radius:4px;
+    background:var(--accent-soft);
+    color:var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    font-size:9px; flex-shrink:0;
+  }
+  .qa-console-row:nth-child(2){ animation-delay:.3s; }
+  .qa-console-row:nth-child(3){ animation-delay:.6s; }
+  .qa-console-row:nth-child(4){ animation-delay:.9s; }
+  @keyframes rowIn{ to{ opacity:1; } }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding:88px 0; }
+  section:not(#contact){ border-top:1px solid var(--border); }
+  @media (max-width:640px){ section{ padding:60px 0; } }
+  .section-head{ margin-bottom:40px; }
+  .section-head h2{ font-size:clamp(28px,4vw,40px); margin-top:14px; }
+  .section-head p{ color:var(--text-dim); max-width:560px; margin-top:14px; font-size:15.5px; }
+
+  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-family:'Inter', sans-serif; font-size:13px;
+    color:var(--text-dim);
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    padding:6px 11px; border-radius:8px;
+    transition:transform .18s ease, border-color .18s ease, color .18s ease, background .18s ease;
+    cursor:default;
+  }
+  .tag:hover{
+    transform:scale(1.08);
+    border-color:var(--accent);
+    color:var(--text);
+    background:var(--accent-soft);
+  }
+  /* ---------- SKILLS ---------- */
+  .skills-grid{ column-count:2; column-gap:60px; }
+  .skills-grid > div{ break-inside:avoid; -webkit-column-break-inside:avoid; display:inline-block; width:100%; margin-bottom:34px; }
+  @media (max-width:700px){ .skills-grid{ column-count:1; } }
+  .skill-group-title{
+    font-size:13px; font-family:'Inter', sans-serif;
+    color:#ffffff; text-transform:uppercase; letter-spacing:.08em;
+    margin-bottom:14px;
+  }
+  .skill-pills{ display:flex; flex-wrap:wrap; gap:9px; }
+  .skill-pills .tag{ padding:8px 13px; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:60px; align-items:start; }
+  .about-grid-single{ grid-template-columns:1fr; }
+  .about-grid-single .about-text p{ max-width:680px; }
+  @media (max-width:860px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-text p{ color:var(--text-dim); font-size:16px; margin-bottom:16px; max-width:540px; }
+  .about-text strong{ color:#ffffff; font-weight:600; }
+  .interests{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:28px;
+  }
+  .interests h4{ font-family:'Inter', sans-serif; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dimmer); margin-bottom:20px; font-weight:500;}
+  .interest-item{
+    display:flex; align-items:center; gap:14px;
+    padding:13px 0;
+    border-bottom:1px solid var(--border);
+  }
+  .interest-item:last-child{ border-bottom:none; }
+  .interest-icon{
+    width:38px; height:38px; border-radius:10px;
+    background:var(--accent-soft);
+    color:var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .interest-item span{ font-size:15px; }
+
+  @keyframes waveDrift{
+    0%,100%{ transform:translateX(0); }
+    50%{ transform:translateX(2px); }
+  }
+  .anim-wave{ animation: waveDrift 2.6s ease-in-out infinite; transform-origin:center; }
+  .anim-wave:nth-child(4){ animation-delay:.4s; }
+
+  @keyframes ballBounce{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-3px); }
+  }
+  .anim-ball{ animation: ballBounce 1.1s ease-in-out infinite; transform-origin:center; }
+
+  @keyframes ballRally{
+    0%,100%{ transform:translateX(0); }
+    50%{ transform:translateX(7px); }
+  }
+  .anim-tennis{ animation: ballRally 1.6s ease-in-out infinite; transform-origin:center; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-box{
+    text-align:center;
+    padding:80px 40px;
+    border-radius:28px;
+    border:1px solid var(--border);
+    background:
+      radial-gradient(ellipse 600px 300px at 50% 0%, rgba(109,179,255,.08), transparent 70%),
+      var(--surface);
+    position:relative;
+    overflow:hidden;
+  }
+  .contact-box h2{ font-size:clamp(28px,4.5vw,44px); }
+  .contact-box p{ color:var(--text-dim); margin:16px auto 32px; max-width:440px; }
+  .contact-actions{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .contact-cv{ margin-top:22px; }
+  .nav-cv{ background:transparent; }
+
+  footer{
+    padding:28px 0 44px;
+    display:flex; justify-content:center; align-items:center;
+    color:var(--text-dimmer); font-size:13.5px; flex-wrap:wrap; gap:14px;
+  }
+  .icon-badge{
+    width:34px; height:34px; border-radius:50%;
+    background:var(--text);
+    color:var(--bg);
+    display:flex; align-items:center; justify-content:center;
+    transition:transform .18s ease, opacity .18s ease;
+  }
+  .icon-badge:hover{ transform:translateY(-2px); opacity:.85; }
+  .icon-badge-lg{ width:48px; height:48px; border-radius:50%; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  .js .reveal{
+    opacity:0; transform:translateY(16px);
+    transition:opacity .7s var(--ease-out), transform .7s var(--ease-out);
+    transition-delay:var(--d, 0s);
+  }
+  .js .reveal.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){
+    .js .reveal{ opacity:1; transform:none; }
+  }
+
+  /* ---------- mouse interaction ---------- */
+  .glow{ position:relative; }
+  .glow::after{ content:""; position:absolute; inset:-1px; border-radius:inherit; pointer-events:none; opacity:0; padding:1px;
+    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%), rgba(109,179,255,.55), transparent 45%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
+    transition:opacity .3s ease; }
+  .glow:hover::after{ opacity:1; }
+  .tilt{ transition:transform .35s cubic-bezier(.2,.7,.2,1), background .3s ease, border-color .3s ease; will-change:transform; }
+  .magnet{ transition:transform .25s cubic-bezier(.2,.7,.2,1), background-color .2s ease, border-color .2s ease; }
+  .skills-grid > div, .cred-item{ border:1px solid transparent; border-radius:18px; padding:18px 20px; margin-left:-20px; margin-right:-20px; }
+  .skills-grid > div:hover, .cred-item:hover{ background:var(--surface); border-color:var(--border); }
+  .cred-item{ border-bottom:1px solid var(--border); border-radius:18px; }
+  @media (max-width:640px){ .skills-grid > div, .cred-item{ margin-left:-12px; margin-right:-12px; padding:16px 12px; } }
+
+  @media (hover:none), (prefers-reduced-motion: reduce){ .tilt{ transform:none !important; } }
+
+  /* ---------- hover to white ---------- */
+  .project-body li, .cred-bullets li, .hero-sub, .project-role, .cred-sub{ transition:color .2s ease; }
+  .project-body li:hover, .cred-bullets li:hover{ color:#ffffff; }
+  .tag:hover{ color:#ffffff; }
+
+  /* ---------- skills table ---------- */
+  .skills-table{ border-top:1px solid var(--border); }
+  .sk-row{ display:grid; grid-template-columns:220px 150px 1fr; gap:24px; align-items:start; padding:22px 14px; border-bottom:1px solid var(--border);
+    border-radius:14px; transition:background .2s ease; }
+  .sk-row:hover{ background:var(--surface); }
+  .sk-name{ font-weight:600; font-size:17px; color:var(--text); display:flex; align-items:baseline; gap:8px; }
+  .sk-name small{ font-family:'Inter', sans-serif; font-size:12px; font-weight:400; color:var(--text-dimmer); }
+  .sk-tool{ font-family:'Inter', sans-serif; font-size:13px; color:var(--text-dim); padding-top:2px; transition:color .2s ease; }
+  .sk-row:hover .sk-tool{ color:var(--accent); }
+  .sk-row .skill-pills{ gap:8px; }
+  .sk-row .tag{ font-family:'Inter', sans-serif; font-size:13.5px; color:#d0d0d8; padding:7px 13px; }
+  @media (max-width:860px){ .sk-row{ grid-template-columns:1fr; gap:10px; padding:18px 6px; } .sk-tool{ padding-top:0; } }
+
+  /* ================= 2026 refresh: projects, certificates, contact ================= */
+  @property --app{ syntax:'<color>'; inherits:true; initial-value:#8e8be0; }
+  html{ color-scheme:dark; }
+  a, button{ touch-action:manipulation; }
+  .skip{ position:fixed; left:16px; top:-60px; z-index:200; padding:12px 18px; border-radius:99px; background:#fff; color:#0b0b0d; font-weight:600; }
+  .skip:focus-visible{ top:14px; }
+  :root{
+    --ease-out:cubic-bezier(.23,1,.32,1);
+    --ease-move:cubic-bezier(.77,0,.175,1);
+    --ease-drawer:cubic-bezier(.32,.72,0,1);
+  }
+  h1,h2,h3,h4{ letter-spacing:-.035em; color:#e4e4ea; }
+  h3,h4{ letter-spacing:-.02em; }
+  .section-head h2{ font-size:clamp(34px,5vw,58px); line-height:1.04; font-weight:700; text-wrap:balance; }
+  .section-head p{ font-size:17px; }
+  .hero-text h1{ font-weight:800; line-height:1.02; }
+  .eyebrow{ text-transform:none; letter-spacing:0; font-size:15px; font-weight:500; }
+  .qa-console-title{ text-transform:none; letter-spacing:0; font-size:12px; }
+  .btn-primary{ background:#fff; color:#0b0b0d; }
+  .btn-primary:hover{ background:#e8f1fb; }
+  .btn:active, .nav-cta:active, .icon-badge:active{ scale:.97; }
+
+  /* headings come out of a soft blur, once */
+  .js .section-head.reveal{ transform:none; }
+  .js .section-head.reveal h2{ filter:blur(6px); transition:filter .7s var(--ease-out); }
+  .js .section-head.reveal.in h2{ filter:none; }
+
+  /* ---------- projects: one phone, five apps ---------- */
+  #work{ overflow:clip; }
+  .show{ --app:#8e8be0; transition:--app .8s var(--ease-out); display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:72px; }
+  .show-steps{ grid-column:1; grid-row:1; }
+  .show-side{ grid-column:2; grid-row:1; }
+  .show-stick{ position:sticky; top:84px; height:calc(100vh - 100px); height:calc(100svh - 100px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; }
+  .show-stick::before{ content:""; position:absolute; inset:-6% -34%; pointer-events:none;
+    background:radial-gradient(closest-side, color-mix(in srgb, var(--app) 26%, transparent), color-mix(in srgb, var(--app) 7%, transparent) 58%, transparent); }
+  .phone-tilt{ position:relative; perspective:1300px; transition:transform .35s var(--ease-out); }
+  .phone{ position:relative; width:min(318px, calc((100vh - 266px) * .4815)); width:min(318px, calc((100svh - 266px) * .4815)); aspect-ratio:600/1246; box-sizing:content-box; padding:8px; border-radius:50px;
+    background:linear-gradient(150deg,#8b8996 0%,#33323b 16%,#17161c 42%,#26252d 70%, color-mix(in srgb, var(--app) 60%, #55535f) 100%);
+    box-shadow:0 0 0 1px rgba(0,0,0,.9), 0 40px 80px -24px rgba(0,0,0,.9), 0 0 70px -18px color-mix(in srgb, var(--app) 55%, transparent); }
+  .phone::before, .phone::after{ content:""; position:absolute; width:3px; border-radius:2px; background:#4a4852; }
+  .phone::before{ right:-3px; top:26%; height:13%; }
+  .phone::after{ left:-3px; top:22%; height:8%; box-shadow:0 62px 0 #4a4852; }
+  .screen{ position:relative; width:100%; height:100%; border-radius:42px; overflow:hidden; background:#000; box-shadow:0 0 0 3px #050506; isolation:isolate; }
+  .screen img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; visibility:hidden; }
+  .screen img.on{ visibility:visible; }
+  .ticks{ display:flex; gap:6px; }
+  .ticks i{ width:22px; height:4px; border-radius:9px; background:rgba(255,255,255,.16); transition:background-color .3s ease; }
+  .ticks i.on{ background:var(--app); }
+  .apps{ display:flex; gap:4px; }
+  .apps button{ background:none; border:0; color:var(--text-dim); font:500 14px/1 'Inter',sans-serif; padding:13px 10px; cursor:pointer; white-space:nowrap; border-radius:10px; transition:color .2s ease, background-color .2s ease; }
+  .apps button[aria-current]{ color:#fff; background:color-mix(in srgb, var(--app) 20%, transparent); }
+  @media (hover:hover){ .apps button:hover{ color:#fff; } }
+
+  .step{ min-height:58vh; display:grid; grid-template-columns:48px 1fr; column-gap:22px; align-content:center; transition:opacity .45s ease; }
+  .js .step{ opacity:.26; }
+  .js .step.on, .step:focus-within{ opacity:1; }
+  .step-intro{ min-height:84vh; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+  .app:first-child .step-intro{ min-height:74vh; }
+  .app:last-child .step:last-child{ margin-bottom:14vh; }
+  .step-icon{ width:48px; height:48px; border-radius:50%; display:grid; place-items:center; color:var(--c); background:#111117; border:1px solid color-mix(in srgb, var(--c) 45%, #24242e); box-shadow:0 0 26px -6px color-mix(in srgb, var(--c) 60%, transparent); }
+  .step-icon svg{ width:21px; height:21px; }
+  .step h4{ font-size:clamp(24px,2.7vw,34px); line-height:1.12; font-weight:700; text-wrap:balance; margin-top:5px; }
+  .step ul{ list-style:none; margin-top:16px; display:grid; gap:12px; max-width:520px; }
+  .step li{ color:#b3b5c2; font-size:16.5px; line-height:1.55; }
+  .app-meta{ display:flex; flex-wrap:wrap; gap:8px 16px; color:var(--text-dim); font-size:15px; }
+  .app-meta span:first-child{ color:var(--c); font-weight:600; }
+  .step-intro h3{ font-size:clamp(38px,5.2vw,66px); line-height:1; font-weight:800; letter-spacing:-.045em; margin-top:14px; text-wrap:balance; }
+  .app-role{ margin-top:16px; font-size:17px; font-weight:500; color:#d0d0d8; }
+  .step-intro > p.app-sum{ margin-top:12px; color:#b3b5c2; font-size:16.5px; line-height:1.6; max-width:500px; }
+  .app-links{ display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+  .app-links a{ display:inline-flex; align-items:center; gap:9px; height:44px; padding:0 18px; border-radius:99px; font-size:14.5px; font-weight:600; border:1px solid #2b2b35; background:#131318; color:#ececf2; transition:transform .2s var(--ease-out), border-color .2s ease, background-color .2s ease; }
+  .app-links a.case{ background:#fff; color:#0b0b0d; border-color:#fff; }
+  .app-links svg{ width:16px; height:16px; }
+  .app-links a:active{ transform:scale(.97); }
+  @media (hover:hover){ .app-links a:hover{ border-color:var(--c); } .app-links a.case:hover{ background:#e8f1fb; } }
+  .app-stats{ display:flex; gap:34px; margin-top:30px; }
+  .app-stats div{ color:var(--text-dim); font-size:14.5px; }
+  .app-stats strong{ display:block; font:700 24px/1.2 'Manrope',sans-serif; letter-spacing:-.03em; color:#e4e4ea; font-variant-numeric:tabular-nums; }
+  .step .tag-row{ margin-top:22px; max-width:520px; }
+
+  @media (max-width:900px){
+    .show{ display:block; }
+    .show-side{ position:sticky; top:74px; z-index:5; margin:0 -20px; background:linear-gradient(var(--bg) 88%, transparent); }
+    .show-stick{ position:relative; top:auto; height:auto; gap:10px; padding:16px 0 26px; }
+    .show-stick::before{ inset:0 4%; }
+    .phone{ width:calc(38vh * .4815); width:calc(38svh * .4815); padding:5px; border-radius:30px; }
+    .screen{ border-radius:25px; }
+    .phone::after{ box-shadow:0 34px 0 #4a4852; }
+    .apps button{ padding:14px 8px; font-size:13.5px; }
+    .ticks i{ width:16px; height:3px; }
+    .step, .step-intro, .app:first-child .step-intro{ min-height:0; padding:34px 0; }
+    .step{ min-height:40vh; min-height:40svh; align-content:start; grid-template-columns:40px 1fr; column-gap:14px; }
+    .step-icon{ width:40px; height:40px; }
+    .step-icon svg{ width:18px; height:18px; }
+    .step li, .step-intro > p.app-sum{ font-size:16px; }
+    .app:last-child .step:last-child{ margin-bottom:0; }
+  }
+
+  /* ---------- certificates ---------- */
+  .degree{ display:flex; align-items:center; gap:20px; padding:24px 26px; border:1px solid var(--border); border-radius:20px; background:var(--surface); }
+  .degree .disc{ width:52px; height:52px; }
+  .degree h3{ font-size:22px; line-height:1.25; }
+  .degree p{ color:var(--text-dim); font-size:15.5px; }
+  .disc{ width:74px; height:74px; border-radius:50%; display:grid; place-items:center; flex-shrink:0; color:#e8f1fb; background:#0c0c11; border:1px solid rgba(255,255,255,.14); box-shadow:0 0 0 10px rgba(255,255,255,.025), 0 0 46px -6px var(--g1,#6db3ff); }
+  .degree .disc{ box-shadow:0 0 34px -8px #6db3ff; }
+  .disc svg{ width:42%; height:42%; }
+  .track{ margin-top:76px; }
+  .track-head{ display:grid; grid-template-columns:1fr auto; gap:6px 24px; align-items:end; }
+  .track-head h3{ font-size:clamp(25px,3vw,34px); line-height:1.15; font-weight:700; text-wrap:balance; }
+  .track-by{ color:var(--text-dim); font-size:15.5px; margin-top:4px; }
+  .track-line{ grid-column:1; color:#c9cad4; font-size:17px; line-height:1.55; max-width:620px; margin-top:10px; text-wrap:pretty; }
+  .arrows{ grid-column:2; grid-row:1 / span 2; display:flex; gap:8px; }
+  .arrows[hidden]{ display:none; }
+  .arrows button{ width:44px; height:44px; border-radius:13px; border:1px solid #2b2b35; background:#111115; color:#fff; display:grid; place-items:center; cursor:pointer; transition:border-color .2s ease, opacity .2s ease, transform .16s var(--ease-out); }
+  .arrows button:disabled{ opacity:.32; cursor:default; }
+  .arrows button:not(:disabled):active{ transform:scale(.95); }
+  .arrows svg{ width:18px; height:18px; }
+  .rail{ margin:22px -32px 0; padding:8px 32px 26px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x proximity; scroll-padding:0 32px; scrollbar-width:none; -webkit-mask:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent); mask:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent); }
+  .rail::-webkit-scrollbar{ display:none; }
+  .cards{ --cw:350px; position:relative; list-style:none; display:grid; grid-auto-flow:column; grid-auto-columns:var(--cw); gap:20px; width:max-content; }
+  .cards[data-n="3"]{ --cw:calc((min(1180px, 100vw) - 64px - 40px) / 3); }
+  .cards[data-n="2"], .cards[data-n="1"]{ --cw:calc((min(1180px, 100vw) - 64px - 20px) / 2); }
+  .path{ position:absolute; left:6px; right:calc(var(--cw) - 6px); top:5px; height:2px; background:#24242c; border-radius:2px; overflow:hidden; }
+  .path i{ position:absolute; inset:0; background:linear-gradient(90deg,var(--g1),var(--g2)); transform:scaleX(var(--p,0)); transform-origin:0 50%; transition:transform 1.5s var(--ease-move); }
+  .cert{ position:relative; scroll-snap-align:start; display:flex; flex-direction:column; transition:opacity .3s ease; }
+  .cards:not([data-n="1"]) .cert{ padding-top:34px; }
+  .node{ position:absolute; top:0; left:0; width:12px; height:12px; border-radius:50%; background:var(--bg); border:2px solid #3a3a46; transition:border-color .4s ease var(--nd,0s), background-color .4s ease var(--nd,0s), box-shadow .4s ease var(--nd,0s); }
+  .cards[data-n="1"] .node, .cards[data-n="1"] .path{ display:none; }
+  .lit .cert:not(.soon) .node{ background:var(--g1); border-color:var(--g1); box-shadow:0 0 16px var(--g1); }
+  .lit .cert.soon .node{ border-color:var(--g2); }
+  .cert-card{ flex:1; display:flex; flex-direction:column; border:1px solid var(--border); border-radius:20px; background:var(--surface); overflow:hidden; transition:transform .25s var(--ease-out), border-color .25s ease, box-shadow .25s ease; }
+  .cert-open{ flex:1; display:flex; flex-direction:column; width:100%; text-align:left; background:none; border:0; padding:0; color:inherit; font:inherit; cursor:pointer; }
+  div.cert-open{ cursor:default; }
+  .media{ position:relative; aspect-ratio:16/10; width:100%; display:grid; place-items:center; overflow:hidden; background:
+    radial-gradient(circle at 12% 34%, color-mix(in srgb, var(--g1) 42%, transparent), transparent 17%),
+    radial-gradient(circle at 86% 24%, color-mix(in srgb, var(--g2) 40%, transparent), transparent 16%),
+    radial-gradient(circle at 24% 88%, color-mix(in srgb, var(--g2) 30%, transparent), transparent 15%),
+    radial-gradient(circle at 78% 84%, color-mix(in srgb, var(--g1) 34%, transparent), transparent 18%), #0d0d12; }
+  .media img{ width:78%; height:auto; border-radius:12px; box-shadow:0 18px 40px -14px rgba(0,0,0,.85); }
+  .cert-text{ flex:1; display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:20px 22px 18px; }
+  .cert-name{ font:700 19px/1.28 'Manrope',sans-serif; letter-spacing:-.02em; color:#e4e4ea; text-wrap:balance; }
+  .more{ margin-top:auto; padding-top:4px; color:var(--text-dim); font-size:14.5px; font-weight:500; transition:color .2s ease; }
+  .soon-tag{ font-size:13.5px; font-weight:600; color:#ffb48f; background:rgba(255,138,92,.12); border-radius:99px; padding:5px 12px; }
+  .verify{ display:inline-flex; align-items:center; gap:8px; margin:0 22px 20px; min-height:40px; padding:0 16px; align-self:flex-start; border-radius:99px; background:#fff; color:#0b0b0d; font-size:14px; font-weight:600; transition:background-color .2s ease, transform .16s var(--ease-out); }
+  .verify svg{ width:15px; height:15px; }
+  .verify:active{ transform:scale(.97); }
+  @media (hover:hover) and (pointer:fine){
+    .cards:has(.cert-card:hover) .cert:not(:hover){ opacity:.5; }
+    .cert-card:hover{ transform:translateY(-4px) scale(1.025); border-color:color-mix(in srgb, var(--g1) 60%, #2b2b35); box-shadow:0 26px 50px -24px color-mix(in srgb, var(--g1) 60%, transparent); }
+    .cert-card:hover .more{ color:#fff; }
+    .arrows button:not(:disabled):hover{ border-color:#5a5a68; }
+    .verify:hover{ background:#e8f1fb; }
+  }
+  @media (max-width:760px){
+    .track{ margin-top:60px; }
+    .rail{ margin-inline:-20px; padding-inline:20px; scroll-snap-type:x mandatory; scroll-padding:0 20px; }
+    .cards[data-n]{ --cw:min(300px, 78vw); gap:14px; }
+    .cards[data-n="1"]{ --cw:calc(100vw - 40px); }
+    .cert-card{ transform:scale(var(--s,1)); transition-duration:.15s; }
+    .track-line{ grid-column:1 / -1; font-size:16px; }
+    .degree{ padding:20px; gap:16px; }
+  }
+  .sheet{ margin:auto; width:min(640px, calc(100vw - 32px)); max-height:calc(100dvh - 32px); padding:0; border:1px solid #2b2b35; border-radius:24px; background:#101115; color:var(--text); overflow:auto; }
+  .sheet{ overscroll-behavior:contain; }
+  .sheet::backdrop{ background:rgba(4,4,6,.82); }
+  .sheet .media{ aspect-ratio:16/9; }
+  .sheet .media.has-img{ aspect-ratio:auto; padding:22px; }
+  .sheet .media img{ width:100%; }
+  .sheet .disc{ width:96px; height:96px; }
+  .sheet-body{ padding:26px 28px 28px; }
+  .sheet-body h3{ font-size:26px; line-height:1.2; }
+  .sheet-body ul{ list-style:none; margin-top:16px; display:grid; gap:10px; }
+  .sheet-body li{ position:relative; padding-left:26px; color:#b9bac6; font-size:16px; line-height:1.5; }
+  .sheet-body li svg{ position:absolute; left:0; top:4px; width:16px; height:16px; color:var(--g1); }
+  .sheet-row{ display:flex; gap:10px; margin-top:24px; }
+  .sheet-row .verify{ margin:0; min-height:44px; padding:0 20px; }
+  .sheet-row button{ min-height:44px; padding:0 20px; border-radius:99px; border:1px solid #2f2f3a; background:none; color:#fff; font:600 14px 'Inter',sans-serif; cursor:pointer; }
+
+  /* ---------- contact: the five app colours meet here ---------- */
+  .contact-box{ padding:104px 40px; border-radius:32px; background:
+    radial-gradient(circle at 9% 26%, rgba(142,139,224,.30), transparent 15%),
+    radial-gradient(circle at 21% 82%, rgba(95,199,154,.22), transparent 14%),
+    radial-gradient(circle at 90% 22%, rgba(111,168,220,.26), transparent 15%),
+    radial-gradient(circle at 80% 84%, rgba(217,115,127,.24), transparent 14%),
+    radial-gradient(circle at 96% 62%, rgba(216,178,106,.20), transparent 12%),
+    radial-gradient(ellipse 62% 70% at 50% 0%, rgba(109,179,255,.16), transparent), #0f0f13; }
+  .contact-box h2{ font-size:clamp(36px,6vw,72px); line-height:1.02; font-weight:800; letter-spacing:-.045em; max-width:13ch; margin-inline:auto; text-wrap:balance; }
+  .contact-box p{ font-size:17px; max-width:480px; margin:22px auto 38px; color:#b3b5c2; }
+  .contact-actions{ gap:12px; align-items:center; }
+  .icon-badge-lg{ width:54px; height:54px; background:#fff; color:#0b0b0d; }
+  .cv-pill{ display:inline-flex; align-items:center; gap:10px; height:54px; padding:0 26px; border-radius:99px; background:#fff; color:#0b0b0d; font-size:16px; font-weight:700; transition:background-color .2s ease; }
+  .cv-pill svg{ width:18px; height:18px; }
+  .cv-pill .drop{ transition:transform .25s var(--ease-out); }
+  @media (hover:hover){ .cv-pill:hover{ background:#e8f1fb; } .cv-pill:hover .drop{ transform:translateY(2px); } }
+  @media (max-width:640px){ .contact-box{ padding:72px 22px; } .contact-actions{ gap:10px; } .icon-badge-lg{ width:50px; height:50px; } .cv-pill{ height:50px; padding:0 20px; } }
+
+  /* ================= all app screens, skills board, contact light ================= */
+
+  /* ---------- projects: every screen of every app ---------- */
+  .phone-row{ position:relative; display:flex; align-items:center; justify-content:center; gap:22px; }
+  .turn{ flex:none; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; cursor:pointer; color:#fff; background:#131318; border:1px solid #2b2b35; transition:transform .16s var(--ease-out), border-color .2s ease, opacity .2s ease; }
+  .turn svg{ width:18px; height:18px; }
+  .turn:disabled{ opacity:.3; cursor:default; }
+  .turn:not(:disabled):active{ transform:scale(.95); }
+  @media (hover:hover) and (pointer:fine){ .turn:not(:disabled):hover{ border-color:var(--app); } }
+  .phone-tilt{ touch-action:pan-y; }
+  .ticks{ min-height:4px; }
+  .ticks i{ width:18px; }
+  .step, .step-intro, .app:first-child .step-intro{ min-height:calc(46vh + var(--n,1) * 14vh); align-content:start; padding-bottom:16vh; }
+  .step-intro{ display:block; }
+  .step > *{ position:sticky; top:33vh; align-self:start; }
+  .step-intro > .stay{ top:23vh; }
+  .step-intro .app-sum{ margin-top:12px; color:#b3b5c2; font-size:16.5px; line-height:1.6; max-width:500px; }
+  .app:last-child .step:last-child{ margin-bottom:0; }
+  @media (max-width:900px){
+    .phone-row{ gap:18px; }
+    .show-side{ background:linear-gradient(var(--bg) calc(100% - 20px), transparent); }
+    .show-stick{ padding-bottom:22px; }
+    .ticks i{ width:14px; }
+    .step, .step-intro, .app:first-child .step-intro{ min-height:calc(34vh + var(--n,1) * 15vh); padding:26px 0 56px; }
+    .step > *{ top:var(--stay,60vh); }
+    .step-intro > .stay{ position:static; }
+  }
+
+  /* ---------- skills: four columns, two rows, divided by the page's own hairlines ---------- */
+  .skill-grid{ --line:var(--border); position:relative; border-bottom:1px solid var(--line); }
+  .skill-row{ position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .skill-row::before{ content:""; position:absolute; inset:0 0 auto; height:1px; background:var(--line); transform-origin:0 50%; transform:scaleX(var(--lx,1)); }
+  .skill-col{ position:relative; padding:34px 28px 40px; }
+  .skill-col:first-child{ padding-left:0; }
+  .skill-col:last-child{ padding-right:0; }
+  .skill-col + .skill-col::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:1px; background:var(--line); transform-origin:50% 0; transform:scaleY(var(--ly,1)); }
+  .skill-col h3{ font:700 21px/1.2 'Manrope',sans-serif; letter-spacing:-.02em; color:#f1f1f5; }
+  .skill-tool{ margin-top:6px; font-size:15px; font-weight:500; color:var(--accent-2); }
+  .skill-col ul{ list-style:none; margin-top:22px; display:grid; gap:12px; }
+  .skill-col h3 + ul{ margin-top:52px; }
+  @media (max-width:560px){ .skill-col h3 + ul{ margin-top:18px; } }
+  .skill-col li{ display:flex; align-items:flex-start; gap:10px; font-size:15.5px; line-height:1.45; color:#c9cad4; transition:color .2s ease; }
+  .ok{ flex:none; width:16px; height:16px; margin-top:3px; color:#7c7e8b; transition:color .2s ease; }
+  .ok path{ stroke-dasharray:1; stroke-dashoffset:0; }
+  @media (hover:hover) and (pointer:fine){ .skill-col li:hover{ color:#fff; } .skill-col li:hover .ok{ color:var(--accent); } }
+  @media (max-width:1080px) and (min-width:861px){ .skill-col{ padding-inline:20px; } .skill-col li{ font-size:15px; } }
+  @media (max-width:860px){
+    .skill-row{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .skill-col:nth-child(odd){ padding-left:0; } .skill-col:nth-child(even){ padding-right:0; }
+    .skill-col:nth-child(3)::before{ display:none; }
+    .skill-col:nth-child(n+3){ border-top:1px solid var(--line); }
+  }
+  @media (max-width:560px){
+    .skill-row{ grid-template-columns:minmax(0,1fr); }
+    .skill-col{ padding:28px 0 30px; }
+    .skill-col + .skill-col::before{ display:none; }
+    .skill-col + .skill-col{ border-top:1px solid var(--line); }
+  }
+
+  /* ---------- certificates: plain text, the same card language ---------- */
+  .creds-list{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+  .cred-col{ display:grid; gap:16px; }
+  .cred{ padding:26px 28px 28px; border:1px solid var(--border); border-radius:18px; background:var(--surface); }
+  .cred-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+  .cred-head h3{ font:700 20px/1.3 'Manrope',sans-serif; letter-spacing:-.02em; color:#f1f1f5; text-wrap:balance; }
+  .cred-by{ margin-top:4px; font-size:14.5px; line-height:1.45; color:var(--text-dim); }
+  .cred-kind, .cred-status{ flex:none; font-size:13px; font-weight:600; padding:5px 11px; border-radius:99px; white-space:nowrap; }
+  .cred-kind{ color:var(--text-dim); border:1px solid #2a2b34; }
+  .cred-status{ color:#ffc59c; background:rgba(255,154,120,.12); }
+  .cred-line{ margin-top:14px; font-size:15.5px; line-height:1.55; color:#c9cad4; max-width:56ch; }
+  .cred-points{ list-style:none; margin-top:18px; padding-top:16px; border-top:1px solid #23242c; display:grid; gap:8px; }
+  .cred-points li{ position:relative; padding-left:18px; font-size:15px; line-height:1.5; color:#b9bac6; }
+  .cred-points li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+  .cred-modules{ list-style:none; counter-reset:m; margin-top:18px; border-top:1px solid #23242c; }
+  .cred-modules > li{ counter-increment:m; padding:16px 0 4px; }
+  .cred-modules > li + li{ border-top:1px solid #1d1e25; }
+  .cred-modules h4{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; font:600 15.5px/1.4 'Inter',sans-serif; letter-spacing:0; color:#ececf2; }
+  .cred-modules h4 .cred-status{ font-size:12.5px; padding:4px 10px; }
+  .cred-modules h4::before{ content:counter(m, decimal-leading-zero); font-variant-numeric:tabular-nums; color:var(--accent-2); }
+  .cred-modules .cred-points{ margin-top:8px; padding:0 0 0 28px; border:0; gap:6px; }
+  .cred-badges{ list-style:none; margin-top:18px; border-top:1px solid #23242c; }
+  .cred-badges li{ display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:52px; border-bottom:1px solid #1d1e25; font-size:15.5px; color:#d6d7de; }
+  .cred-badges li:last-child{ border-bottom:0; }
+  .cred-verify{ display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 14px; border-radius:99px; border:1px solid #2e2f38; color:#ececf2; font-size:14px; font-weight:600; transition:background-color .2s ease, color .2s ease, border-color .2s ease; }
+  .cred-verify svg{ width:15px; height:15px; }
+  .cred-verify:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  @media (hover:hover) and (pointer:fine){ .cred-verify:hover{ background:#f1f2f4; color:#0b0b0d; border-color:#f1f2f4; } }
+  @media (max-width:860px){ .kit2{ grid-template-columns:minmax(0,1fr); } .creds-list{ grid-template-columns:minmax(0,1fr); } .kit2-card, .cred{ padding:22px 20px 24px; } }
+
+  /* ---------- each app is its own scene, a thin line says "new app" ---------- */
+  .app-line{ position:relative; height:1px; margin:9vh 0; background:#26272f; }
+  .app-line i{ position:absolute; inset:0; transform-origin:0 50%; background:var(--c); }
+  .step{ display:block; }
+  .stay-row{ display:grid; grid-template-columns:48px 1fr; column-gap:22px; }
+  @media (max-width:900px){ .stay-row{ grid-template-columns:40px 1fr; column-gap:14px; } }
+  .show .step-intro{ min-height:calc(78vh + var(--n,1) * 14vh); }
+  .app:first-child .step-intro{ min-height:calc(78vh + var(--n,1) * 14vh); }
+  .show-stick::before{ inset:-2% -34%; }
+  @media (max-width:900px){
+    .app-line{ margin:44px 0 36px; }
+    .show .step-intro, .app:first-child .step-intro{ min-height:calc(40vh + var(--n,1) * 15vh); }
+  }
+
+  /* ---------- about: text and links share the width and the height ---------- */
+  #about{ padding-bottom:120px; }
+  #about .section-head{ margin-bottom:44px; }
+  .about-two{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px 88px; align-items:stretch; }
+  .about-two .about-text p{ margin:-.4em 0 0; max-width:none; font-size:18px; line-height:1.72; text-wrap:pretty; }
+  .reach{ list-style:none; display:grid; grid-auto-rows:minmax(72px,1fr); border-top:1px solid #2e2f38; color:#ececf2; scroll-margin-top:260px; }
+  .reach li{ display:grid; border-bottom:1px solid #2e2f38; }
+  .reach a{ position:relative; isolation:isolate; display:flex; align-items:center; gap:16px; padding:8px; overflow:hidden; transition:color .25s ease, padding .4s var(--ease-out); }
+  .reach a::before{ content:""; position:absolute; inset:0; z-index:-1; background:#f1f2f4; clip-path:inset(100% 0 0 0); transition:clip-path .4s var(--ease-out); }
+  .reach-icon{ flex:none; width:24px; display:grid; place-items:center; color:var(--accent-2); transition:color .25s ease; }
+  .reach-icon svg{ width:22px; height:22px; }
+  .reach-label{ font:700 25px/1.1 'Manrope',sans-serif; letter-spacing:-.03em; word-spacing:.08em; }
+  .reach-note{ margin-left:auto; font-size:15px; color:var(--text-dim); transition:color .25s ease; }
+  .reach .go{ flex:none; width:22px; height:22px; margin-left:auto; color:#9fa1ad; transition:transform .4s var(--ease-out), color .25s ease; }
+  .reach-note + .go{ margin-left:0; }
+  .reach a:focus-visible{ outline:2px solid var(--accent); outline-offset:-4px; border-radius:0; }
+  @media (hover:hover) and (pointer:fine){
+    .reach a:hover{ color:#0b0b0d; padding-inline:22px; }
+    .reach a:hover::before{ clip-path:inset(0); }
+    .reach a:hover .reach-icon, .reach a:hover .go{ color:#0b0b0d; }
+    .reach a:hover .reach-note{ color:#4c4e57; }
+    .reach a:hover .go{ transform:translate(3px,-3px); }
+    .reach a[data-cv]:hover .go{ transform:translateY(4px); }
+  }
+  @media (max-width:1080px){ .about-two{ column-gap:48px; } .about-two .about-text p{ font-size:17px; } .reach a:has(.reach-note){ flex-wrap:wrap; row-gap:0; align-content:center; } .reach-note{ order:4; flex-basis:100%; margin-left:40px; } .reach-note + .go{ margin-left:auto; } }
+  @media (max-width:860px){ .about-two{ grid-template-columns:minmax(0,1fr); } .reach{ scroll-margin-top:120px; } }
+  /* round 8: wider About text, compact links */
+  #about{ padding-bottom:72px; }
+  #about .section-head{ margin-bottom:32px; }
+  .about-two{ grid-template-columns:minmax(0,1fr) 300px; column-gap:56px; align-items:center; }
+  .about-two .about-text p{ margin:0; font-size:17px; line-height:1.7; }
+  .reach{ grid-auto-rows:60px; }
+  .reach-label{ font-size:21px; }
+  .reach a:has(.reach-note){ flex-wrap:wrap; row-gap:0; align-content:center; }
+  .reach-note{ order:4; flex-basis:100%; margin-left:40px; font-size:13.5px; }
+  .reach-note + .go{ margin-left:auto; }
+  .reach a:has(.reach-note){ grid-template-rows:none; }
+  @media (max-width:1080px){ .about-two{ grid-template-columns:minmax(0,1fr) 280px; column-gap:40px; } .about-two .about-text p{ font-size:16.5px; } }
+  @media (max-width:860px){ .about-two{ grid-template-columns:minmax(0,1fr); } .reach{ grid-auto-rows:64px; } }
+  /* round 11: certificates use more of a wide screen; About text sits under the heading */
+  @media (max-width:860px){ #certs .creds-list{ display:flex; flex-direction:column; align-items:stretch; } #certs .cred-col{ display:contents; } #certs .cred{ order:var(--o); } }
+  .about-two{ align-items:start; }
+  #about .section-head{ margin-bottom:28px; }
+  /* round 12: About is one block; links fill the height of heading + text */
+  .about-two{ align-items:stretch; column-gap:72px; }
+  #about .about-main .section-head{ margin-bottom:28px; }
+  .about-two .about-text p{ line-height:1.8; }
+  .reach{ grid-auto-rows:minmax(60px,1fr); }
+  .reach-label{ font-size:22px; }
+  @media (max-width:1080px){ .about-two{ column-gap:40px; } }
+  @media (max-width:860px){ .reach{ grid-auto-rows:64px; } }
+  /* certificates: both columns end on the same line */
+  .creds-list{ align-items:stretch; }
+  .cred-col{ grid-template-rows:auto; grid-auto-rows:auto; align-content:start; }
+  .cred-col > .cred:last-child{ height:100%; }
+  .cred-col{ display:flex; flex-direction:column; gap:16px; } .cred-col > .cred:last-child{ flex:1; height:auto; }
+  @media (max-width:860px){ #certs .cred-col{ display:contents; } }
+
+  /* one entrance on load: the hero text rises in, then the photo */
+  .hero.off .hero-photo{ animation-play-state:paused; }
+  @keyframes heroIn{ from{ opacity:0; transform:translateY(14px); } }
+  @media (prefers-reduced-motion: no-preference){
+    .js .hero-text > *{ animation:heroIn .7s var(--ease-out) both; }
+    .js .hero-text > :nth-child(2){ animation-delay:.07s; }
+    .js .hero-text > :nth-child(3){ animation-delay:.14s; }
+    .js .hero-text > :nth-child(4){ animation-delay:.21s; }
+    .js .hero-photo-wrap{ animation:heroIn .8s var(--ease-out) .12s both; }
+  }
+
+  /* one short step per screenshot */
+  .show .step.shot{ min-height:52vh; padding-bottom:10vh; }
+  .shot-no{ font-size:15px; font-weight:600; font-variant-numeric:tabular-nums; color:var(--c); }
+  .shot-note{ margin-top:14px; max-width:520px; color:#b3b5c2; font-size:16.5px; line-height:1.55; }
+  @media (max-width:900px){ .show .step.shot{ min-height:44vh; min-height:44svh; padding-bottom:40px; } .shot-note{ font-size:16px; } }
+
+  /* screen and text as one: same 480ms drawer curve as the phone slide */
+  .js .show .step{ opacity:0; transition:opacity .48s cubic-bezier(.32,.72,0,1); }
+  .js .show .step > *{ transform:translateY(28px); transition:transform .48s cubic-bezier(.32,.72,0,1); }
+  .js .show .step.past > *{ transform:translateY(-28px); }
+  .js .show .step.on, .js .show .step:focus-within{ opacity:1; }
+  .js .show .step.on > *, .js .show .step:focus-within > *{ transform:none; }
+  .shot-cases{ list-style:none; margin-top:16px; display:grid; gap:10px; max-width:520px; }
+  .shot-cases li{ position:relative; padding-left:22px; color:#b3b5c2; font-size:16.5px; line-height:1.5; }
+  .shot-cases li::before{ content:""; position:absolute; left:2px; top:.5em; width:9px; height:5px; border-left:2px solid var(--c); border-bottom:2px solid var(--c); transform:rotate(-45deg); }
+  @media (max-width:900px){ .shot-cases li{ font-size:16px; } }
+
+  /* certificate rows behave like the About links: white on hover, normal otherwise */
+  .cred-badges li{ position:relative; isolation:isolate; min-height:56px; padding-inline:10px; margin-inline:-10px; transition:color .25s ease, padding .4s var(--ease-out); }
+  .cred-badges li::before{ content:""; position:absolute; inset:0; z-index:-1; background:#f1f2f4; clip-path:inset(100% 0 0 0); transition:clip-path .4s var(--ease-out); }
+  .cred-verify::after{ content:""; position:absolute; inset:0; }
+  @media (hover:hover) and (pointer:fine){
+    .cred-badges li:hover{ color:#0b0b0d; padding-inline:20px; }
+    .cred-badges li:hover::before{ clip-path:inset(0); }
+    .cred-badges li:hover .cred-verify{ color:#0b0b0d; border-color:#0b0b0d; background:transparent; }
+  }
+  .cred-badges li:has(.cred-verify:focus-visible){ color:#0b0b0d; }
+  .cred-badges li:has(.cred-verify:focus-visible)::before{ clip-path:inset(0); }
+  .cred-badges li:has(.cred-verify:focus-visible) .cred-verify{ color:#0b0b0d; border-color:#0b0b0d; outline-color:#0b0b0d; }
+
+  /* QA fixes: comfortable tap target for the logo, the hero glow never pokes past a 320px screen */
+  .logo{ display:inline-flex; align-items:center; min-height:44px; }
+  .hero{ overflow-x:clip; }
+
+  /* desktop: one pinned place for every screen's text, same 480ms drawer curve and the same direction as the phone slide */
+  @media (min-width:901px){
+    /* even time per screen while the phone is pinned: first screen 68vh, every other screen 52vh, the last one too */
+    .show-steps{ position:relative; padding-bottom:calc(50vh - 16px); }
+    .show .show-steps > .app > .step.step-intro.spacer{ min-height:calc(118vh - 84px); padding:0; }
+    .show .show-steps > .app > .step.spacer:last-child{ margin-bottom:0; }
+    .text-rail{ position:absolute; inset:0; z-index:1; pointer-events:none; }
+    .text-stack{ position:sticky; top:84px; z-index:1; height:calc(100vh - 100px); height:calc(100svh - 100px); display:grid; grid-template-areas:"t"; align-items:start; pointer-events:none; }
+    .js .show .text-stack > .step{ grid-area:t; min-height:0; margin:max(24px, calc(50vh - 50px - 215px)) 0 0; padding:0; display:block; opacity:0; transition:opacity .48s cubic-bezier(.32,.72,0,1); }
+    .js .show .text-stack > .step > *{ position:static; transform:translateX(40px); transition:transform .48s cubic-bezier(.32,.72,0,1); }
+    .js .show .text-stack > .step.past > *{ transform:translateX(-40px); }
+    .js .show .text-stack > .step.on{ opacity:1; pointer-events:auto; }
+    .js .show .text-stack > .step.on > *{ transform:none; }
+    .js .show .text-stack > .step:focus-within{ opacity:1; pointer-events:auto; }
+    .js .show .text-stack > .step:focus-within > *{ transform:none; }
+    .show-steps > .app > .step.spacer{ opacity:0; }
+  }
+
+  .shot-cases li, .step-intro .app-sum{ text-wrap:pretty; }
+  .case-tool{ display:inline-block; margin-left:4px; padding:1px 8px; border:1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius:6px; color:var(--c); font-size:13px; line-height:1.5; white-space:nowrap; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#work">Skip to projects</a>
+<nav id="nav">
+  <a href="#top" class="logo">Mousa<span class="dot">.</span></a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#certs">Certificates</a>
+    <a href="#about">About</a>
+  </div>
+  <div class="nav-right">
+    <a href="Mousa_Dar_Ali_QA_Automation_Engineer_CV.pdf" download="Mousa_Dar_Ali_QA_Automation_Engineer_CV.pdf" data-cv class="nav-cta nav-cv" aria-label="Download CV"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> CV</a>
+    <a href="#contact" class="nav-cta">Say Hi 👋</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="dot-grid"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="eyebrow">QA Engineer · Amman, Jordan</div>
+      <h1>Mousa Dar Ali.<br>Quality you can <span class="accent">verify.</span></h1>
+      <p class="hero-sub">QA Engineer with 2+ years as the <b>sole QA</b> on web and mobile apps for iOS and Android, including one with <b>12,000+ downloads</b>. I test by hand, automate with <b>Katalon Studio</b>, check APIs in <b>Postman</b>, and load-test with <b>JMeter</b>, starting with the <b>riskiest flows</b>.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">View my work ↓</a>
+        <a href="Mousa_Dar_Ali_QA_Automation_Engineer_CV.pdf" download="Mousa_Dar_Ali_QA_Automation_Engineer_CV.pdf" data-cv class="btn btn-ghost">Download CV <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-glow"></div>
+      <div class="hero-photo">
+        <video src="hero.mp4" autoplay loop muted playsinline></video>
+      </div>
+      <div class="qa-console">
+        <div class="qa-console-title">// test_run.log</div>
+        <div class="qa-console-row"><span class="check" aria-hidden="true">✓</span> UI automation · Katalon</div>
+        <div class="qa-console-row"><span class="check" aria-hidden="true">✓</span> API testing · Postman</div>
+        <div class="qa-console-row"><span class="check" aria-hidden="true">✓</span> Load / stress · JMeter</div>
+        <div class="qa-console-row"><span class="check" aria-hidden="true">✓</span> iOS · Android · Web</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Portfolio</div>
+      <h2>Selected projects</h2>
+      <p>Five apps I tested as a freelance QA engineer, across web, iOS and Android.</p>
+    </div>
+    <div class="show" style="--app:#8e8be0">
+      <div class="show-side"><div class="show-stick">
+        <div class="phone-row"><button type="button" class="turn prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.500 6.500 6.500"/></svg></button>
+        <div class="phone-tilt"><div class="phone"><div class="screen">
+          <img class="on" src="screens/daleel-01.webp" alt="Daleel Hayat Al Muslim: Splash screen" width="600" height="1246" decoding="async">
+          <img data-src="screens/daleel-02.webp" alt="Daleel Hayat Al Muslim: Surah list" width="600" height="1246" decoding="async">
+          <img data-src="screens/daleel-03.webp" alt="Daleel Hayat Al Muslim: Juz list" width="600" height="1246" decoding="async">
+          <img data-src="screens/daleel-04.webp" alt="Daleel Hayat Al Muslim: Prayer times" width="600" height="1246" decoding="async">
+          <img data-src="screens/daleel-05.webp" alt="Daleel Hayat Al Muslim: Qibla compass" width="600" height="1246" decoding="async">
+          <img data-src="screens/daleel-06.webp" alt="Daleel Hayat Al Muslim: Quran radio" width="600" height="1246" decoding="async">
+          <img data-src="screens/daleel-07.webp" alt="Daleel Hayat Al Muslim: Adhkar" width="600" height="1246" decoding="async">
+          <img data-src="screens/daleel-08.webp" alt="Daleel Hayat Al Muslim: Virtues and etiquette" width="600" height="1246" decoding="async">
+          <img data-src="screens/daleel-09.webp" alt="Daleel Hayat Al Muslim: Tasbih" width="600" height="1246" decoding="async">
+          <img data-src="screens/daleel-10.webp" alt="Daleel Hayat Al Muslim: Choose a reciter" width="600" height="1246" decoding="async">
+        </div></div></div>
+        <button type="button" class="turn next" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.500 5.500 6.500 6.500-6.500 6.500"/></svg></button></div>
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="apps" role="group" aria-label="Jump to a project"><button type="button" aria-current="true">Daleel</button><button type="button">Nafas</button><button type="button">SOUQ</button><button type="button">KOFE</button><button type="button">Studio HD</button></div>
+      </div></div>
+      <div class="show-steps">
+        <article class="app" id="daleel" style="--c:#8e8be0">
+          <div class="step step-intro" data-n="1" style="--n:1"><div class="stay">
+            <div class="app-meta"><span>iOS &amp; Android</span><span>Jan 2026 to Oct 2026</span></div>
+            <h3>Daleel Hayat Al Muslim</h3>
+            <p class="app-role">QA Engineer, Islamic app for iOS and Android</p>
+            <p class="app-sum">A daily companion for Muslims: the Quran by surah, juz and tafsir, prayer times, Qibla compass, adhkar, tasbih, and Quran radio and TV. I owned its QA on both platforms. Here is a selection of the test cases I prepared for it.</p>
+            <div class="app-links">
+              <a class="case" href="daleel.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg>Case study</a>
+              <a href="https://apps.apple.com/jo/app/%D8%AF%D9%84%D9%8A%D9%84-%D8%AD%D9%8A%D8%A7%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D9%85/id6472816228" target="_blank" rel="noopener" aria-label="Daleel Hayat Al Muslim on the App Store"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=mahdi.app.muslimlifeguide&amp;hl=en_US" target="_blank" rel="noopener" aria-label="Daleel Hayat Al Muslim on Google Play"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm401.4 214.5l-59.7-34.6-65.5 65.5 65.5 65.5 60.1-34.9c17.6-10.6 17.6-46.9-.4-61.5zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>Google Play</a>
+            </div>
+            <div class="app-stats"><div><strong>12,000+</strong>downloads</div></div>
+          </div>
+          </div>
+                    <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">2</span>
+            <div><h4>Surah list</h4><ul class="shot-cases"><li>All 114 surahs appear in order with the right name and type (Meccan or Medinan) <span class="case-tool">Katalon Studio</span></li><li>Tapping a surah opens its first page in the Mushaf</li><li>Search finds a surah and shows a clear message when nothing matches</li><li>The Surah, Juz and Tafsir tabs each load their own content</li><li>The recitation card opens the full Quran audio</li><li>Compass, settings and the bottom bar open the right screens</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">3</span>
+            <div><h4>Juz list</h4><ul class="shot-cases"><li>All 30 juz appear in order, each with its opening words</li><li>Tapping a juz opens its first page in the Mushaf</li><li>The last page read is bookmarked automatically and kept after a force close</li><li>The khatma plan gives the right daily portion for short and long periods</li><li>Khatma progress updates after a daily portion is completed</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">4</span>
+            <div><h4>Prayer times</h4><ul class="shot-cases"><li>Prayer and sunrise times match the official timetable for the location</li><li>Changing the location on the map updates every prayer time</li><li>The countdown moves to the next prayer when it reaches zero</li><li>Choosing another day updates the times and the Hijri date</li><li>The month arrows show the right dates at month end and year end</li><li>The prayer notification arrives on time with the app open, in the background, and closed</li><li>Prayer times still show with no internet connection</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">5</span>
+            <div><h4>Qibla compass</h4><ul class="shot-cases"><li>The needle points to the Qibla, compared with a reference compass in different locations</li><li>The turn guide shows the right side and degrees as the phone rotates</li><li>Compass and Simple views give the same direction</li><li>The distance to Makkah is correct for the current location</li><li>No wrong direction is shown when location access is off</li><li>The direction is the same on iOS and Android, side by side</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">6</span>
+            <div><h4>Quran radio</h4><ul class="shot-cases"><li>Tapping a station plays it and updates the player title</li><li>Next and previous follow the list, and previous is disabled on the first station</li><li>Audio continues in the background and on a locked screen</li><li>Playback recovers after a phone call or a lost connection</li><li>Search finds a station from part of its name</li><li>Starred stations appear in Favorites and stay after a restart</li><li>Switching between Clips, Radio and TV never overlaps audio</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">7</span>
+            <div><h4>Adhkar</h4><ul class="shot-cases"><li>The numbers on the two tabs match the cards listed in each</li><li>Each card opens the adhkar of its own category</li><li>Arabic search works with and without hamza and tashkeel</li><li>The star adds a card to Favorites and removes it again</li><li>A personal dhikr can be added and appears in My Adhkar</li><li>Empty and very long text is handled when adding a dhikr</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">8</span>
+            <div><h4>Virtues and etiquette</h4><ul class="shot-cases"><li>Each card opens its own topic with the full text</li><li>Switching tabs during a search shows the right results for each tab</li><li>Favorites keeps the cards starred in both tabs</li><li>Long Arabic titles wrap without being cut on small screens</li><li>Going back from a topic returns to the same place in the list</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">9</span>
+            <div><h4>Tasbih</h4><ul class="shot-cases"><li>Each bead adds exactly one, including during fast counting</li><li>The hundreds counter goes up only at 100 (checked at 99, 100 and 101)</li><li>Choosing another dhikr updates the text on every bead</li><li>The return button updates both counters correctly</li><li>Vibration follows the on and off setting</li><li>Changing the design keeps the current count</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">10</span>
+            <div><h4>Choose a reciter</h4><ul class="shot-cases"><li>The reciters listed match the total shown (236) and the API response <span class="case-tool">Postman</span></li><li>Search finds a reciter by first name or family name</li><li>Names are in alphabetical order, each with the right initial</li><li>Choosing a reciter moves the check mark to that name only</li><li>Play uses the chosen reciter for the open surah</li><li>Changing the reciter during playback stops the first voice</li><li>Closing the list without choosing keeps the current reciter</li></ul><div class="tag-row"><span class="tag">Manual Testing</span><span class="tag">Katalon Studio</span><span class="tag">Cross-Platform QA</span><span class="tag">Location Services</span><span class="tag">Defect Lifecycle</span></div></div>
+          </div></div>
+        </article>
+      </div>
+    </div>
+    <div class="app-line" style="--c:#5fc79a" aria-hidden="true"><i></i></div>
+    <div class="show" style="--app:#5fc79a">
+      <div class="show-side"><div class="show-stick">
+        <div class="phone-row"><button type="button" class="turn prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.500 6.500 6.500"/></svg></button>
+        <div class="phone-tilt"><div class="phone"><div class="screen">
+          <img class="on" loading="lazy" src="screens/nafas-01.webp" alt="NAFAS AI Coach: Dashboard" width="600" height="1246" decoding="async">
+          <img data-src="screens/nafas-02.webp" alt="NAFAS AI Coach: Discover gyms" width="600" height="1246" decoding="async">
+          <img data-src="screens/nafas-03.webp" alt="NAFAS AI Coach: Create a program with AI" width="600" height="1246" decoding="async">
+          <img data-src="screens/nafas-04.webp" alt="NAFAS AI Coach: AI assistant" width="600" height="1246" decoding="async">
+          <img data-src="screens/nafas-05.webp" alt="NAFAS AI Coach: My programs" width="600" height="1246" decoding="async">
+          <img data-src="screens/nafas-06.webp" alt="NAFAS AI Coach: Active program" width="600" height="1246" decoding="async">
+          <img data-src="screens/nafas-07.webp" alt="NAFAS AI Coach: InBody" width="600" height="1246" decoding="async">
+          <img data-src="screens/nafas-08.webp" alt="NAFAS AI Coach: InBody upload" width="600" height="1246" decoding="async">
+          <img data-src="screens/nafas-09.webp" alt="NAFAS AI Coach: Program report" width="600" height="1246" decoding="async">
+          <img data-src="screens/nafas-10.webp" alt="NAFAS AI Coach: Nutrition" width="600" height="1246" decoding="async">
+        </div></div></div>
+        <button type="button" class="turn next" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.500 5.500 6.500 6.500-6.500 6.500"/></svg></button></div>
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="apps" role="group" aria-label="Jump to a project"><button type="button">Daleel</button><button type="button" aria-current="true">Nafas</button><button type="button">SOUQ</button><button type="button">KOFE</button><button type="button">Studio HD</button></div>
+      </div></div>
+      <div class="show-steps">
+        <article class="app" id="nafas" style="--c:#5fc79a">
+          <div class="step step-intro" data-n="1" style="--n:1"><div class="stay">
+            <div class="app-meta"><span>Web</span><span>Jan 2026 to Sep 2026</span></div>
+            <h3>NAFAS AI Coach</h3>
+            <p class="app-role">Sole QA Engineer, AI fitness and nutrition platform</p>
+            <p class="app-sum">A fitness platform that builds workout programs with AI, follows progress, logs meals, reads InBody results, and helps users find gyms. I covered its quality from end to end. Here is a selection of the test cases I prepared for it.</p>
+            <div class="app-links">
+              <a class="case" href="nafas.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg>Case study</a>
+            </div>
+          </div>
+          </div>
+                    <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">2</span>
+            <div><h4>Discover gyms</h4><ul class="shot-cases"><li>Each card shows the right name, type, city, rating and starting price</li><li>Prices use the currency of the gym's country (JOD or SAR)</li><li>A gym with no rating or price still displays correctly</li><li>Search finds a gym from part of its name</li><li>Gyms, Coaches and Events each load their own list</li><li>My Gyms shows only the gyms the user saved</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">3</span>
+            <div><h4>Create a program with AI</h4><ul class="shot-cases"><li>The program follows the goal, days and equipment described</li><li>Each ready example creates a program that matches it</li><li>A program is read correctly from a photo and from a PDF</li><li>The draft can be reviewed and changed before starting</li><li>Generate does nothing when there is no description or file</li><li>Damaged or unsupported files show a clear message</li><li>Programs are still generated with many users at once <span class="case-tool">JMeter</span></li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">4</span>
+            <div><h4>AI assistant</h4><ul class="shot-cases"><li>The plan uses the goal, days and equipment given in the chat</li><li>Changing one detail updates the plan and keeps the rest</li><li>Each quick suggestion starts the right conversation</li><li>Photos and files are sent with the message</li><li>Questions outside training get a suitable reply</li><li>Send stays disabled while the message is empty</li><li>Closing the assistant returns to the dashboard</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">5</span>
+            <div><h4>My programs</h4><ul class="shot-cases"><li>Active, Shared and Expired each list the right programs <span class="case-tool">Katalon Studio</span></li><li>The Active label appears only on the running program</li><li>Days, weeks and training counts match the program</li><li>A program created by hand is added to the list</li><li>Programs with the same name open their own details</li><li>A program with 0 days opens without errors</li><li>Long names are shortened in the list and shown in full inside</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">6</span>
+            <div><h4>Active program</h4><ul class="shot-cases"><li>Start opens today's session, and later days stay locked</li><li>Done, Skipped and Adherence update after each day</li><li>The date of each day follows on from the start date</li><li>Editing changes this run only and leaves the original plan</li><li>View report shows the same numbers as this screen</li><li>Ending the program removes its Active status</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">7</span>
+            <div><h4>InBody</h4><ul class="shot-cases"><li>The empty message appears only when there are no tests</li><li>Add Test and Add First Test open the same upload window</li><li>Saving the first test replaces the empty message with the result</li><li>A second test shows the change since the first one</li><li>Moving between Nutrition and InBody keeps the data in both</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">8</span>
+            <div><h4>InBody upload</h4><ul class="shot-cases"><li>Values read from a photo and a PDF match the original report</li><li>Every value is shown for the user to confirm</li><li>A blurred or cropped photo shows a clear message</li><li>A file that is not an InBody report is rejected</li><li>Losing the connection during an upload allows another try</li><li>Closing the window before confirming saves nothing</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">9</span>
+            <div><h4>Program report</h4><ul class="shot-cases"><li>The percent matches the sessions done (1 of 5 is 20%)</li><li>Done, swapped, skipped and rest counts match the user's actions</li><li>The report and the dashboard show the same progress</li><li>Best streak and on time are correct after a missed day</li><li>The date range and number of days match the program</li><li>The ring and message are correct at 0% and 100%</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">10</span>
+            <div><h4>Nutrition</h4><ul class="shot-cases"><li>Calories and macros match the food and its quantity <span class="case-tool">Postman</span></li><li>Adding or removing a food updates the meal and the daily total</li><li>The daily percent matches the intake (1208 of 2136 is 57%)</li><li>Going over a target shows 0 g left, never a negative number</li><li>Each food is saved under the meal it was added to</li><li>Changing the daily target updates the percent and what is left</li><li>A new day starts from zero and keeps the previous day</li></ul><div class="tag-row"><span class="tag">AI Feature Testing</span><span class="tag">Katalon Studio</span><span class="tag">Postman</span><span class="tag">JMeter</span><span class="tag">Trello</span></div></div>
+          </div></div>
+        </article>
+      </div>
+    </div>
+    <div class="app-line" style="--c:#d9737f" aria-hidden="true"><i></i></div>
+    <div class="show" style="--app:#d9737f">
+      <div class="show-side"><div class="show-stick">
+        <div class="phone-row"><button type="button" class="turn prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.500 6.500 6.500"/></svg></button>
+        <div class="phone-tilt"><div class="phone"><div class="screen">
+          <img class="on" loading="lazy" src="screens/souq-01.webp" alt="SOUQ: Home listings" width="600" height="1246" decoding="async">
+          <img data-src="screens/souq-02.webp" alt="SOUQ: Projects" width="600" height="1246" decoding="async">
+          <img data-src="screens/souq-03.webp" alt="SOUQ: Property filters" width="600" height="1246" decoding="async">
+          <img data-src="screens/souq-04.webp" alt="SOUQ: Listings sorted by nearest" width="600" height="1246" decoding="async">
+          <img data-src="screens/souq-05.webp" alt="SOUQ: Favorites" width="600" height="1246" decoding="async">
+          <img data-src="screens/souq-06.webp" alt="SOUQ: Map regions" width="600" height="1246" decoding="async">
+          <img data-src="screens/souq-07.webp" alt="SOUQ: Map filters" width="600" height="1246" decoding="async">
+          <img data-src="screens/souq-08.webp" alt="SOUQ: Messages" width="600" height="1246" decoding="async">
+          <img data-src="screens/souq-09.webp" alt="SOUQ: My account" width="600" height="1246" decoding="async">
+          <img data-src="screens/souq-10.webp" alt="SOUQ: Account and app settings" width="600" height="1246" decoding="async">
+        </div></div></div>
+        <button type="button" class="turn next" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.500 5.500 6.500 6.500-6.500 6.500"/></svg></button></div>
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="apps" role="group" aria-label="Jump to a project"><button type="button">Daleel</button><button type="button">Nafas</button><button type="button" aria-current="true">SOUQ</button><button type="button">KOFE</button><button type="button">Studio HD</button></div>
+      </div></div>
+      <div class="show-steps">
+        <article class="app" id="souq" style="--c:#d9737f">
+          <div class="step step-intro" data-n="1" style="--n:1"><div class="stay">
+            <div class="app-meta"><span>Web</span><span>Mar 2025 to Dec 2025</span></div>
+            <h3>SOUQ</h3>
+            <p class="app-role">QA Engineer, real estate platform</p>
+            <p class="app-sum">A real estate platform for publishing and finding property ads for rent or sale, with filters, a map, favorites and chat. I owned its QA lifecycle. Here is a selection of the test cases I prepared for it.</p>
+            <div class="app-links">
+              <a class="case" href="souq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg>Case study</a>
+            </div>
+          </div>
+          </div>
+                    <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">2</span>
+            <div><h4>Projects</h4><ul class="shot-cases"><li>Each card shows the right project name, city and logo</li><li>Opening a project shows only its own properties</li><li>The property count matches the ads inside the project</li><li>Adding or removing a property updates the count</li><li>A project with 0 properties opens with a clear message</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">3</span>
+            <div><h4>Property filters</h4><ul class="shot-cases"><li>Each filter returns only matching ads <span class="case-tool">Katalon Studio</span></li><li>Filters used together return ads that match all of them</li><li>The number on the button matches the ads shown (338)</li><li>Choosing a city lists only its own districts</li><li>Search finds an ad by its number or the phone number</li><li>Saved filters and recent searches apply the same choices again</li><li>Reset clears every choice and the active filters count</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">4</span>
+            <div><h4>Sorted by nearest</h4><ul class="shot-cases"><li>Nearest orders the ads by real distance from the user</li><li>Nearest shows a clear message when location is off</li><li>Price and Recent each put the ads in the right order</li><li>Changing the order keeps the active filters</li><li>Price, rental period and area match the ad itself</li><li>Details that do not apply are hidden, like bedrooms for a building</li><li>Scrolling down shows no repeated or missing ads</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">5</span>
+            <div><h4>Favorites</h4><ul class="shot-cases"><li>A saved ad appears here, and a removed one disappears <span class="case-tool">Postman</span></li><li>Each card shows the same details as the original ad</li><li>Saving the same ad twice adds it only once</li><li>Favorites are kept after signing out and back in</li><li>An ad deleted by its owner is handled without errors</li><li>A clear message shows when there are no favorites</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">6</span>
+            <div><h4>Map regions</h4><ul class="shot-cases"><li>All 12 governorates appear in the right place on the map</li><li>Choosing a region opens the ads of that region only</li><li>For Rent and For Sell each show their own ads</li><li>Zooming in separates labels that are close together</li><li>The location button moves the map to the user's position</li><li>Changing the map layer keeps the region and the filters</li><li>The List button shows the same ads as the map</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">7</span>
+            <div><h4>Map filters</h4><ul class="shot-cases"><li>Each pin sits at the real location of its ad</li><li>The price on each pin matches the ad it opens</li><li>Only ads inside the border of the chosen region are shown</li><li>Choosing Apartment, Villa or Studio keeps only that type</li><li>The number of ads shown matches the pins on the map</li><li>Moving or zooming the map updates the pins and the number</li><li>Closing the region label brings back all regions</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">8</span>
+            <div><h4>Messages</h4><ul class="shot-cases"><li>Messages are sent and received in the right order <span class="case-tool">Postman</span></li><li>A new message moves its conversation to the top</li><li>The date and time match the last message</li><li>Search finds a conversation by the person's name</li><li>A message sent with no connection is not lost or sent twice</li><li>A user cannot open a conversation that is not theirs</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">9</span>
+            <div><h4>My account</h4><ul class="shot-cases"><li>Each item in the list opens its own page</li><li>Changes to personal info are saved and shown after signing in again</li><li>After a password change, only the new password works</li><li>An ad the user hides leaves the results and appears in Hidden Ads</li><li>Upgrade opens the seller plans, and Current Plan shows the right one</li><li>Account pages cannot be opened after signing out</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">10</span>
+            <div><h4>Account and app settings</h4><ul class="shot-cases"><li>Turning notifications off stops them, and turning them on brings them back</li><li>Changing the language updates every page, menu and button</li><li>Arabic turns the layout right to left with no cut text</li><li>Prices, dates and numbers stay correct in both languages</li><li>The chosen language and notification setting are kept after a restart</li></ul><div class="tag-row"><span class="tag">Katalon Studio</span><span class="tag">API Testing</span><span class="tag">Postman Automation</span><span class="tag">Jira</span><span class="tag">Risk-Based Testing</span><span class="tag">Geolocation</span></div></div>
+          </div></div>
+        </article>
+      </div>
+    </div>
+    <div class="app-line" style="--c:#6fa8dc" aria-hidden="true"><i></i></div>
+    <div class="show" style="--app:#6fa8dc">
+      <div class="show-side"><div class="show-stick">
+        <div class="phone-row"><button type="button" class="turn prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.500 6.500 6.500"/></svg></button>
+        <div class="phone-tilt"><div class="phone"><div class="screen">
+          <img class="on" loading="lazy" src="screens/kofe-01.webp" alt="KOFE App: Home screen" width="600" height="1246" decoding="async">
+          <img data-src="screens/kofe-02.webp" alt="KOFE App: Order, earn and redeem in one app" width="600" height="1246" decoding="async">
+          <img data-src="screens/kofe-03.webp" alt="KOFE App: Order ahead" width="600" height="1246" decoding="async">
+          <img data-src="screens/kofe-04.webp" alt="KOFE App: Choosing a coffee" width="600" height="1246" decoding="async">
+          <img data-src="screens/kofe-05.webp" alt="KOFE App: Rewards balance" width="600" height="1246" decoding="async">
+          <img data-src="screens/kofe-06.webp" alt="KOFE App: Redeeming a free drink" width="600" height="1246" decoding="async">
+          <img data-src="screens/kofe-07.webp" alt="KOFE App: Loyalty cards" width="600" height="1246" decoding="async">
+          <img data-src="screens/kofe-08.webp" alt="KOFE App: Coffee shops nearby" width="600" height="1246" decoding="async">
+        </div></div></div>
+        <button type="button" class="turn next" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.500 5.500 6.500 6.500-6.500 6.500"/></svg></button></div>
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="apps" role="group" aria-label="Jump to a project"><button type="button">Daleel</button><button type="button">Nafas</button><button type="button">SOUQ</button><button type="button" aria-current="true">KOFE</button><button type="button">Studio HD</button></div>
+      </div></div>
+      <div class="show-steps">
+        <article class="app" id="kofe" style="--c:#6fa8dc">
+          <div class="step step-intro" data-n="1" style="--n:1"><div class="stay">
+            <div class="app-meta"><span>iOS &amp; Android</span><span>May 2024 to Jan 2025</span></div>
+            <h3>KOFE App</h3>
+            <p class="app-role">QA Engineer, ordering and payments</p>
+            <p class="app-sum">A coffee app for finding nearby shops, ordering ahead, paying, and collecting beans to redeem for rewards. I tested it on iOS and Android, from choosing a drink to payment. Here is a selection of the test cases I prepared for it.</p>
+            <div class="app-links">
+              <a class="case" href="kofe.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg>Case study</a>
+              <a href="https://apps.apple.com/jo/app/kofe/id6738706225" target="_blank" rel="noopener" aria-label="KOFE App on the App Store"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Store</a>
+            </div>
+          </div>
+          </div>
+                    <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">2</span>
+            <div><h4>Order, earn and redeem</h4><ul class="shot-cases"><li>An order goes from choosing a drink to payment <span class="case-tool">Katalon Studio</span></li><li>The beans earned appear in the balance of the right shop</li><li>A failed or cancelled payment adds no beans</li><li>Closing the app during payment does not charge twice</li><li>The same journey gives the same result on iOS and Android</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">3</span>
+            <div><h4>Order ahead</h4><ul class="shot-cases"><li>Counter pickup and car pickup reach the shop as the right type</li><li>Only shops that offer car pickup appear under Curb side</li><li>Accepted, declined and cancelled payments show the right result <span class="case-tool">Postman</span></li><li>The discount code lowers the total by the right amount (1%)</li><li>Order Again brings back the same shop and items</li><li>The number of Caffeinators available is right for each shop</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">4</span>
+            <div><h4>Choosing a coffee</h4><ul class="shot-cases"><li>The photo, name and description match the chosen drink</li><li>Extras and quantity together give the right total</li><li>The quantity cannot go below 1</li><li>A special request reaches the shop in Arabic and in English</li><li>The cart keeps the chosen extras, quantity and request</li><li>Closing the page adds nothing to the cart</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">5</span>
+            <div><h4>Rewards balance</h4><ul class="shot-cases"><li>One bean is added per 0.1 JOD (checked at 0.09, 0.10 and 0.11)</li><li>The balance matches the user data in the API <span class="case-tool">Postman</span></li><li>Beans left for the Silver Card stay correct after redeeming</li><li>Each reward shows its right name and bean cost</li><li>A reward above the balance cannot be taken (300 with 210)</li><li>The history lists earned and used beans in date order</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">6</span>
+            <div><h4>Redeeming a free drink</h4><ul class="shot-cases"><li>A full slide redeems the reward, and a partial slide does not</li><li>The right number of beans is taken (210 becomes 185)</li><li>Exactly 25 beans is enough, and 24 is not</li><li>Sliding twice quickly takes the beans only once</li><li>Losing the connection never takes beans without a reward</li><li>The redeemed drink can be used once on the checkout page</li><li>Closing the window keeps the balance the same</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">7</span>
+            <div><h4>Loyalty cards</h4><ul class="shot-cases"><li>Each shop shows its own card, beans and tier</li><li>The tier changes at the exact number of beans, not one before</li><li>The beans value of the tier (X2) is applied to the next order</li><li>Beans left for the next tier go down after each order</li><li>Each tier shows its own name and color</li><li>Opening a card shows the rewards of that shop</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">8</span>
+            <div><h4>Coffee shops nearby</h4><ul class="shot-cases"><li>The distance shown matches the real distance to the shop</li><li>The list goes from the nearest shop to the farthest</li><li>A new location updates the shops and distances</li><li>A clear message shows when location is off</li><li>Show Branches lists the right number of branches (4 and 3)</li><li>Each branch appears in the right place on the map</li><li>A shop with no rating shows dashes, not a zero</li></ul><div class="tag-row"><span class="tag">Payment Flow Testing</span><span class="tag">Katalon Studio</span><span class="tag">API Automation</span><span class="tag">Cross-Platform QA</span><span class="tag">Jira</span></div></div>
+          </div></div>
+        </article>
+      </div>
+    </div>
+    <div class="app-line" style="--c:#d8b26a" aria-hidden="true"><i></i></div>
+    <div class="show" style="--app:#d8b26a">
+      <div class="show-side"><div class="show-stick">
+        <div class="phone-row"><button type="button" class="turn prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.500 6.500 6.500"/></svg></button>
+        <div class="phone-tilt"><div class="phone"><div class="screen">
+          <img class="on" loading="lazy" src="screens/studio-hd-01.webp" alt="Studio HD: Photo home" width="600" height="1246" decoding="async">
+          <img data-src="screens/studio-hd-02.webp" alt="Studio HD: Video home" width="600" height="1246" decoding="async">
+          <img data-src="screens/studio-hd-03.webp" alt="Studio HD: Photo search" width="600" height="1246" decoding="async">
+          <img data-src="screens/studio-hd-04.webp" alt="Studio HD: Video search" width="600" height="1246" decoding="async">
+          <img data-src="screens/studio-hd-05.webp" alt="Studio HD: Categories" width="600" height="1246" decoding="async">
+          <img data-src="screens/studio-hd-06.webp" alt="Studio HD: Favorites" width="600" height="1246" decoding="async">
+        </div></div></div>
+        <button type="button" class="turn next" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.500 5.500 6.500 6.500-6.500 6.500"/></svg></button></div>
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="apps" role="group" aria-label="Jump to a project"><button type="button">Daleel</button><button type="button">Nafas</button><button type="button">SOUQ</button><button type="button">KOFE</button><button type="button" aria-current="true">Studio HD</button></div>
+      </div></div>
+      <div class="show-steps">
+        <article class="app" id="studio-hd" style="--c:#d8b26a">
+          <div class="step step-intro" data-n="1" style="--n:1"><div class="stay">
+            <div class="app-meta"><span>iOS &amp; Android</span><span>May 2024 to Sep 2024</span></div>
+            <h3>Studio HD</h3>
+            <p class="app-role">QA Engineer, media and content library app</p>
+            <p class="app-sum">A photo and video library for finding wallpapers by search or category, then downloading, saving and sharing them. I owned its QA on iOS and Android. Here is a selection of the test cases I prepared for it.</p>
+            <div class="app-links">
+              <a class="case" href="studio-hd.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg>Case study</a>
+              <a href="https://apps.apple.com/jo/app/studio-hd/id6473664481" target="_blank" rel="noopener" aria-label="Studio HD on the App Store"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=mahdi.app.wallpapersfreehd&amp;hl=en_US" target="_blank" rel="noopener" aria-label="Studio HD on Google Play"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm401.4 214.5l-59.7-34.6-65.5 65.5 65.5 65.5 60.1-34.9c17.6-10.6 17.6-46.9-.4-61.5zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>Google Play</a>
+            </div>
+          </div>
+          </div>
+                    <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">2</span>
+            <div><h4>Video home</h4><ul class="shot-cases"><li>Each video plays from start to end with picture and sound in sync</li><li>Switching between Photos and Videos shows the right content</li><li>Only one video plays at a time</li><li>A call or leaving the app pauses the video, and it resumes after</li><li>A downloaded video is saved to the phone and plays offline</li><li>Scrolling down loads more videos with no repeats or empty cards</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">3</span>
+            <div><h4>Photo search</h4><ul class="shot-cases"><li>Searching for "sea" shows only photos that match</li><li>Capital letters and extra spaces do not change the results</li><li>A word with no results shows a clear message</li><li>Clearing the search removes the old results</li><li>A new search replaces the old results, even when typed quickly</li><li>A photo from the results is downloaded in full quality</li><li>Searching with no connection shows a message and allows a retry</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">4</span>
+            <div><h4>Video search</h4><ul class="shot-cases"><li>Searching for "football" shows videos only, with no photos</li><li>Each result plays the same video shown on its cover</li><li>Moving to Photos and back keeps the right search in each tab</li><li>Coming back from a video keeps the results and scroll position</li><li>Sharing opens the phone share menu and sends the right video</li><li>The same search works the same way on iOS and Android</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">5</span>
+            <div><h4>Categories</h4><ul class="shot-cases"><li>Each category opens content that matches its name</li><li>Photos and Videos each open their own content in a category</li><li>The refresh button changes the photo at the top</li><li>Favorite, download and share act on the photo shown at the top</li><li>Every category shows its cover and full name</li><li>Going back from a category returns to the same place in the list</li></ul></div>
+          </div></div>
+          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
+            <span class="step-icon shot-no" aria-hidden="true">6</span>
+            <div><h4>Favorites</h4><ul class="shot-cases"><li>Tapping the heart adds the item here and turns the heart red</li><li>Tapping the red heart removes the item and updates every screen</li><li>Saved photos and videos each appear in their own tab</li><li>Tapping the heart quickly many times never saves an item twice</li><li>Favorites are kept after closing and updating the app</li><li>A clear message shows when there are no favorites</li></ul><div class="tag-row"><span class="tag">Media Testing</span><span class="tag">Search &amp; Filtering</span><span class="tag">UI Validation</span><span class="tag">Manual Testing</span></div></div>
+          </div></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Toolkit</div>
+      <h2>What I test with</h2>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-row">
+        <div class="skill-col">
+          <h3>Automation</h3><p class="skill-tool">Katalon Studio</p>
+          <ul><li><span>Web UI automation</span></li><li><span>Mobile automation (Android &amp; iOS)</span></li><li><span>Data-driven testing</span></li><li><span>Object repository</span></li><li><span>Custom keywords</span></li><li><span>Groovy</span></li></ul>
+        </div>
+        <div class="skill-col">
+          <h3>API</h3><p class="skill-tool">Postman</p>
+          <ul><li><span>REST API testing</span></li><li><span>API test automation</span></li><li><span>Collections &amp; environments</span></li><li><span>Pre-request &amp; test scripts</span></li><li><span>JavaScript assertions</span></li><li><span>Authentication &amp; authorization</span></li></ul>
+        </div>
+        <div class="skill-col">
+          <h3>Performance</h3><p class="skill-tool">JMeter</p>
+          <ul><li><span>Load testing</span></li><li><span>Stress testing</span></li><li><span>Results analysis</span></li></ul>
+        </div>
+        <div class="skill-col">
+          <h3>Test design</h3><p class="skill-tool">Techniques</p>
+          <ul><li><span>Test planning</span></li><li><span>Test case design</span></li><li><span>Risk-based testing</span></li><li><span>Equivalence partitioning</span></li><li><span>Boundary value analysis</span></li><li><span>State transition</span></li><li><span>Defect lifecycle</span></li><li><span>Agile · Scrum</span></li></ul>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-col">
+          <h3>Test types</h3><p class="skill-tool">Manual</p>
+          <ul><li><span>Functional</span></li><li><span>Regression</span></li><li><span>Smoke</span></li><li><span>Exploratory</span></li><li><span>End-to-end</span></li><li><span>Integration</span></li><li><span>Cross-browser</span></li><li><span>Full mobile testing (iOS &amp; Android)</span></li><li><span>Emulators &amp; simulators</span></li><li><span>UAT support</span></li></ul>
+        </div>
+        <div class="skill-col">
+          <h3>Data</h3><p class="skill-tool">SQL</p>
+          <ul><li><span>Database testing</span></li><li><span>Data validation</span></li><li><span>Queries (SELECT, JOIN, GROUP BY)</span></li></ul>
+        </div>
+        <div class="skill-col">
+          <h3>Bug tracking tool</h3>
+          <ul><li><span>Jira</span></li><li><span>Trello</span></li></ul>
+        </div>
+        <div class="skill-col">
+          <h3>Tools &amp; tech</h3>
+          <ul><li><span>TestFlight</span></li><li><span>JavaScript</span></li><li><span>HTML / CSS</span></li><li><span>Git</span></li><li><span>CI/CD (Basic)</span></li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Credentials</div>
+      <h2>Certifications &amp; education</h2>
+      <p>One degree and five learning paths, covering testing, automation, SQL, Jira and AI tools.</p>
+    </div>
+    <div class="creds-list">
+      <div class="cred-col">
+      <article class="cred" style="--o:1">
+        <header class="cred-head"><div><h3>B.A. Finance &amp; Banking</h3><p class="cred-by">Al al-Bayt University</p></div><span class="cred-kind">Degree</span></header>
+        
+      </article>
+      <article class="cred" style="--o:4">
+        <header class="cred-head"><div><h3>SQL &amp; Databases</h3><p class="cred-by">LinkedIn Learning, 5 course certificates</p></div></header>
+        <p class="cred-line">From how a table is designed to why a query is slow, with SQL for testers along the way.</p>
+        <ul class="cred-badges"><li><span>Programming Foundations: Databases</span><a class="cred-verify" href="certificates/programming-foundations-databases.pdf" target="_blank" rel="noopener" aria-label="View the Programming Foundations: Databases certificate (PDF)">View<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>Learning SQL Programming</span><a class="cred-verify" href="certificates/learning-sql-programming.pdf" target="_blank" rel="noopener" aria-label="View the Learning SQL Programming certificate (PDF)">View<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>SQL Essential Training</span><a class="cred-verify" href="certificates/sql-essential-training.pdf" target="_blank" rel="noopener" aria-label="View the SQL Essential Training certificate (PDF)">View<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>SQL for Testers</span><a class="cred-verify" href="certificates/sql-for-testers.pdf" target="_blank" rel="noopener" aria-label="View the SQL for Testers certificate (PDF)">View<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>Advanced SQL for Query Tuning &amp; Performance Optimization</span><a class="cred-verify" href="certificates/advanced-sql-query-tuning.pdf" target="_blank" rel="noopener" aria-label="View the Advanced SQL for Query Tuning and Performance Optimization certificate (PDF)">View<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li></ul>
+      </article>
+      <article class="cred" style="--o:6">
+        <header class="cred-head"><div><h3>Claude Academy</h3><p class="cred-by">Anthropic, 5 course completion badges</p></div></header>
+        <p class="cred-line">From Claude basics to building with Claude Code, then teaching AI fluency to others.</p>
+        <ul class="cred-badges"><li><span>Claude 101</span><a class="cred-verify" href="https://academy.claude.com/verify/cebbae385f00241f0f0a3b0e8da1c3a3" target="_blank" rel="noopener" aria-label="Verify Claude 101">Verify<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>Claude Code 101</span><a class="cred-verify" href="https://academy.claude.com/verify/a9e18f8baff747b7b77eee10f0e5e6b3" target="_blank" rel="noopener" aria-label="Verify Claude Code 101">Verify<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>Claude Code in action</span><a class="cred-verify" href="https://academy.claude.com/verify/c4d12199f3b4000d8a6eb68338061e4f" target="_blank" rel="noopener" aria-label="Verify Claude Code in action">Verify<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>AI Fluency for builders</span><a class="cred-verify" href="https://academy.claude.com/verify/41ac5afec701445e8ee2206c82afebcf" target="_blank" rel="noopener" aria-label="Verify AI Fluency for builders">Verify<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>Teaching AI Fluency</span><a class="cred-verify" href="https://academy.claude.com/verify/e00dcbb95bd907c47bce31e8e4c4c399" target="_blank" rel="noopener" aria-label="Verify Teaching AI Fluency">Verify<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li></ul>
+      </article>
+      </div>
+      <div class="cred-col">
+      <article class="cred" style="--o:2">
+        <header class="cred-head"><div><h3>Software Quality Assurance Engineering</h3><p class="cred-by">Princess Sumaya University</p></div></header>
+        <p class="cred-line">Testing by hand first, then automating it. Both halves of the job, from the same program.</p>
+        <ol class="cred-modules"><li><h4><span>Software Quality Assurance (Manual)</span></h4><ul class="cred-points"><li>Software testing fundamentals and the QA lifecycle</li><li>Test case design and defect management practices</li><li>Hands-on testing exercises across real-world scenarios</li></ul></li><li><h4><span>Software Quality Assurance Engineering (Automation)</span></h4></li></ol>
+      </article>
+      <article class="cred" style="--o:3">
+        <header class="cred-head"><div><h3>ISTQB Foundation Level (CTFL)</h3><p class="cred-by">Certified Tester, Foundation Level</p></div><span class="cred-status">In progress</span></header>
+        <p class="cred-line">Studying the standard terms and techniques that QA teams share.</p>
+        <ul class="cred-points"><li>Core testing principles and the fundamental test process</li><li>Static and dynamic testing techniques</li><li>Test management, tools, and industry-standard terminology</li></ul>
+      </article>
+      <article class="cred" style="--o:5">
+        <header class="cred-head"><div><h3>Agile Project Management with Jira Cloud</h3><p class="cred-by">LinkedIn Learning, 3 course certificates</p></div></header>
+        <p class="cred-line">From setting up a board to automating the work that moves across it.</p>
+        <ul class="cred-badges"><li><span>Projects, Boards, and Issues</span><a class="cred-verify" href="certificates/jira-cloud-1-projects-boards-issues.pdf" target="_blank" rel="noopener" aria-label="View the Projects, Boards, and Issues certificate (PDF)">View<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>Lean and Agile Processes</span><a class="cred-verify" href="certificates/jira-cloud-2-lean-agile-processes.pdf" target="_blank" rel="noopener" aria-label="View the Lean and Agile Processes certificate (PDF)">View<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>Advanced Topics</span><a class="cred-verify" href="certificates/jira-cloud-3-advanced-topics.pdf" target="_blank" rel="noopener" aria-label="View the Advanced Topics certificate (PDF)">View<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li></ul>
+      </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-two">
+      <div class="about-main">
+      <div class="section-head">
+        <div class="eyebrow">About</div>
+        <h2>A bit about me</h2>
+      </div>
+      <div class="about-text">
+        <p>QA Engineer with 2+ years of experience as the <strong>sole QA</strong> on mobile and web products across iOS and Android, including an application with <strong>12,000+ downloads</strong>. Certified in Software QA Engineering (Automation) – Princess Sumaya University for Technology (<strong>PSUT</strong>). Hands-on experience with Web and Mobile Test <strong>Automation</strong> using <strong>Katalon Studio</strong> and <strong>Groovy</strong>, <strong>API Testing</strong> and <strong>Automation</strong> with <strong>Postman</strong>, and <strong>Performance</strong> Testing using <strong>JMeter</strong>, including <strong>Load</strong> and <strong>Stress</strong> Testing. Skilled in risk-based, regression, and end-to-end testing.</p>
+      </div>
+      </div>
+      <ul class="reach" id="contact">
+          <li><a href="https://www.linkedin.com/in/mousa-dar-ali-51860121a/" target="_blank" rel="noopener"><span class="reach-icon"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 448 512" fill="currentColor"><path d="M100.28 448H7.4V148.9h92.88zm-46.44-340C24.09 108 0 83.5 0 53.51a53.51 53.51 0 01107 0C107 83.5 82.94 108 53.84 108zM447.9 448h-92.68V302.4c0-34.7-.7-79.3-48.3-79.3-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3V448z"/></svg></span><span class="reach-label">LinkedIn</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li>
+          <li><a href="mailto:Mousadarali10@gmail.com"><span class="reach-icon"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 512 512" fill="currentColor"><path d="M64 112c-8.8 0-16 7.2-16 16v22.1L227.3 279.9c17 12.5 40.4 12.5 57.4 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16h384c8.8 0 16-7.2 16-16V212.2L322.9 322.5c-38.2 28.1-90.6 28.1-128.8 0L48 212.2zM0 128C0 92.7 28.7 64 64 64h384c35.3 0 64 28.7 64 64v256c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/></svg></span><span class="reach-label">Email</span><span class="reach-note">Mousadarali10@gmail.com</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li>
+          <li><a href="tel:+962798224939"><span class="reach-icon"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 512 512" fill="currentColor"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6l-40.4 49.3c-70.4-33.3-127.4-90.3-160.7-160.7l49.3-40.4c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg></span><span class="reach-label">Phone</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li>
+          <li><a href="Mousa_Dar_Ali_QA_Automation_Engineer_CV.pdf" download="Mousa_Dar_Ali_QA_Automation_Engineer_CV.pdf" data-cv><span class="reach-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="drop"><path d="M12 3.500V15M7 10.500l5 5 5-5"/></g><path d="M4.500 20.500h15"/></svg></span><span class="reach-label">My CV</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></li>
+        </ul>
+    </div>
+  </div>
+</section>
+
+
+<script>
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.hero video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  // nav scroll state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive:true });
+  // the hero ring and video rest while the hero is off screen
+  (function(){
+    var hero = document.querySelector('.hero'), vid = hero && hero.querySelector('video');
+    if (!hero || !('IntersectionObserver' in window)) return;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    new IntersectionObserver(function(l){ var on = l[l.length - 1].isIntersecting; hero.classList.toggle('off', !on);
+      if (vid && !still){ if (on) vid.play().catch(function(){}); else vid.pause(); } }).observe(hero);
+  })();
+
+  // projects: the phone follows the step you are reading
+  (function(){
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)'), small = matchMedia('(max-width:900px)');
+    var OUT = 'cubic-bezier(.23,1,.32,1)', DRAWER = 'cubic-bezier(.32,.72,0,1)', scenes = [];
+    function all(el, q){ return [].slice.call(el.querySelectorAll(q)); }
+
+    all(document, '.show').forEach(function(show, me){
+      var steps = all(show, '.step'), imgs = all(show, '.screen img'), tabs = all(show, '.apps button'), tickBox = show.querySelector('.ticks'),
+          phone = show.querySelector('.phone'), row = show.querySelector('.phone-row'), side = show.querySelector('.show-side'),
+          prev = show.querySelector('.turn.prev'), next = show.querySelector('.turn.next'), now = -1, running = [];
+      var stepOf = []; steps.forEach(function(s, k){ for (var n = 0; n < +s.dataset.n; n++) stepOf.push(k); });
+      tickBox.replaceChildren.apply(tickBox, imgs.map(function(){ return document.createElement('i'); }));
+
+      function load(i){ var m = imgs[i]; if (m && m.dataset.src){ m.src = m.dataset.src; m.removeAttribute('data-src'); } }
+      function only(i){ imgs.forEach(function(m, k){ m.classList.toggle('on', k === i); m.style.zIndex = ''; }); }
+      function stop(){ running.forEach(function(a){ a.cancel(); }); running = []; }
+      function go(i){
+        if (i === now) return;
+        var old = now, down = i > old; now = i;
+        steps.forEach(function(s, k){ s.classList.toggle('on', k === stepOf[i]); s.classList.toggle('past', k < stepOf[i]); });
+        texts.forEach(function(s, k){ s.classList.toggle('on', k === stepOf[i]); s.classList.toggle('past', k < stepOf[i]); });
+        [].forEach.call(tickBox.children, function(t, k){ t.classList.toggle('on', k === i); });
+        prev.disabled = me === 0 && i === 0; next.disabled = me === scenes.length - 1 && i === imgs.length - 1;
+        load(i); for (var n = 1; n < 4; n++){ load(i + n); load(i - n); }
+        stop();
+        if (old < 0 || reduce.matches || !phone.animate){ only(i); return; }
+        // the next screen slides in over the last one, the way a phone moves between screens
+        only(i); imgs[old].classList.add('on'); imgs[i].style.zIndex = 2;
+        running = [
+          imgs[i].animate([{ transform:'translateX(' + (down ? 100 : -100) + '%)' }, { transform:'none' }], { duration:480, easing:DRAWER }),
+          imgs[old].animate([{ transform:'none', filter:'brightness(1)' }, { transform:'translateX(' + (down ? -24 : 24) + '%)', filter:'brightness(.35)' }], { duration:480, easing:DRAWER, fill:'forwards' })
+        ];
+        running[0].onfinish = function(){ only(now); stop(); };
+      }
+
+      // where the reading line is, and how much of the first step has already passed when the phone comes to rest
+      function rest(){ return small.matches ? 74 + side.offsetHeight : 84; }
+      function line(){ return small.matches ? (74 + side.offsetHeight) * .75 + innerHeight * .25 : innerHeight * .5; }
+      function pick(){
+        var box = show.getBoundingClientRect(); if (box.bottom < -innerHeight || box.top > innerHeight * 2) return;
+        arrive();
+        var y = line(), best = 0, dist = 1e9, r = null;
+        steps.forEach(function(s, k){ var b = s.getBoundingClientRect(), d = y < b.top ? b.top - y : y > b.bottom ? y - b.bottom : 0; if (d < dist){ dist = d; best = k; r = b; } });
+        var lead = best === 0 ? line() - rest() : 0, n = +steps[best].dataset.n;
+        if (one){ go(held()); return; }
+        go(stepOf.indexOf(best) + Math.max(0, Math.min(n - 1, Math.floor((y - r.top - lead) / (r.height - lead) * n))));
+      }
+      // arrows, swipes and app names all move the page to the right screen, so text and phone never disagree
+      function to(i, jump){
+        var k = stepOf[i], r = steps[k].getBoundingClientRect(), n = +steps[k].dataset.n, part = i - stepOf.indexOf(k), lead = k === 0 ? line() - rest() : 0, y;
+        if (part === 0 && (k === 0 || small.matches)) y = r.top - rest() + 2;
+        else y = r.top + lead + (r.height - lead) * (part + .5) / n - line();
+        scrollTo({ top:scrollY + y, behavior:jump || reduce.matches ? 'instant' : 'smooth' });
+      }
+      var aim = -1, aimTimer = 0;
+      function by(d, jump){
+        var i = (aim > -1 ? aim : now) + d;
+        if (i < 0 || i > imgs.length - 1){ var other = scenes[me + d]; if (other) other.to(d > 0 ? 0 : other.count - 1, jump); return; }
+        aim = i; clearTimeout(aimTimer); aimTimer = setTimeout(function(){ aim = -1; }, 700); to(i, jump);
+      }
+      prev.addEventListener('click', function(e){ by(-1, e.detail === 0); }); next.addEventListener('click', function(e){ by(1, e.detail === 0); });
+      var sx = null, holder = show.querySelector('.phone-tilt');
+      holder.addEventListener('touchstart', function(e){ sx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive:true });
+      holder.addEventListener('touchend', function(e){ if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 36) by(dx < 0 ? 1 : -1); }, { passive:true });
+      tabs.forEach(function(t, k){ t.addEventListener('click', function(e){ scenes[k].to(0, e.detail === 0); }); });
+
+      // a new app: its phone turns in as it arrives, in its own colour
+      function arrive(){
+        if (!phone.style.transform) return;
+        var r = row.getBoundingClientRect(), seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0); if (seen < r.height * .28) return;
+        phone.style.transform = ''; if (reduce.matches) return;
+        phone.animate([{ transform:'rotateY(' + (r.top > 0 ? -90 : 90) + 'deg) scale(.9)' }, { transform:'rotateY(0) scale(1)' }], { duration:820, easing:OUT });
+      }
+      if ('IntersectionObserver' in window && phone.animate) new IntersectionObserver(function(list){
+        var e = list[list.length - 1]; if (reduce.matches){ phone.style.transform = ''; return; }
+        if (e.intersectionRatio === 0){ if (me) phone.style.transform = 'rotateY(90deg)'; } else arrive();
+      }, { threshold:[0, .28, .6] }).observe(row);
+
+      // one screen per step: the next screen starts exactly when the pinned text of the current one would start to move
+      var one = steps.every(function(s){ return s.dataset.n === '1'; }), rel = [];
+      function measure(){ rel = steps.map(function(s){ var c = s.firstElementChild; if (!c) return null; var cs = getComputedStyle(c);
+        return cs.position === 'sticky' ? parseFloat(cs.top) + c.offsetHeight + parseFloat(getComputedStyle(s).paddingBottom) : null; }); }
+      function held(){ var k = 0; for (var j = 1; j < steps.length; j++){ var lim = rel[j - 1] === null ? line() : rel[j - 1];
+        if (steps[j].getBoundingClientRect().top <= lim + 1) k = j; else break; } return k; }
+      // desktop: the texts leave their steps (which stay as scroll length) and stack in one pinned place
+      var texts = [], stack = null, rail = null, desk = matchMedia('(min-width:901px)'), col = show.querySelector('.show-steps');
+      function layout(){
+        if (desk.matches && !stack){
+          stack = document.createElement('div'); stack.className = 'text-stack'; var app = show.querySelector('.app'); if (app) stack.style.setProperty('--c', getComputedStyle(app).getPropertyValue('--c').trim());
+          steps.forEach(function(s){ var w = document.createElement('div'); w.className = s.className.replace(/\b(on|past)\b/g, '') + ' as-text';
+            while (s.firstChild) w.appendChild(s.firstChild); s.classList.add('spacer'); stack.appendChild(w); texts.push(w); });
+          rail = document.createElement('div'); rail.className = 'text-rail'; rail.appendChild(stack); col.insertBefore(rail, col.firstChild);
+        } else if (!desk.matches && stack){
+          texts.forEach(function(w, k){ while (w.firstChild) steps[k].appendChild(w.firstChild); steps[k].classList.remove('spacer'); });
+          rail.remove(); rail = null; stack = null; texts = [];
+        }
+        texts.forEach(function(w, k){ w.classList.toggle('on', steps[k].classList.contains('on')); w.classList.toggle('past', steps[k].classList.contains('past')); });
+      }
+      layout(); desk.addEventListener('change', function(){ layout(); measure(); });
+      measure(); addEventListener('resize', measure); addEventListener('load', measure);
+      function stay(){ show.style.setProperty('--stay', (side.offsetHeight + 74 + 14) + 'px'); }
+      stay(); addEventListener('resize', stay);
+      scenes.push({ pick:pick, to:to, count:imgs.length, start:function(){ go(0); } });
+    });
+
+    scenes.forEach(function(s){ s.start(); });
+    var queued = false;
+    function run(){ queued = false; scenes.forEach(function(s){ s.pick(); }); }
+    function ask(){ if (!queued){ queued = true; requestAnimationFrame(run); } }
+    addEventListener('scroll', ask, { passive:true }); addEventListener('resize', ask); run();
+  })();
+
+
+</script>
+
+<script>
+  // reveal sections gently as they scroll into view
+  (function(){
+    var targets = [];
+    function add(sel, stagger){
+      document.querySelectorAll(sel).forEach(function(el, i){
+        el.classList.add('reveal');
+        if (stagger) el.style.setProperty('--d', (Math.min(i, 5) * stagger) + 's');
+        targets.push(el);
+      });
+    }
+    add('section .section-head');
+    add('.degree');
+    add('.track-head');
+    document.querySelectorAll('.skills-table').forEach(function(g){
+      Array.prototype.forEach.call(g.children, function(el, i){ el.classList.add('reveal'); el.style.setProperty('--d', ((i % 2) * 0.08) + 's'); targets.push(el); });
+    });
+    document.querySelectorAll('.creds-list').forEach(function(g){
+      Array.prototype.forEach.call(g.children, function(el, i){ el.classList.add('reveal'); el.style.setProperty('--d', ((i % 2) * 0.08) + 's'); targets.push(el); });
+    });
+    add('.about-text');
+    add('.contact-box');
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      targets.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    targets.forEach(function(el){ io.observe(el); });
+  })();
+</script>
+<script>
+  // mouse interaction: edge glow, gentle tilt, magnetic buttons
+  (function(){
+    var fine = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!fine || reduce) return;
+    document.querySelectorAll('.glow').forEach(function(el){
+      el.addEventListener('pointermove', function(e){ var r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+    });
+    document.querySelectorAll('.tilt, .phone-tilt').forEach(function(el){
+      var max = el.classList.contains('phone-tilt') ? 8 : 3;
+      el.addEventListener('pointermove', function(e){ var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.style.transform = 'perspective(900px) rotateX(' + (-y * max).toFixed(2) + 'deg) rotateY(' + (x * max).toFixed(2) + 'deg)'; });
+      el.addEventListener('pointerleave', function(){ el.style.transform = ''; });
+    });
+    document.querySelectorAll('.btn, .nav-cta, .icon-badge, .cv-pill, .magnet').forEach(function(el){
+      el.classList.add('magnet');
+      el.addEventListener('pointermove', function(e){ var r = el.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+        el.style.transform = 'translate(' + (x * .08).toFixed(1) + 'px,' + (y * .12).toFixed(1) + 'px)'; });
+      el.addEventListener('pointerleave', function(){ el.style.transform = ''; });
+    });
+  })();
+</script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script>
+  // skills and contact. Without GSAP everything is simply visible in its final state.
+  document.addEventListener('DOMContentLoaded', function(){
+    if (!window.gsap || !window.ScrollTrigger) return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    var mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', function(){
+      gsap.utils.toArray('.skill-row').forEach(function(row){
+        var cols = row.querySelectorAll('.skill-col'), tl = gsap.timeline({ defaults:{ ease:'power3.out' }, scrollTrigger:{ trigger:row, start:'top 82%', once:true } });
+        tl.fromTo(row, { '--lx':0 }, { '--lx':1, duration:.7, ease:'power3.inOut' }, 0)
+          .fromTo(cols, { '--ly':0 }, { '--ly':1, duration:.7, stagger:.1, ease:'power3.inOut' }, .2);
+        cols.forEach(function(c, k){
+          var at = .3 + k * .14, items = c.querySelectorAll('li');
+          tl.from(c.querySelectorAll('h3, .skill-tool'), { y:22, autoAlpha:0, duration:.6, stagger:.06 }, at)
+            .from(items, { y:14, autoAlpha:0, duration:.45, stagger:.055 }, at + .2);
+        });
+      });
+      gsap.utils.toArray('.app-line i').forEach(function(l){
+        gsap.fromTo(l, { scaleX:0 }, { scaleX:1, ease:'none', scrollTrigger:{ trigger:l.parentNode, start:'top 92%', end:'top 38%', scrub:.4 } });
+      });
+      gsap.utils.toArray('.reach').forEach(function(u){ gsap.from(u.children, { y:20, autoAlpha:0, duration:.6, stagger:.07, ease:'power3.out', scrollTrigger:{ trigger:u, start:'top 86%', once:true } }); });
+    });
+    addEventListener('load', function(){ ScrollTrigger.refresh(); });
+  });
+</script>
+
+</body>
+</html>
