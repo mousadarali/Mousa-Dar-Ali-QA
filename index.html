@@ -533,10 +533,10 @@
   .work-grid{ display:grid; grid-template-columns:minmax(0,1fr) 184px; column-gap:52px; align-items:start; margin-right:calc(-1 * clamp(0px, 50vw - 614px, 112px)); }
   .work-apps{ grid-area:1/1; min-width:0; }
   /* ---------- the list beside the apps: a line runs through the icons, and a point of light walks down it with the visitor ---------- */
-  .app-rail{ grid-area:1/2; position:sticky; top:max(108px, calc(50vh - 170px)); z-index:3; }
+  .app-rail{ grid-area:1/2; position:sticky; top:max(108px, calc(50vh - 188px)); z-index:3; }
   .app-rail ol{ position:relative; isolation:isolate; list-style:none; display:grid; gap:12px; }
   /* the card of the current app. Its front edge arrives first and its back edge follows, so it stretches on the way like a drop */
-  .rail-card{ --rc:#cf8652; --t:0px; --r:0px; --b:0px; --l:0px; --round:21px; position:absolute; top:0; bottom:0; left:0; width:100%; pointer-events:none;
+  .rail-card{ --rc:#cf8652; --t:0px; --r:0px; --b:0px; --l:0px; --round:22px; position:absolute; top:0; bottom:0; left:0; width:100%; pointer-events:none;
     transition:--rc .6s ease, --b .36s var(--ease-out), --t .6s var(--ease-drawer), --r .36s var(--ease-out), --l .6s var(--ease-drawer); }
   .rail-card.up{ transition:--rc .6s ease, --t .36s var(--ease-out), --b .6s var(--ease-drawer), --l .36s var(--ease-out), --r .6s var(--ease-drawer); }
   .rail-card.still{ transition:none; }
@@ -544,14 +544,14 @@
   .rail-card::before{ z-index:-3; clip-path:inset(var(--t) var(--r) var(--b) var(--l) round var(--round)); background:linear-gradient(90deg, color-mix(in srgb, var(--rc) 62%, #17171d), color-mix(in srgb, var(--rc) 15%, #17171d)); }
   .rail-card::after{ z-index:-2; clip-path:inset(calc(var(--t) + 1px) calc(var(--r) + 1px) calc(var(--b) + 1px) calc(var(--l) + 1px) round calc(var(--round) - 1px)); background:linear-gradient(90deg, color-mix(in srgb, var(--rc) 25%, #111116), color-mix(in srgb, var(--rc) 6%, #0c0c10)); }
   .app-rail li:not(.rail-card){ position:relative; }
-  .app-rail a{ display:grid; grid-template-columns:44px 1fr; column-gap:13px; align-items:center; min-height:62px; padding:9px 12px 9px 9px; border-radius:21px; color:var(--text-dim); text-decoration:none; white-space:nowrap; }
+  .app-rail a{ display:grid; grid-template-columns:50px 1fr; column-gap:12px; align-items:center; min-height:68px; padding:9px 8px 9px 9px; border-radius:22px; color:var(--text-dim); text-decoration:none; white-space:nowrap; }
   /* the line between two icons, and the part of it already walked */
-  .rail-seg{ position:absolute; z-index:-1; left:30px; top:53px; width:2px; height:30px; border-radius:2px; background:#23242c; overflow:hidden; }
+  .rail-seg{ position:absolute; z-index:-1; left:33px; top:59px; width:2px; height:30px; border-radius:2px; background:#23242c; overflow:hidden; }
   .rail-seg b{ position:absolute; inset:0; background:linear-gradient(var(--from), var(--to)); transform:scaleY(0); transform-origin:50% 0; will-change:transform; }
   .rail-track{ display:none; }
-  .rail-light{ position:absolute; z-index:0; left:27px; top:27px; width:8px; height:8px; border-radius:50%; background:#fff; will-change:transform; box-shadow:0 0 0 2px color-mix(in srgb, var(--rc) 55%, transparent), 0 0 18px 4px var(--rc); }
+  .rail-light{ position:absolute; z-index:0; left:30px; top:30px; width:8px; height:8px; border-radius:50%; background:#fff; will-change:transform; box-shadow:0 0 0 2px color-mix(in srgb, var(--rc) 55%, transparent), 0 0 18px 4px var(--rc); }
   /* the icon fills with its colour from the side the light comes in, and drains towards the side it leaves */
-  .rail-ico{ position:relative; z-index:1; isolation:isolate; grid-row:1/3; width:44px; height:44px; border-radius:12px; display:grid; place-items:center; color:var(--c);
+  .rail-ico{ position:relative; z-index:1; isolation:isolate; grid-row:1/3; width:50px; height:50px; border-radius:13.5px; display:grid; place-items:center; color:var(--c);
     background:linear-gradient(170deg, color-mix(in srgb, var(--c) 17%, #1b1b22), color-mix(in srgb, var(--c) 5%, #0e0e12)); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c) 24%, transparent), inset 0 1px 0 rgba(255,255,255,.07);
     transition:color .3s ease .08s, box-shadow .45s ease, transform .16s var(--ease-out); }
   .rail-ico::before{ content:""; position:absolute; z-index:-1; inset:0; border-radius:inherit; background:linear-gradient(165deg, color-mix(in srgb, var(--c) 74%, #fff), var(--c) 62%); clip-path:circle(0% at 50% var(--side,0%)); transition:clip-path .75s cubic-bezier(.3,.6,.2,1); }
@@ -562,19 +562,17 @@
   .app-rail a[aria-current] .rail-ico{ color:#0b0b0e; box-shadow:0 14px 30px -12px var(--c), inset 0 1px 0 rgba(255,255,255,.35); }
   .app-rail a[aria-current] .rail-ico::before{ clip-path:circle(115% at 50% var(--side,0%)); }
   .app-rail a:active .rail-ico{ transform:scale(.94); }
-  /* the real app icons: a little asleep in the list, and when the light reaches one it wakes: the shade lifts, it breathes once and a shine passes over it */
+  /* the real app icons: when the light reaches one it wakes: it breathes once and a shine passes over it */
+  .rail-ico.real::before{ content:none; }
   .rail-ico.real{ overflow:hidden; background:#121217; box-shadow:0 6px 14px -8px #000; }
   .rail-ico.real img{ display:block; width:100%; height:100%; border-radius:inherit; }
-  .rail-ico.real::before{ z-index:1; background:#08080a; clip-path:none; opacity:.14; box-shadow:none; transition:opacity .45s ease; }
   .rail-ico.real::after{ content:""; position:absolute; z-index:2; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 1px rgba(255,255,255,.13), inset 0 1px 0 rgba(255,255,255,.14);
     background:linear-gradient(115deg, transparent 38%, rgba(255,255,255,.55) 50%, transparent 62%) no-repeat 0 0/300% 100%; background-position:100% 0; }
   .app-rail a[aria-current] .rail-ico.real{ box-shadow:0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent), 0 12px 28px -8px var(--c); }
-  .app-rail a[aria-current] .rail-ico.real::before{ clip-path:none; opacity:0; }
   .app-rail a:focus-visible{ outline:2px solid var(--c); outline-offset:2px; }
   .pick, .app-rail a, .turn{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
   @media (hover:hover) and (pointer:fine){
     .app-rail a:hover .rail-name{ color:#fff; }
-    .app-rail a:hover .rail-ico.real::before{ opacity:0; }
     .app-rail a:not([aria-current]):hover .rail-ico{ box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c) 72%, transparent), inset 0 1px 0 rgba(255,255,255,.1); }
   }
   @media (prefers-reduced-motion:no-preference){
@@ -683,11 +681,11 @@
   /* narrow laptops and wide tablets: a smaller phone and a slimmer list leave the text enough room */
   @media (min-width:1001px) and (max-width:1240px){
     .work-grid{ grid-template-columns:minmax(0,1fr) 150px; column-gap:28px; }
-    .app-rail a{ grid-template-columns:38px 1fr; column-gap:10px; min-height:56px; padding:9px 8px 9px 9px; border-radius:19px; }
+    .app-rail a{ grid-template-columns:42px 1fr; column-gap:9px; min-height:60px; padding:9px 4px 9px 9px; border-radius:19px; }
     .rail-card{ --round:19px; }
-    .rail-ico{ width:38px; height:38px; border-radius:11px; }
-    .rail-seg{ left:27px; top:47px; }
-    .rail-light{ left:24px; top:24px; }
+    .rail-ico{ width:42px; height:42px; border-radius:11.5px; }
+    .rail-seg{ left:29px; top:51px; }
+    .rail-light{ left:26px; top:26px; }
     .rail-name{ font-size:15px; }
     .rail-sub{ font-size:12px; }
     .app{ column-gap:36px; }
@@ -1086,12 +1084,12 @@
     <div class="work-grid">
       <div class="app-rail" role="navigation" aria-label="Go to a project">
         <ol>
-          <li style="--i:0;--from:#cf8652;--to:#8e8be0"><a href="#tamra" style="--c:#cf8652" aria-current="location"><span class="rail-ico real"><img src="icons/tamra.webp" alt="" width="124" height="124" decoding="async"></span><span class="rail-name">Tamra</span><span class="rail-sub">iOS &amp; Android</span></a></li>
-          <li style="--i:1;--from:#8e8be0;--to:#5fc79a"><a href="#daleel" style="--c:#8e8be0"><span class="rail-ico real"><img src="icons/daleel.webp" alt="" width="124" height="124" decoding="async"></span><span class="rail-name">Daleel</span><span class="rail-sub">iOS &amp; Android</span></a></li>
-          <li style="--i:2;--from:#5fc79a;--to:#d9737f"><a href="#nafas" style="--c:#5fc79a"><span class="rail-ico real"><img src="icons/nafas.webp" alt="" width="124" height="124" decoding="async"></span><span class="rail-name">Nafas</span><span class="rail-sub">Web</span></a></li>
-          <li style="--i:3;--from:#d9737f;--to:#6fa8dc"><a href="#souq" style="--c:#d9737f"><span class="rail-ico real"><img src="icons/alliwan.webp" alt="" width="124" height="124" decoding="async"></span><span class="rail-name">Alliwan</span><span class="rail-sub">Web</span></a></li>
-          <li style="--i:4;--from:#6fa8dc;--to:#d8b26a"><a href="#kofe" style="--c:#6fa8dc"><span class="rail-ico real"><img src="icons/kofe.webp" alt="" width="124" height="124" decoding="async"></span><span class="rail-name">KOFE</span><span class="rail-sub">iOS &amp; Android</span></a></li>
-          <li style="--i:5"><a href="#studio-hd" style="--c:#d8b26a"><span class="rail-ico real"><img src="icons/studio-hd.webp" alt="" width="124" height="124" decoding="async"></span><span class="rail-name">Studio HD</span><span class="rail-sub">iOS &amp; Android</span></a></li>
+          <li style="--i:0;--from:#cf8652;--to:#8e8be0"><a href="#tamra" style="--c:#cf8652" aria-current="location"><span class="rail-ico real"><img src="icons/tamra.webp" alt="" width="192" height="192" decoding="async"></span><span class="rail-name">Tamra</span><span class="rail-sub">iOS &amp; Android</span></a></li>
+          <li style="--i:1;--from:#8e8be0;--to:#5fc79a"><a href="#daleel" style="--c:#8e8be0"><span class="rail-ico real"><img src="icons/daleel.webp" alt="" width="192" height="192" decoding="async"></span><span class="rail-name">Daleel</span><span class="rail-sub">iOS &amp; Android</span></a></li>
+          <li style="--i:2;--from:#5fc79a;--to:#d9737f"><a href="#nafas" style="--c:#5fc79a"><span class="rail-ico real"><img src="icons/nafas.webp" alt="" width="192" height="192" decoding="async"></span><span class="rail-name">Nafas</span><span class="rail-sub">Web</span></a></li>
+          <li style="--i:3;--from:#d9737f;--to:#6fa8dc"><a href="#souq" style="--c:#d9737f"><span class="rail-ico real"><img src="icons/alliwan.webp" alt="" width="192" height="192" decoding="async"></span><span class="rail-name">Alliwan</span><span class="rail-sub">Web</span></a></li>
+          <li style="--i:4;--from:#6fa8dc;--to:#d8b26a"><a href="#kofe" style="--c:#6fa8dc"><span class="rail-ico real"><img src="icons/kofe.webp" alt="" width="192" height="192" decoding="async"></span><span class="rail-name">KOFE</span><span class="rail-sub">iOS &amp; Android</span></a></li>
+          <li style="--i:5"><a href="#studio-hd" style="--c:#d8b26a"><span class="rail-ico real"><img src="icons/studio-hd.webp" alt="" width="192" height="192" decoding="async"></span><span class="rail-name">Studio HD</span><span class="rail-sub">iOS &amp; Android</span></a></li>
         </ol>
       </div>
 
