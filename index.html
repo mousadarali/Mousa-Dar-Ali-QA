@@ -94,27 +94,31 @@
 
   /* ---------- NAV ---------- */
   nav{
-    position:fixed; top:0; left:0; right:0; z-index:100;
+    position:fixed; top:0; left:0; right:0; z-index:100; container-type:inline-size;
     display:flex; align-items:center; justify-content:space-between;
     padding:20px 32px;
-    background:rgba(8,8,8,.78);
-    backdrop-filter:blur(14px);
-    border-bottom:1px solid transparent;
-    transition:border-color .3s ease, background .3s ease;
+    --half:392px; --edge:12px; --side-l:26px; --side-r:10px; --pad-x:32px;   /* the capsule: half of its width, its distance from the screen, the room at its two ends */
   }
-  nav.scrolled{ border-color:var(--border); background:rgba(8,8,8,.94); }
+  /* the glass behind the header. When the page moves down it closes into a capsule, and the name and the buttons travel with its two ends */
+  .nav-glass, .nav-glass::before{ position:absolute; inset:0; clip-path:inset(0 0 0 0 round 0px); pointer-events:none; }
+  .nav-glass{ z-index:-1; background:linear-gradient(var(--e1), var(--e2)); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); transition:clip-path .75s var(--ease-drawer), --e1 .5s ease, --e2 .5s ease; }
+  .nav-glass::before{ content:""; background:rgba(8,8,8,.78); transition:clip-path .75s var(--ease-drawer), background-color .5s ease; }
+  nav::before{ content:""; position:absolute; z-index:-2; inset:0 0 auto; height:112px; pointer-events:none; opacity:0; transition:opacity .35s ease;
+    background:linear-gradient(rgba(8,8,8,.96), rgba(8,8,8,.86) 38%, rgba(8,8,8,.5) 68%, rgba(8,8,8,.16) 88%, rgba(8,8,8,0)); }
+  .logo, .nav-right{ transition:transform .75s var(--ease-drawer); }
   .logo{
     font-family:'Manrope', sans-serif;
     font-weight:700; font-size:19px;
     display:flex; align-items:center; gap:8px;
   }
-  .logo .dot{ color:var(--accent); }
+  .logo .dot{ color:var(--accent); transition:opacity .3s ease .5s; }
   .nav-links{ display:flex; gap:34px; align-items:center; }
   .nav-links a{
     font-size:14.5px; color:var(--text-dim);
-    transition:color .2s ease;
+    transition:color .3s ease, translate .5s var(--ease-drawer);
   }
-  .nav-links a:hover{ color:var(--text); }
+  .nav-links a:hover, .nav-links a[aria-current]{ color:var(--text); }
+  .nav-links a[aria-current]{ translate:0 -3px; }
   .nav-cta{
     font-size:14px; font-weight:500;
     background:var(--surface-2);
@@ -127,9 +131,29 @@
   .nav-cta:hover{ border-color:var(--accent); background:var(--accent-soft); }
   .nav-right{ display:flex; align-items:center; gap:14px; }
   .nav-toggle{ display:none; }
+  /* the dot of the name. It leaves its place and stands under the part of the page you are in */
+  .nav-dot{ position:absolute; left:-3px; top:-3px; width:6px; height:6px; pointer-events:none; opacity:0; transition:translate .8s var(--ease-drawer), opacity .2s ease .6s; }
+  .nav-dot b{ display:block; width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 12px 1px rgba(109,179,255,.75); }
+  nav.away .nav-dot{ opacity:1; transition-delay:0s; }
+  nav.away .logo .dot{ opacity:.28; transition-delay:0s; }
+  nav.quiet, nav.quiet::before, nav.quiet *, nav.quiet *::before{ transition:none !important; }
   @media (max-width:800px){
     .nav-links{ display:none; }
-    nav{ padding:16px 20px; }
+    nav{ padding:16px 20px; --half:100vw; --edge:8px; --side-l:18px; --side-r:8px; --pad-x:20px; }
+    nav::before{ height:84px; background:linear-gradient(var(--bg) 89%, rgba(8,8,8,0)); }
+  }
+  @media (max-width:350px){ nav{ --side-l:14px; } .nav-right{ gap:8px; } }
+  @media (prefers-reduced-motion:no-preference){
+    nav.scrolled::before{ opacity:1; }
+    nav.scrolled .nav-glass{ clip-path:inset(var(--edge) max(var(--edge) + 4px, 50% - var(--half)) round 99px); --e1:rgba(255,255,255,.26); --e2:rgba(255,255,255,.07); }
+    nav.scrolled .nav-glass::before{ clip-path:inset(calc(var(--edge) + 1px) max(var(--edge) + 5px, 50% - var(--half) + 1px) round 99px); background-color:rgba(13,13,17,.9); }
+    nav.scrolled .logo{ --go:max(var(--edge) + 4px + var(--side-l) - var(--pad-x), 50cqw - var(--half) + var(--side-l)); transform:translateX(var(--go)); }
+    nav.scrolled .nav-right{ --go:max(var(--edge) + 4px + var(--side-r) - var(--pad-x), 50cqw - var(--half) + var(--side-r)); transform:translateX(calc(-1 * var(--go))); }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .nav-glass, .nav-glass::before, .logo, .nav-right, .nav-dot{ transition:none; }
+    nav.scrolled .nav-glass::before{ background-color:rgba(8,8,8,.94); }
+    nav.scrolled .nav-glass{ box-shadow:0 1px 0 var(--border); clip-path:inset(0 0 -1px); }
   }
 
   /* ---------- HERO ---------- */
@@ -429,7 +453,6 @@
   @media (max-width:860px){ .sk-row{ grid-template-columns:1fr; gap:10px; padding:18px 6px; } .sk-tool{ padding-top:0; } }
 
   /* ================= 2026 refresh: projects, certificates, contact ================= */
-  @property --app{ syntax:'<color>'; inherits:true; initial-value:#8e8be0; }
   html{ color-scheme:dark; }
   a, button{ touch-action:manipulation; }
   .skip{ position:fixed; left:16px; top:-60px; z-index:200; padding:12px 18px; border-radius:99px; background:#fff; color:#0b0b0d; font-weight:600; }
@@ -455,75 +478,281 @@
   .js .section-head.reveal h2{ filter:blur(6px); transition:filter .7s var(--ease-out); }
   .js .section-head.reveal.in h2{ filter:none; }
 
-  /* ---------- projects: one phone, five apps ---------- */
-  #work{ overflow:clip; }
-  .show{ --app:#8e8be0; transition:--app .8s var(--ease-out); display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:72px; }
-  .show-steps{ grid-column:1; grid-row:1; }
-  .show-side{ grid-column:2; grid-row:1; }
-  .show-stick{ position:sticky; top:84px; height:calc(100vh - 100px); height:calc(100svh - 100px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; }
-  .show-stick::before{ content:""; position:absolute; inset:-6% -34%; pointer-events:none;
-    background:radial-gradient(closest-side, color-mix(in srgb, var(--app) 26%, transparent), color-mix(in srgb, var(--app) 7%, transparent) 58%, transparent); }
-  .phone-tilt{ position:relative; perspective:1300px; transition:transform .35s var(--ease-out); }
-  .phone{ position:relative; width:min(318px, calc((100vh - 266px) * .4815)); width:min(318px, calc((100svh - 266px) * .4815)); aspect-ratio:600/1246; box-sizing:content-box; padding:8px; border-radius:50px;
-    background:linear-gradient(150deg,#8b8996 0%,#33323b 16%,#17161c 42%,#26252d 70%, color-mix(in srgb, var(--app) 60%, #55535f) 100%);
-    box-shadow:0 0 0 1px rgba(0,0,0,.9), 0 40px 80px -24px rgba(0,0,0,.9), 0 0 70px -18px color-mix(in srgb, var(--app) 55%, transparent); }
+  /* ---------- projects ---------- */
+  @property --rc{ syntax:'<color>'; inherits:true; initial-value:#8e8be0; }
+  @property --e1{ syntax:'<color>'; inherits:false; initial-value:rgba(255,255,255,0); }
+  @property --e2{ syntax:'<color>'; inherits:false; initial-value:rgba(255,255,255,0); }
+  @property --go{ syntax:'<length>'; inherits:false; initial-value:0px; }
+  @property --t{ syntax:'<length>'; inherits:true; initial-value:0px; }
+  @property --r{ syntax:'<length>'; inherits:true; initial-value:0px; }
+  @property --b{ syntax:'<length>'; inherits:true; initial-value:0px; }
+  @property --l{ syntax:'<length>'; inherits:true; initial-value:0px; }
+  #work{ --pad:32px; overflow:clip; scroll-margin-top:18px; }
+  @media (max-width:640px){ #work{ --pad:20px; scroll-margin-top:30px; } }
+  #work .section-head{ margin-bottom:28px; }
+  #work .section-head p{ max-width:none; text-wrap:balance; }
+
+  /* the six phones under the sentence: each one leads to its app */
+  /* they stand in a shallow arc, each one turned a little to the middle; --t is the place from the middle of the row */
+  .picks{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; margin:0 calc(-1 * clamp(0px, 50vw - 614px, 112px)) 96px; }
+  .pick{ --t:calc(var(--k) - 2.5); position:relative; isolation:isolate; display:flex; flex-direction:column; align-items:center; padding:20px 8px 18px; border-radius:28px; color:inherit; text-align:center; text-decoration:none; translate:0 calc(var(--t) * var(--t) * 3px); }
+  .pick::before{ content:""; position:absolute; inset:14% 4% 26%; z-index:-1; border-radius:50%; background:var(--c); opacity:.13; filter:blur(38px); transition:opacity .4s ease; }
+  .pick-phone{ display:block; width:min(178px, calc(100% - 10px)); aspect-ratio:600/1246; box-sizing:content-box; padding:5px; border-radius:33px; margin-bottom:20px;
+    background:linear-gradient(150deg,#a3a1ae 0%,#3d3c46 16%,#1b1a21 42%,#2c2b34 70%, color-mix(in srgb, var(--c) 72%, #55535f) 100%);
+    box-shadow:0 0 0 1px rgba(0,0,0,.9), 0 34px 54px -26px rgba(0,0,0,.95), 0 0 46px -16px color-mix(in srgb, var(--c) 60%, transparent);
+    transform:perspective(1100px) rotateY(calc(var(--t) * -3.4deg));
+    transition:transform .6s var(--ease-out), box-shadow .45s var(--ease-out); }
+  .pick-screen{ display:block; position:relative; width:100%; height:100%; border-radius:28px; overflow:hidden; background:#000; isolation:isolate; }
+  .pick-screen img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; background:#000; transition:transform .85s var(--ease-drawer); }
+  .pick-screen img + img{ transform:translateX(101%); }
+  .pick.turned .pick-screen img{ transform:translateX(-32%); }
+  .pick.turned .pick-screen img + img{ transform:none; }
+  .pick-name{ font:700 19px/1.25 'Manrope',sans-serif; letter-spacing:-.02em; color:#f2f2f6; transition:color .3s ease; }
+  .pick-sub{ margin-top:4px; font-size:14px; color:#a9abb8; }
+  .pick:focus-visible{ outline:2px solid var(--c); outline-offset:2px; }
+  .pick:active .pick-phone{ transform:perspective(1100px) scale(.98); transition-duration:.16s; }
+  @media (hover:hover) and (pointer:fine){
+    .pick:hover::before{ opacity:.3; }
+    .pick:hover .pick-name{ color:color-mix(in srgb, var(--c) 55%, #fff); }
+    .pick:hover .pick-phone{ box-shadow:0 0 0 1px rgba(0,0,0,.9), 0 44px 60px -26px rgba(0,0,0,.95), 0 0 62px -12px color-mix(in srgb, var(--c) 80%, transparent); }
+    .pick:not(:active):hover .pick-phone{ transform:perspective(1100px) translateY(-10px) scale(1.03); }
+  }
+  .js .pick{ opacity:0; transform:translateY(46px); transition:opacity .7s var(--ease-out), transform 1s var(--ease-out); transition-delay:calc(var(--k) * 80ms); }
+  .js .picks:not(.in) .pick-phone{ transform:perspective(1100px) rotateX(22deg) rotateY(calc(var(--t) * -9deg)); }
+  .js .picks.in .pick{ opacity:1; transform:none; }
+  /* a slow breath that passes along the row; it stops when the row is off the screen or under the pointer */
+  @media (prefers-reduced-motion:no-preference){
+    .picks.in .pick-phone{ animation:pickFloat 6s ease-in-out calc(var(--k) * -.8s) infinite; animation-play-state:paused; }
+    .picks.live .pick-phone{ animation-play-state:running; }
+    .picks.live .pick:hover .pick-phone{ animation-play-state:paused; }
+  }
+  @keyframes pickFloat{ 50%{ translate:0 -9px; } }
+  @media (prefers-reduced-motion:reduce){ .pick-phone, .pick-screen img{ transition:none; } }
+
+  /* the apps, and beside them the list of their names */
+  .work-grid{ display:grid; grid-template-columns:minmax(0,1fr) 184px; column-gap:52px; align-items:start; margin-right:calc(-1 * clamp(0px, 50vw - 614px, 112px)); }
+  .work-apps{ grid-area:1/1; min-width:0; }
+  /* ---------- the list beside the apps: a line runs through the icons, and a point of light walks down it with the visitor ---------- */
+  .app-rail{ grid-area:1/2; position:sticky; top:max(108px, calc(50vh - 170px)); z-index:3; }
+  .app-rail ol{ position:relative; isolation:isolate; list-style:none; display:grid; gap:12px; }
+  /* the card of the current app. Its front edge arrives first and its back edge follows, so it stretches on the way like a drop */
+  .rail-card{ --rc:#cf8652; --t:0px; --r:0px; --b:0px; --l:0px; --round:21px; position:absolute; top:0; bottom:0; left:0; width:100%; pointer-events:none;
+    transition:--rc .6s ease, --b .36s var(--ease-out), --t .6s var(--ease-drawer), --r .36s var(--ease-out), --l .6s var(--ease-drawer); }
+  .rail-card.up{ transition:--rc .6s ease, --t .36s var(--ease-out), --b .6s var(--ease-drawer), --l .36s var(--ease-out), --r .6s var(--ease-drawer); }
+  .rail-card.still{ transition:none; }
+  .rail-card::before, .rail-card::after{ content:""; position:absolute; inset:0; }
+  .rail-card::before{ z-index:-3; clip-path:inset(var(--t) var(--r) var(--b) var(--l) round var(--round)); background:linear-gradient(90deg, color-mix(in srgb, var(--rc) 62%, #17171d), color-mix(in srgb, var(--rc) 15%, #17171d)); }
+  .rail-card::after{ z-index:-2; clip-path:inset(calc(var(--t) + 1px) calc(var(--r) + 1px) calc(var(--b) + 1px) calc(var(--l) + 1px) round calc(var(--round) - 1px)); background:linear-gradient(90deg, color-mix(in srgb, var(--rc) 25%, #111116), color-mix(in srgb, var(--rc) 6%, #0c0c10)); }
+  .app-rail li:not(.rail-card){ position:relative; }
+  .app-rail a{ display:grid; grid-template-columns:44px 1fr; column-gap:13px; align-items:center; min-height:62px; padding:9px 12px 9px 9px; border-radius:21px; color:var(--text-dim); text-decoration:none; white-space:nowrap; }
+  /* the line between two icons, and the part of it already walked */
+  .rail-seg{ position:absolute; z-index:-1; left:30px; top:53px; width:2px; height:30px; border-radius:2px; background:#23242c; overflow:hidden; }
+  .rail-seg b{ position:absolute; inset:0; background:linear-gradient(var(--from), var(--to)); transform:scaleY(0); transform-origin:50% 0; will-change:transform; }
+  .rail-track{ display:none; }
+  .rail-light{ position:absolute; z-index:0; left:27px; top:27px; width:8px; height:8px; border-radius:50%; background:#fff; will-change:transform; box-shadow:0 0 0 2px color-mix(in srgb, var(--rc) 55%, transparent), 0 0 18px 4px var(--rc); }
+  /* the icon fills with its colour from the side the light comes in, and drains towards the side it leaves */
+  .rail-ico{ position:relative; z-index:1; isolation:isolate; grid-row:1/3; width:44px; height:44px; border-radius:12px; display:grid; place-items:center; color:var(--c);
+    background:linear-gradient(170deg, color-mix(in srgb, var(--c) 17%, #1b1b22), color-mix(in srgb, var(--c) 5%, #0e0e12)); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c) 24%, transparent), inset 0 1px 0 rgba(255,255,255,.07);
+    transition:color .3s ease .08s, box-shadow .45s ease, transform .16s var(--ease-out); }
+  .rail-ico::before{ content:""; position:absolute; z-index:-1; inset:0; border-radius:inherit; background:linear-gradient(165deg, color-mix(in srgb, var(--c) 74%, #fff), var(--c) 62%); clip-path:circle(0% at 50% var(--side,0%)); transition:clip-path .75s cubic-bezier(.3,.6,.2,1); }
+  .rail-name{ align-self:end; font:600 15.5px/1.25 'Manrope',sans-serif; letter-spacing:-.01em; transition:color .3s ease, transform .5s var(--ease-drawer); }
+  .rail-sub{ align-self:start; font-size:12.5px; line-height:1.35; color:#7f818e; transition:color .3s ease, transform .5s var(--ease-drawer); }
+  .app-rail a[aria-current] .rail-name{ color:#fff; transform:translateX(3px); }
+  .app-rail a[aria-current] .rail-sub{ color:color-mix(in srgb, var(--c) 45%, #d6d7e0); transform:translateX(3px); }
+  .app-rail a[aria-current] .rail-ico{ color:#0b0b0e; box-shadow:0 14px 30px -12px var(--c), inset 0 1px 0 rgba(255,255,255,.35); }
+  .app-rail a[aria-current] .rail-ico::before{ clip-path:circle(115% at 50% var(--side,0%)); }
+  .app-rail a:active .rail-ico{ transform:scale(.94); }
+  /* the real app icons: a little asleep in the list, and when the light reaches one it wakes: the shade lifts, it breathes once and a shine passes over it */
+  .rail-ico.real{ overflow:hidden; background:#121217; box-shadow:0 6px 14px -8px #000; }
+  .rail-ico.real img{ display:block; width:100%; height:100%; border-radius:inherit; }
+  .rail-ico.real::before{ z-index:1; background:#08080a; clip-path:none; opacity:.14; box-shadow:none; transition:opacity .45s ease; }
+  .rail-ico.real::after{ content:""; position:absolute; z-index:2; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 1px rgba(255,255,255,.13), inset 0 1px 0 rgba(255,255,255,.14);
+    background:linear-gradient(115deg, transparent 38%, rgba(255,255,255,.55) 50%, transparent 62%) no-repeat 0 0/300% 100%; background-position:100% 0; }
+  .app-rail a[aria-current] .rail-ico.real{ box-shadow:0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent), 0 12px 28px -8px var(--c); }
+  .app-rail a[aria-current] .rail-ico.real::before{ clip-path:none; opacity:0; }
+  .app-rail a:focus-visible{ outline:2px solid var(--c); outline-offset:2px; }
+  .pick, .app-rail a, .turn{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+  @media (hover:hover) and (pointer:fine){
+    .app-rail a:hover .rail-name{ color:#fff; }
+    .app-rail a:hover .rail-ico.real::before{ opacity:0; }
+    .app-rail a:not([aria-current]):hover .rail-ico{ box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c) 72%, transparent), inset 0 1px 0 rgba(255,255,255,.1); }
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .app-rail a[aria-current] .rail-ico.real img{ animation:railWake .7s ease-in-out .1s; }
+    .app-rail a[aria-current] .rail-ico.real::after{ animation:railShine .9s var(--ease-move) .16s; }
+  }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+    .app-rail a:not([aria-current]):hover .rail-ico.real::after{ animation:railShine .8s var(--ease-move); }
+  }
+  @keyframes railWake{ 40%{ transform:scale(1.13); } }
+  @keyframes railShine{ from{ background-position:100% 0; } to{ background-position:0 0; } }
+  /* the list comes in once, from top to bottom */
+  @media (prefers-reduced-motion:no-preference){
+    .js .app-rail:not(.in) :is(.rail-ico, .rail-name, .rail-sub, .rail-seg, .rail-card){ opacity:0; }
+    .app-rail.in .rail-ico{ animation:railIn .7s var(--ease-out) calc(var(--i) * 75ms) backwards; }
+    .app-rail.in :is(.rail-name, .rail-sub){ animation:railText .6s var(--ease-out) calc(var(--i) * 75ms + 90ms) backwards; }
+    .app-rail.in .rail-seg{ animation:railSeg .5s var(--ease-out) calc(var(--i) * 75ms + 160ms) backwards; }
+    .app-rail.in .rail-card{ animation:railFade .6s ease .1s backwards; }
+  }
+  @media (prefers-reduced-motion:reduce){ .rail-card, .rail-ico::before, .app-rail :is(.rail-name, .rail-sub){ transition:none; } }
+  @keyframes railIn{ from{ opacity:0; scale:.7; } }
+  @keyframes railText{ from{ opacity:0; translate:12px 0; } }
+  @keyframes railSeg{ from{ opacity:0; clip-path:inset(0 0 100% 0); } to{ clip-path:inset(0); } }
+  @keyframes railFade{ from{ opacity:0; } }
+
+  /* one app: its story and the text of the current screen on the left, its phone on the right */
+  .app{ scroll-margin-top:108px; display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:52px; grid-template-rows:1fr auto auto auto 1fr;
+    grid-template-areas:". phone" "intro phone" "shots phone" "foot phone" ". phone"; }
+  /* moving with the keyboard: nothing hides under the bar at the top */
+  .app a, .app button{ scroll-margin-block:160px 60px; }
+  .app-line{ position:relative; height:1px; margin:9vh 0; background:#26272f; }
+  .app-line i{ position:absolute; inset:0; transform-origin:0 50%; background:var(--c); }
+  .app-intro{ grid-area:intro; }
+  .app-meta{ display:flex; flex-wrap:wrap; gap:8px 16px; color:var(--text-dim); font-size:15px; }
+  .app-meta span:first-child{ color:var(--c); font-weight:600; }
+  .app-num b{ color:#ececf2; font-weight:600; font-variant-numeric:tabular-nums; }
+  .app-intro h3{ margin-top:12px; font-size:clamp(33px,3.1vw,47px); line-height:1.04; font-weight:800; letter-spacing:-.045em; text-wrap:balance; }
+  .app-role{ margin-top:12px; font-size:17px; font-weight:500; color:#d0d0d8; }
+  .app-sum{ margin-top:10px; max-width:540px; color:#b3b5c2; font-size:16px; line-height:1.6; text-wrap:pretty; }
+  .app-links{ display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+  .app-links a{ display:inline-flex; align-items:center; gap:9px; height:44px; padding:0 18px; border-radius:99px; font-size:14.5px; font-weight:600; border:1px solid #2b2b35; background:#131318; color:#ececf2; transition:transform .2s var(--ease-out), border-color .2s ease, background-color .2s ease; }
+  .app-links a.case{ background:#fff; color:#0b0b0d; border-color:#fff; }
+  .app-links svg{ width:16px; height:16px; }
+  .app-links a:active{ transform:scale(.97); }
+  .app-links a:focus-visible{ outline:2px solid var(--c); outline-offset:3px; }
+  @media (hover:hover){ .app-links a:hover{ border-color:var(--c); } .app-links a.case:hover{ background:#e8f1fb; } }
+
+  /* the text of every screen sits in one place: only the current one shows */
+  .app-shots{ grid-area:shots; display:grid; gap:32px; margin-top:26px; padding-top:24px; border-top:1px solid #23242c; }
+  .shot-count{ font-size:14.5px; color:var(--text-dim); font-variant-numeric:tabular-nums; }
+  .shot-count b{ color:var(--c); font-weight:600; }
+  .shot h4{ margin-top:6px; font-size:clamp(23px,2.05vw,29px); line-height:1.14; font-weight:700; text-wrap:balance; }
+  .shot-cases{ list-style:none; margin-top:14px; display:grid; gap:9px; max-width:540px; }
+  .shot-cases li{ position:relative; padding-left:24px; color:#b3b5c2; font-size:16px; line-height:1.5; text-wrap:pretty; }
+  .shot-cases li::before{ content:""; position:absolute; left:2px; top:.5em; width:9px; height:5px; border-left:2px solid var(--c); border-bottom:2px solid var(--c); transform:rotate(-45deg); }
+  .case-tool{ display:inline-block; margin-left:4px; padding:1px 8px; border:1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius:6px; color:var(--c); font-size:13px; line-height:1.5; white-space:nowrap; }
+  .js .app-shots{ gap:0; }
+  .js .shot{ grid-area:1/1; transition:opacity .34s ease .1s, transform .48s var(--ease-drawer), visibility 0s; }
+  .js .shot:not(.on){ opacity:0; visibility:hidden; transform:translateX(36px); transition:opacity .16s ease, transform .48s var(--ease-drawer), visibility 0s .48s; }
+  .js .shot.past:not(.on){ transform:translateX(-36px); }
+  .js .shot.still{ transition:none; }
+
+  .app-foot{ grid-area:foot; margin-top:24px; }
+
+  /* the phone stays in the middle of the screen while its app is being read */
+  .app-phone{ grid-area:phone; align-self:start; position:sticky; top:108px; height:calc(100vh - 124px); height:calc(100svh - 124px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; }
+  .app-phone::before{ content:""; position:absolute; inset:-2% -26%; pointer-events:none;
+    background:radial-gradient(closest-side, color-mix(in srgb, var(--c) 26%, transparent), color-mix(in srgb, var(--c) 7%, transparent) 58%, transparent); }
+  .phone-row{ position:relative; display:flex; align-items:center; justify-content:center; gap:20px; }
+  .phone-tilt{ position:relative; perspective:1300px; touch-action:pan-y; transition:transform .35s var(--ease-out); }
+  .phone{ position:relative; width:min(318px, calc((100vh - 266px) * .4815)); width:min(318px, calc((100svh - 266px) * .4815)); min-width:150px; aspect-ratio:600/1246; box-sizing:content-box; padding:8px; border-radius:50px;
+    background:linear-gradient(150deg,#8b8996 0%,#33323b 16%,#17161c 42%,#26252d 70%, color-mix(in srgb, var(--c) 60%, #55535f) 100%);
+    box-shadow:0 0 0 1px rgba(0,0,0,.9), 0 40px 80px -24px rgba(0,0,0,.9), 0 0 70px -18px color-mix(in srgb, var(--c) 55%, transparent); }
   .phone::before, .phone::after{ content:""; position:absolute; width:3px; border-radius:2px; background:#4a4852; }
   .phone::before{ right:-3px; top:26%; height:13%; }
   .phone::after{ left:-3px; top:22%; height:8%; box-shadow:0 62px 0 #4a4852; }
   .screen{ position:relative; width:100%; height:100%; border-radius:42px; overflow:hidden; background:#000; box-shadow:0 0 0 3px #050506; isolation:isolate; }
   .screen img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; visibility:hidden; }
   .screen img.on{ visibility:visible; }
-  .ticks{ display:flex; gap:6px; }
-  .ticks i{ width:22px; height:4px; border-radius:9px; background:rgba(255,255,255,.16); transition:background-color .3s ease; }
-  .ticks i.on{ background:var(--app); }
-  .apps{ display:flex; gap:4px; }
-  .apps button{ background:none; border:0; color:var(--text-dim); font:500 14px/1 'Inter',sans-serif; padding:13px 10px; cursor:pointer; white-space:nowrap; border-radius:10px; transition:color .2s ease, background-color .2s ease; }
-  .apps button[aria-current]{ color:#fff; background:color-mix(in srgb, var(--app) 20%, transparent); }
-  @media (hover:hover){ .apps button:hover{ color:#fff; } }
+  .turn{ flex:none; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; cursor:pointer; color:#fff; background:#131318; border:1px solid #2b2b35; touch-action:manipulation; transition:transform .16s var(--ease-out), border-color .2s ease; }
+  .turn svg{ width:18px; height:18px; }
+  .turn:active{ transform:scale(.95); }
+  .turn:focus-visible{ outline:2px solid var(--c); outline-offset:2px; }
+  @media (hover:hover) and (pointer:fine){ .turn:hover{ border-color:var(--c); } }
+  /* one bar for every screen: the current one fills up, then the next screen comes */
+  .ticks{ position:relative; display:flex; gap:6px; }
+  .ticks i{ width:20px; height:4px; border-radius:9px; background:rgba(255,255,255,.16); overflow:hidden; }
+  .ticks b{ display:block; height:100%; border-radius:9px; background:var(--c); transform:scaleX(0); transform-origin:0 50%; }
+  .ticks .done b{ transform:none; opacity:.5; }
+  .ticks .now b{ transform:none; }
 
-  .step{ min-height:58vh; display:grid; grid-template-columns:48px 1fr; column-gap:22px; align-content:center; transition:opacity .45s ease; }
-  .js .step{ opacity:.26; }
-  .js .step.on, .step:focus-within{ opacity:1; }
-  .step-intro{ min-height:84vh; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
-  .app:first-child .step-intro{ min-height:74vh; }
-  .app:last-child .step:last-child{ margin-bottom:14vh; }
-  .step-icon{ width:48px; height:48px; border-radius:50%; display:grid; place-items:center; color:var(--c); background:#111117; border:1px solid color-mix(in srgb, var(--c) 45%, #24242e); box-shadow:0 0 26px -6px color-mix(in srgb, var(--c) 60%, transparent); }
-  .step-icon svg{ width:21px; height:21px; }
-  .step h4{ font-size:clamp(24px,2.7vw,34px); line-height:1.12; font-weight:700; text-wrap:balance; margin-top:5px; }
-  .step ul{ list-style:none; margin-top:16px; display:grid; gap:12px; max-width:520px; }
-  .step li{ color:#b3b5c2; font-size:16.5px; line-height:1.55; }
-  .app-meta{ display:flex; flex-wrap:wrap; gap:8px 16px; color:var(--text-dim); font-size:15px; }
-  .app-meta span:first-child{ color:var(--c); font-weight:600; }
-  .step-intro h3{ font-size:clamp(38px,5.2vw,66px); line-height:1; font-weight:800; letter-spacing:-.045em; margin-top:14px; text-wrap:balance; }
-  .app-role{ margin-top:16px; font-size:17px; font-weight:500; color:#d0d0d8; }
-  .step-intro > p.app-sum{ margin-top:12px; color:#b3b5c2; font-size:16.5px; line-height:1.6; max-width:500px; }
-  .app-links{ display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
-  .app-links a{ display:inline-flex; align-items:center; gap:9px; height:44px; padding:0 18px; border-radius:99px; font-size:14.5px; font-weight:600; border:1px solid #2b2b35; background:#131318; color:#ececf2; transition:transform .2s var(--ease-out), border-color .2s ease, background-color .2s ease; }
-  .app-links a.case{ background:#fff; color:#0b0b0d; border-color:#fff; }
-  .app-links svg{ width:16px; height:16px; }
-  .app-links a:active{ transform:scale(.97); }
-  @media (hover:hover){ .app-links a:hover{ border-color:var(--c); } .app-links a.case:hover{ background:#e8f1fb; } }
-  .app-stats{ display:flex; gap:34px; margin-top:30px; }
-  .app-stats div{ color:var(--text-dim); font-size:14.5px; }
-  .app-stats strong{ display:block; font:700 24px/1.2 'Manrope',sans-serif; letter-spacing:-.03em; color:#e4e4ea; font-variant-numeric:tabular-nums; }
-  .step .tag-row{ margin-top:22px; max-width:520px; }
-
-  @media (max-width:900px){
-    .show{ display:block; }
-    .show-side{ position:sticky; top:74px; z-index:5; margin:0 -20px; background:linear-gradient(var(--bg) 88%, transparent); }
-    .show-stick{ position:relative; top:auto; height:auto; gap:10px; padding:16px 0 26px; }
-    .show-stick::before{ inset:0 4%; }
-    .phone{ width:calc(38vh * .4815); width:calc(38svh * .4815); padding:5px; border-radius:30px; }
-    .screen{ border-radius:25px; }
+  /* short laptop screens: everything a little tighter, so an app still fits in one view */
+  @media (min-width:1001px) and (max-height:780px){
+    .app{ scroll-margin-top:98px; }
+    .app-phone{ top:98px; height:calc(100vh - 110px); height:calc(100svh - 110px); gap:16px; }
+    .phone{ width:min(318px, calc((100vh - 226px) * .4815)); width:min(318px, calc((100svh - 226px) * .4815)); }
+    .app-intro h3{ margin-top:8px; font-size:clamp(32px,2.9vw,40px); }
+    .app-role{ margin-top:8px; font-size:16px; }
+    .app-sum{ margin-top:6px; font-size:15.5px; line-height:1.55; }
+    .app-links{ margin-top:16px; }
+    .app-shots{ margin-top:20px; padding-top:18px; }
+    .shot h4{ margin-top:4px; font-size:23px; }
+    .shot-cases{ margin-top:10px; gap:6px; }
+    .shot-cases li{ font-size:15.5px; line-height:1.45; }
+  }
+  /* narrow laptops and wide tablets: a smaller phone and a slimmer list leave the text enough room */
+  @media (min-width:1001px) and (max-width:1240px){
+    .work-grid{ grid-template-columns:minmax(0,1fr) 150px; column-gap:28px; }
+    .app-rail a{ grid-template-columns:38px 1fr; column-gap:10px; min-height:56px; padding:9px 8px 9px 9px; border-radius:19px; }
+    .rail-card{ --round:19px; }
+    .rail-ico{ width:38px; height:38px; border-radius:11px; }
+    .rail-seg{ left:27px; top:47px; }
+    .rail-light{ left:24px; top:24px; }
+    .rail-name{ font-size:15px; }
+    .rail-sub{ font-size:12px; }
+    .app{ column-gap:36px; }
+    .phone-row{ gap:12px; }
+    .phone{ width:min(240px, calc((100vh - 226px) * .4815)); width:min(240px, calc((100svh - 226px) * .4815)); padding:7px; border-radius:42px; }
+    .screen{ border-radius:35px; }
+  }
+  @media (max-width:1000px){
+    .picks{ gap:6px; margin-bottom:56px; }
+    .pick{ padding-inline:2px; }
+    .pick-phone{ border-radius:24px; padding:4px; }
+    .pick-screen{ border-radius:20px; }
+    .pick-name{ font-size:17px; }
+    .pick-sub{ font-size:13px; }
+    .work-grid{ display:block; margin-right:0; }
+    .app-rail{ top:74px; z-index:6; margin:0 calc(-1 * var(--pad)); padding:8px 0 4px; background:linear-gradient(var(--bg) 90%, transparent); }
+    .app-rail ol{ display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:0 var(--pad) 8px; }
+    .app-rail ol::-webkit-scrollbar{ display:none; }
+    .rail-card{ --round:14px; }
+    .app-rail a{ display:flex; min-height:44px; padding:0 12px; border-radius:14px; }
+    .rail-ico, .rail-sub, .rail-seg{ display:none; }
+    .rail-name{ align-self:center; font-size:14px; }
+    .app-rail a[aria-current] .rail-name{ transform:none; }
+    /* here the line lies under the names, and the light walks along it */
+    .rail-track{ display:block; position:absolute; z-index:-1; bottom:2px; height:2px; border-radius:2px; overflow:hidden; }
+    .rail-track b{ position:absolute; inset:0; background:#23242c; transform-origin:100% 50%; will-change:transform; }
+    .rail-light{ left:-3px; top:auto; bottom:0; width:6px; height:6px; box-shadow:0 0 0 1.5px color-mix(in srgb, var(--rc) 55%, transparent), 0 0 12px 3px var(--rc); }
+    .app{ scroll-margin-top:146px; grid-template-columns:minmax(0,1fr) auto; column-gap:40px; grid-template-rows:none; grid-template-areas:"intro intro" "shots phone" "foot foot"; }
+    .app-line{ margin:52px 0 40px; }
+    .app-shots{ align-self:center; margin-top:36px; padding-top:0; border-top:0; }
+    .app-phone{ position:relative; top:auto; height:auto; margin-top:36px; gap:16px; }
+    .phone{ width:max(116px, calc(44vh * .4815)); width:max(116px, calc(44svh * .4815)); min-width:0; padding:5px; border-radius:32px; }
+    .screen{ border-radius:27px; }
     .phone::after{ box-shadow:0 34px 0 #4a4852; }
-    .apps button{ padding:14px 8px; font-size:13.5px; }
+    .phone-row{ gap:16px; }
+    .ticks{ gap:5px; }
     .ticks i{ width:16px; height:3px; }
-    .step, .step-intro, .app:first-child .step-intro{ min-height:0; padding:34px 0; }
-    .step{ min-height:40vh; min-height:40svh; align-content:start; grid-template-columns:40px 1fr; column-gap:14px; }
-    .step-icon{ width:40px; height:40px; }
-    .step-icon svg{ width:18px; height:18px; }
-    .step li, .step-intro > p.app-sum{ font-size:16px; }
-    .app:last-child .step:last-child{ margin-bottom:0; }
+  }
+  @media (max-width:640px){
+    .picks{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 4px; margin-bottom:48px; }
+    .pick{ --t:0; padding:8px 0 10px; border-radius:18px; translate:none; }
+    .pick:nth-child(3n+1){ --t:-2; }
+    .pick:nth-child(3n){ --t:2; }
+    .pick-phone{ padding:3px; width:min(98px, calc(100% - 12px)); border-radius:20px; margin-bottom:12px; }
+    .pick-screen{ border-radius:17px; }
+    .pick-name{ font-size:15px; }
+    .pick-sub{ display:none; }
+    .app{ display:flex; flex-direction:column; }
+    .app-phone{ align-self:center; margin-top:28px; }
+    .app-phone::before{ inset:-4% -40%; }
+    .phone{ width:max(116px, calc(38vh * .4815)); width:max(116px, calc(38svh * .4815)); border-radius:30px; }
+    .screen{ border-radius:25px; }
+    .phone-row{ gap:22px; }
+    .app-shots{ align-self:stretch; margin-top:22px; }
+    .shot-cases li, .app-sum{ font-size:16px; }
+  }
+  /* phones: the six names stay close together on one line */
+  @media (max-width:480px){
+    .app-rail ol{ gap:0; }
+    .app-rail a{ padding:0 7px; }
+    .rail-name{ font-size:13.5px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .js .pick{ opacity:1; transform:none; }
   }
 
   /* ---------- certificates ---------- */
@@ -606,13 +835,14 @@
   .sheet-row .verify{ margin:0; min-height:44px; padding:0 20px; }
   .sheet-row button{ min-height:44px; padding:0 20px; border-radius:99px; border:1px solid #2f2f3a; background:none; color:#fff; font:600 14px 'Inter',sans-serif; cursor:pointer; }
 
-  /* ---------- contact: the five app colours meet here ---------- */
+  /* ---------- contact: the six app colours meet here ---------- */
   .contact-box{ padding:104px 40px; border-radius:32px; background:
     radial-gradient(circle at 9% 26%, rgba(142,139,224,.30), transparent 15%),
     radial-gradient(circle at 21% 82%, rgba(95,199,154,.22), transparent 14%),
     radial-gradient(circle at 90% 22%, rgba(111,168,220,.26), transparent 15%),
     radial-gradient(circle at 80% 84%, rgba(217,115,127,.24), transparent 14%),
     radial-gradient(circle at 96% 62%, rgba(216,178,106,.20), transparent 12%),
+    radial-gradient(circle at 3% 62%, rgba(207,134,82,.22), transparent 12%),
     radial-gradient(ellipse 62% 70% at 50% 0%, rgba(109,179,255,.16), transparent), #0f0f13; }
   .contact-box h2{ font-size:clamp(36px,6vw,72px); line-height:1.02; font-weight:800; letter-spacing:-.045em; max-width:13ch; margin-inline:auto; text-wrap:balance; }
   .contact-box p{ font-size:17px; max-width:480px; margin:22px auto 38px; color:#b3b5c2; }
@@ -625,32 +855,6 @@
   @media (max-width:640px){ .contact-box{ padding:72px 22px; } .contact-actions{ gap:10px; } .icon-badge-lg{ width:50px; height:50px; } .cv-pill{ height:50px; padding:0 20px; } }
 
   /* ================= all app screens, skills board, contact light ================= */
-
-  /* ---------- projects: every screen of every app ---------- */
-  .phone-row{ position:relative; display:flex; align-items:center; justify-content:center; gap:22px; }
-  .turn{ flex:none; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; cursor:pointer; color:#fff; background:#131318; border:1px solid #2b2b35; transition:transform .16s var(--ease-out), border-color .2s ease, opacity .2s ease; }
-  .turn svg{ width:18px; height:18px; }
-  .turn:disabled{ opacity:.3; cursor:default; }
-  .turn:not(:disabled):active{ transform:scale(.95); }
-  @media (hover:hover) and (pointer:fine){ .turn:not(:disabled):hover{ border-color:var(--app); } }
-  .phone-tilt{ touch-action:pan-y; }
-  .ticks{ min-height:4px; }
-  .ticks i{ width:18px; }
-  .step, .step-intro, .app:first-child .step-intro{ min-height:calc(46vh + var(--n,1) * 14vh); align-content:start; padding-bottom:16vh; }
-  .step-intro{ display:block; }
-  .step > *{ position:sticky; top:33vh; align-self:start; }
-  .step-intro > .stay{ top:23vh; }
-  .step-intro .app-sum{ margin-top:12px; color:#b3b5c2; font-size:16.5px; line-height:1.6; max-width:500px; }
-  .app:last-child .step:last-child{ margin-bottom:0; }
-  @media (max-width:900px){
-    .phone-row{ gap:18px; }
-    .show-side{ background:linear-gradient(var(--bg) calc(100% - 20px), transparent); }
-    .show-stick{ padding-bottom:22px; }
-    .ticks i{ width:14px; }
-    .step, .step-intro, .app:first-child .step-intro{ min-height:calc(34vh + var(--n,1) * 15vh); padding:26px 0 56px; }
-    .step > *{ top:var(--stay,60vh); }
-    .step-intro > .stay{ position:static; }
-  }
 
   /* ---------- skills: four columns, two rows, divided by the page's own hairlines ---------- */
   .skill-grid{ --line:var(--border); position:relative; border-bottom:1px solid var(--line); }
@@ -712,20 +916,21 @@
   .cred-verify:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
   @media (hover:hover) and (pointer:fine){ .cred-verify:hover{ background:#f1f2f4; color:#0b0b0d; border-color:#f1f2f4; } }
   @media (max-width:860px){ .kit2{ grid-template-columns:minmax(0,1fr); } .creds-list{ grid-template-columns:minmax(0,1fr); } .kit2-card, .cred{ padding:22px 20px 24px; } }
-
-  /* ---------- each app is its own scene, a thin line says "new app" ---------- */
-  .app-line{ position:relative; height:1px; margin:9vh 0; background:#26272f; }
-  .app-line i{ position:absolute; inset:0; transform-origin:0 50%; background:var(--c); }
-  .step{ display:block; }
-  .stay-row{ display:grid; grid-template-columns:48px 1fr; column-gap:22px; }
-  @media (max-width:900px){ .stay-row{ grid-template-columns:40px 1fr; column-gap:14px; } }
-  .show .step-intro{ min-height:calc(78vh + var(--n,1) * 14vh); }
-  .app:first-child .step-intro{ min-height:calc(78vh + var(--n,1) * 14vh); }
-  .show-stick::before{ inset:-2% -34%; }
-  @media (max-width:900px){
-    .app-line{ margin:44px 0 36px; }
-    .show .step-intro, .app:first-child .step-intro{ min-height:calc(40vh + var(--n,1) * 15vh); }
-  }
+  /* the light that draws the lines when the section arrives. It is there only while it moves */
+  .skill-light{ position:absolute; left:0; top:0; z-index:1; width:1px; height:1px; opacity:0; pointer-events:none; }
+  .skill-light::after{ content:""; position:absolute; left:-2px; top:-2px; width:5px; height:5px; border-radius:50%; background:#fff; box-shadow:0 0 14px 3px var(--accent); }
+  .skill-light b{ position:absolute; right:0; top:0; width:200px; height:1px; background:linear-gradient(90deg, rgba(109,179,255,0), var(--accent)); transform-origin:100% 50%; }
+  .skill-light.down b{ right:auto; left:0; top:auto; bottom:0; width:1px; height:120px; background:linear-gradient(rgba(109,179,255,0), var(--accent)); transform-origin:50% 100%; }
+  .skill-row.wait::before{ transform:scaleX(0); }
+  .skill-col.wait::before{ transform:scaleY(0); }
+  .skill-col.wait :is(h3, .skill-tool, li){ opacity:0; }
+  .skill-col.draws{ clip-path:inset(0 -40px -40px); }
+  .skill-col.draws li{ position:relative; }
+  .skill-flash{ position:absolute; inset:0; font:inherit; color:#fff; text-shadow:0 0 18px rgba(109,179,255,.95); opacity:0; pointer-events:none; }
+  /* with a mouse: the line above the column you point at is lit, and the light follows you from column to column */
+  .skill-beam{ position:absolute; left:0; top:0; height:1px; opacity:0; pointer-events:none; background:linear-gradient(90deg, rgba(109,179,255,0), var(--accent) 50%, rgba(109,179,255,0)); transition:transform .6s var(--ease-drawer), opacity .35s ease; }
+  .skill-beam::after{ content:""; position:absolute; left:0; right:0; top:1px; height:110px; background:radial-gradient(50% 100% at 50% 0, rgba(109,179,255,.1), rgba(109,179,255,0)); }
+  .skill-beam.on{ opacity:1; }
 
   /* ---------- about: text and links share the width and the height ---------- */
   #about{ padding-bottom:120px; }
@@ -796,23 +1001,6 @@
     .js .hero-photo-wrap{ animation:heroIn .8s var(--ease-out) .12s both; }
   }
 
-  /* one short step per screenshot */
-  .show .step.shot{ min-height:52vh; padding-bottom:10vh; }
-  .shot-no{ font-size:15px; font-weight:600; font-variant-numeric:tabular-nums; color:var(--c); }
-  .shot-note{ margin-top:14px; max-width:520px; color:#b3b5c2; font-size:16.5px; line-height:1.55; }
-  @media (max-width:900px){ .show .step.shot{ min-height:44vh; min-height:44svh; padding-bottom:40px; } .shot-note{ font-size:16px; } }
-
-  /* screen and text as one: same 480ms drawer curve as the phone slide */
-  .js .show .step{ opacity:0; transition:opacity .48s cubic-bezier(.32,.72,0,1); }
-  .js .show .step > *{ transform:translateY(28px); transition:transform .48s cubic-bezier(.32,.72,0,1); }
-  .js .show .step.past > *{ transform:translateY(-28px); }
-  .js .show .step.on, .js .show .step:focus-within{ opacity:1; }
-  .js .show .step.on > *, .js .show .step:focus-within > *{ transform:none; }
-  .shot-cases{ list-style:none; margin-top:16px; display:grid; gap:10px; max-width:520px; }
-  .shot-cases li{ position:relative; padding-left:22px; color:#b3b5c2; font-size:16.5px; line-height:1.5; }
-  .shot-cases li::before{ content:""; position:absolute; left:2px; top:.5em; width:9px; height:5px; border-left:2px solid var(--c); border-bottom:2px solid var(--c); transform:rotate(-45deg); }
-  @media (max-width:900px){ .shot-cases li{ font-size:16px; } }
-
   /* certificate rows behave like the About links: white on hover, normal otherwise */
   .cred-badges li{ position:relative; isolation:isolate; min-height:56px; padding-inline:10px; margin-inline:-10px; transition:color .25s ease, padding .4s var(--ease-out); }
   .cred-badges li::before{ content:""; position:absolute; inset:0; z-index:-1; background:#f1f2f4; clip-path:inset(100% 0 0 0); transition:clip-path .4s var(--ease-out); }
@@ -830,32 +1018,13 @@
   .logo{ display:inline-flex; align-items:center; min-height:44px; }
   .hero{ overflow-x:clip; }
 
-  /* desktop: one pinned place for every screen's text, same 480ms drawer curve and the same direction as the phone slide */
-  @media (min-width:901px){
-    /* even time per screen while the phone is pinned: first screen 68vh, every other screen 52vh, the last one too */
-    .show-steps{ position:relative; padding-bottom:calc(50vh - 16px); }
-    .show .show-steps > .app > .step.step-intro.spacer{ min-height:calc(118vh - 84px); padding:0; }
-    .show .show-steps > .app > .step.spacer:last-child{ margin-bottom:0; }
-    .text-rail{ position:absolute; inset:0; z-index:1; pointer-events:none; }
-    .text-stack{ position:sticky; top:84px; z-index:1; height:calc(100vh - 100px); height:calc(100svh - 100px); display:grid; grid-template-areas:"t"; align-items:start; pointer-events:none; }
-    .js .show .text-stack > .step{ grid-area:t; min-height:0; margin:max(24px, calc(50vh - 50px - 215px)) 0 0; padding:0; display:block; opacity:0; transition:opacity .48s cubic-bezier(.32,.72,0,1); }
-    .js .show .text-stack > .step > *{ position:static; transform:translateX(40px); transition:transform .48s cubic-bezier(.32,.72,0,1); }
-    .js .show .text-stack > .step.past > *{ transform:translateX(-40px); }
-    .js .show .text-stack > .step.on{ opacity:1; pointer-events:auto; }
-    .js .show .text-stack > .step.on > *{ transform:none; }
-    .js .show .text-stack > .step:focus-within{ opacity:1; pointer-events:auto; }
-    .js .show .text-stack > .step:focus-within > *{ transform:none; }
-    .show-steps > .app > .step.spacer{ opacity:0; }
-  }
-
-  .shot-cases li, .step-intro .app-sum{ text-wrap:pretty; }
-  .case-tool{ display:inline-block; margin-left:4px; padding:1px 8px; border:1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius:6px; color:var(--c); font-size:13px; line-height:1.5; white-space:nowrap; }
 </style>
 </head>
 <body>
 
 <a class="skip" href="#work">Skip to projects</a>
 <nav id="nav">
+  <i class="nav-glass" aria-hidden="true"></i>
   <a href="#top" class="logo">Mousa<span class="dot">.</span></a>
   <div class="nav-links">
     <a href="#work">Work</a>
@@ -902,32 +1071,83 @@
     <div class="section-head">
       <div class="eyebrow">Portfolio</div>
       <h2>Selected projects</h2>
-      <p>Five apps I tested as a freelance QA engineer, across web, iOS and Android.</p>
+      <p>Six apps I tested as a freelance QA engineer, across web, iOS and Android.</p>
     </div>
-    <div class="show" style="--app:#8e8be0">
-      <div class="show-side"><div class="show-stick">
-        <div class="phone-row"><button type="button" class="turn prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.500 6.500 6.500"/></svg></button>
-        <div class="phone-tilt"><div class="phone"><div class="screen">
-          <img class="on" src="screens/daleel-01.webp" alt="Daleel Hayat Al Muslim: Splash screen" width="600" height="1246" decoding="async">
-          <img data-src="screens/daleel-02.webp" alt="Daleel Hayat Al Muslim: Surah list" width="600" height="1246" decoding="async">
-          <img data-src="screens/daleel-03.webp" alt="Daleel Hayat Al Muslim: Juz list" width="600" height="1246" decoding="async">
-          <img data-src="screens/daleel-04.webp" alt="Daleel Hayat Al Muslim: Prayer times" width="600" height="1246" decoding="async">
-          <img data-src="screens/daleel-05.webp" alt="Daleel Hayat Al Muslim: Qibla compass" width="600" height="1246" decoding="async">
-          <img data-src="screens/daleel-06.webp" alt="Daleel Hayat Al Muslim: Quran radio" width="600" height="1246" decoding="async">
-          <img data-src="screens/daleel-07.webp" alt="Daleel Hayat Al Muslim: Adhkar" width="600" height="1246" decoding="async">
-          <img data-src="screens/daleel-08.webp" alt="Daleel Hayat Al Muslim: Virtues and etiquette" width="600" height="1246" decoding="async">
-          <img data-src="screens/daleel-09.webp" alt="Daleel Hayat Al Muslim: Tasbih" width="600" height="1246" decoding="async">
-          <img data-src="screens/daleel-10.webp" alt="Daleel Hayat Al Muslim: Choose a reciter" width="600" height="1246" decoding="async">
-        </div></div></div>
-        <button type="button" class="turn next" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.500 5.500 6.500 6.500-6.500 6.500"/></svg></button></div>
-        <div class="ticks" aria-hidden="true"></div>
-        <div class="apps" role="group" aria-label="Jump to a project"><button type="button" aria-current="true">Daleel</button><button type="button">Nafas</button><button type="button">SOUQ</button><button type="button">KOFE</button><button type="button">Studio HD</button></div>
-      </div></div>
-      <div class="show-steps">
-        <article class="app" id="daleel" style="--c:#8e8be0">
-          <div class="step step-intro" data-n="1" style="--n:1"><div class="stay">
-            <div class="app-meta"><span>iOS &amp; Android</span><span>Jan 2026 to Oct 2026</span></div>
-            <h3>Daleel Hayat Al Muslim</h3>
+
+    <div class="picks" role="navigation" aria-label="Six projects">
+      <a class="pick" href="#tamra" style="--c:#cf8652;--k:0"><span class="pick-phone"><span class="pick-screen"><img src="screens/tamra-01.webp" alt="" width="600" height="1246" loading="lazy" decoding="async"><img data-src="screens/tamra-03.webp" alt="" width="600" height="1246" decoding="async"></span></span><span class="pick-name">Tamra</span><span class="pick-sub">iOS &amp; Android</span></a>
+      <a class="pick" href="#daleel" style="--c:#8e8be0;--k:1"><span class="pick-phone"><span class="pick-screen"><img src="screens/daleel-01.webp" alt="" width="600" height="1246" loading="lazy" decoding="async"><img data-src="screens/daleel-05.webp" alt="" width="600" height="1246" decoding="async"></span></span><span class="pick-name">Daleel</span><span class="pick-sub">iOS &amp; Android</span></a>
+      <a class="pick" href="#nafas" style="--c:#5fc79a;--k:2"><span class="pick-phone"><span class="pick-screen"><img src="screens/nafas-01.webp" alt="" width="600" height="1246" loading="lazy" decoding="async"><img data-src="screens/nafas-10.webp" alt="" width="600" height="1246" decoding="async"></span></span><span class="pick-name">Nafas</span><span class="pick-sub">Web</span></a>
+      <a class="pick" href="#souq" style="--c:#d9737f;--k:3"><span class="pick-phone"><span class="pick-screen"><img src="screens/souq-01.webp" alt="" width="600" height="1246" loading="lazy" decoding="async"><img data-src="screens/souq-07.webp" alt="" width="600" height="1246" decoding="async"></span></span><span class="pick-name">Alliwan</span><span class="pick-sub">Web</span></a>
+      <a class="pick" href="#kofe" style="--c:#6fa8dc;--k:4"><span class="pick-phone"><span class="pick-screen"><img src="screens/kofe-01.webp" alt="" width="600" height="1246" loading="lazy" decoding="async"><img data-src="screens/kofe-05.webp" alt="" width="600" height="1246" decoding="async"></span></span><span class="pick-name">KOFE</span><span class="pick-sub">iOS &amp; Android</span></a>
+      <a class="pick" href="#studio-hd" style="--c:#d8b26a;--k:5"><span class="pick-phone"><span class="pick-screen"><img src="screens/studio-hd-01.webp" alt="" width="600" height="1246" loading="lazy" decoding="async"><img data-src="screens/studio-hd-06.webp" alt="" width="600" height="1246" decoding="async"></span></span><span class="pick-name">Studio HD</span><span class="pick-sub">iOS &amp; Android</span></a>
+    </div>
+
+    <div class="work-grid">
+      <div class="app-rail" role="navigation" aria-label="Go to a project">
+        <ol>
+          <li style="--i:0;--from:#cf8652;--to:#8e8be0"><a href="#tamra" style="--c:#cf8652" aria-current="location"><span class="rail-ico real"><img src="icons/tamra.webp" alt="" width="124" height="124" decoding="async"></span><span class="rail-name">Tamra</span><span class="rail-sub">iOS &amp; Android</span></a></li>
+          <li style="--i:1;--from:#8e8be0;--to:#5fc79a"><a href="#daleel" style="--c:#8e8be0"><span class="rail-ico real"><img src="icons/daleel.webp" alt="" width="124" height="124" decoding="async"></span><span class="rail-name">Daleel</span><span class="rail-sub">iOS &amp; Android</span></a></li>
+          <li style="--i:2;--from:#5fc79a;--to:#d9737f"><a href="#nafas" style="--c:#5fc79a"><span class="rail-ico real"><img src="icons/nafas.webp" alt="" width="124" height="124" decoding="async"></span><span class="rail-name">Nafas</span><span class="rail-sub">Web</span></a></li>
+          <li style="--i:3;--from:#d9737f;--to:#6fa8dc"><a href="#souq" style="--c:#d9737f"><span class="rail-ico real"><img src="icons/alliwan.webp" alt="" width="124" height="124" decoding="async"></span><span class="rail-name">Alliwan</span><span class="rail-sub">Web</span></a></li>
+          <li style="--i:4;--from:#6fa8dc;--to:#d8b26a"><a href="#kofe" style="--c:#6fa8dc"><span class="rail-ico real"><img src="icons/kofe.webp" alt="" width="124" height="124" decoding="async"></span><span class="rail-name">KOFE</span><span class="rail-sub">iOS &amp; Android</span></a></li>
+          <li style="--i:5"><a href="#studio-hd" style="--c:#d8b26a"><span class="rail-ico real"><img src="icons/studio-hd.webp" alt="" width="124" height="124" decoding="async"></span><span class="rail-name">Studio HD</span><span class="rail-sub">iOS &amp; Android</span></a></li>
+        </ol>
+      </div>
+
+      <div class="work-apps">
+        <article class="app" id="tamra" style="--c:#cf8652" aria-labelledby="tamra-name">
+          <div class="app-intro">
+            <div class="app-meta"><span>iOS &amp; Android</span><span>Aug 2026 to Nov 2026</span></div>
+            <h3 id="tamra-name">Tamra</h3>
+            <p class="app-role">QA Engineer, fasting app for iOS and Android</p>
+            <p class="app-sum">A fasting app for Ramadan, the Sunnah days and qada, the missed days made up later. It has a live countdown, a Hijri calendar and reminders, in six languages. I tested it on both platforms. Here is a selection of the test cases I prepared for it.</p>
+            <div class="app-links">
+              <a class="case" href="tamra.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg>Case study</a>
+              <a href="https://apps.apple.com/jo/app/tamra-fasting-qada/id6824339774" target="_blank" rel="noopener" aria-label="Tamra on the App Store"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=app.tamra.tamra&amp;hl=en_US" target="_blank" rel="noopener" aria-label="Tamra on Google Play"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm401.4 214.5l-59.7-34.6-65.5 65.5 65.5 65.5 60.1-34.9c17.6-10.6 17.6-46.9-.4-61.5zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>Google Play</a>
+            </div>
+          </div>
+          <div class="app-phone">
+            <div class="phone-row"><button type="button" class="turn prev" aria-label="Previous Tamra screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
+            <div class="phone-tilt"><div class="phone"><div class="screen">
+              <img class="on" src="screens/tamra-01.webp" loading="lazy" alt="Tamra: Today" width="600" height="1246" decoding="async">
+              <img data-src="screens/tamra-02.webp" alt="Tamra: Suhoor and water" width="600" height="1246" decoding="async">
+              <img data-src="screens/tamra-03.webp" alt="Tamra: Calendar" width="600" height="1246" decoding="async">
+              <img data-src="screens/tamra-04.webp" alt="Tamra: Planning a fast" width="600" height="1246" decoding="async">
+              <img data-src="screens/tamra-05.webp" alt="Tamra: Qada, the days to make up" width="600" height="1246" decoding="async">
+              <img data-src="screens/tamra-06.webp" alt="Tamra: The last ten nights" width="600" height="1246" decoding="async">
+              <img data-src="screens/tamra-07.webp" alt="Tamra: The month in numbers" width="600" height="1246" decoding="async">
+              <img data-src="screens/tamra-08.webp" alt="Tamra: Insights" width="600" height="1246" decoding="async">
+              <img data-src="screens/tamra-09.webp" alt="Tamra: Prayer times and reminders" width="600" height="1246" decoding="async">
+              <img data-src="screens/tamra-10.webp" alt="Tamra: Backup and restore" width="600" height="1246" decoding="async">
+              <img data-src="screens/tamra-11.webp" alt="Tamra: Six languages" width="600" height="1246" decoding="async">
+            </div></div></div>
+            <button type="button" class="turn next" aria-label="Next Tamra screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button></div>
+            <div class="ticks" aria-hidden="true"><i class="now"><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+          </div>
+          <div class="app-shots">
+            <div class="shot on"><p class="shot-count"><b>01</b> / 11</p><h4>Today</h4><ul class="shot-cases"><li>The countdown matches the official Fajr and Maghrib times for the location <span class="case-tool">Postman</span></li><li>At zero, the countdown moves on from the end of suhoor to iftar</li><li>The countdown is still right after the phone was locked or the app was closed</li><li>The fast length equals the time between Fajr and Maghrib</li><li>Complete fast, I broke my fast and I have an excuse each save their own status</li><li>The Hijri date matches the Gregorian date shown under it</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>02</b> / 11</p><h4>Suhoor and water</h4><ul class="shot-cases"><li>Each tap on a drop adds one glass, and the number above follows it</li><li>The water count is kept after closing the app and starts again the next night</li><li>The training times move with Maghrib when the location changes</li><li>The tips change with the profile chosen in Settings</li><li>Turning the tips off in Settings removes this card from Today</li><li>The Ramadan grid marks the days fasted, and the total matches it</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>03</b> / 11</p><h4>Calendar</h4><ul class="shot-cases"><li>Every day shows the right Hijri date under the Gregorian one</li><li>Completed, planned, broken and excused days each show their mark from the legend</li><li>Mondays, Thursdays and the White Days are marked on the right dates</li><li>The completed total matches the days marked in the month</li><li>The arrows move one month at a time, also from December to January</li><li>A Hijri date adjustment moves the special days with it</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>04</b> / 11</p><h4>Planning a fast</h4><ul class="shot-cases"><li>Tapping a day opens it with the right Hijri and Gregorian date</li><li>A future day can only be planned, and the message says why</li><li>Today can also be saved as completed, broken or excused</li><li>Only one type of fast can be chosen at a time</li><li>Save puts the right mark on the calendar straight away</li><li>Closing the sheet without saving changes nothing</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>05</b> / 11</p><h4>Qada, the days to make up</h4><ul class="shot-cases"><li>Completing a qada day lowers the days left by one, and the bar follows</li><li>A broken or excused day in Ramadan is added once, never twice</li><li>The plan ends before Ramadan and uses only the weekdays chosen</li><li>The number of days until Ramadan is correct</li><li>Editing the days left handles zero, one and large numbers</li><li>Today cannot be logged as qada twice</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>06</b> / 11</p><h4>The last ten nights</h4><ul class="shot-cases"><li>The card shows only during the last ten nights of Ramadan</li><li>The night changes at Maghrib, while the day changes at midnight</li><li>Odd nights show the Laylat al-Qadr note, and even nights do not</li><li>A Ramadan of 29 days and one of 30 both show the right nights</li><li>Plan the rest adds only the days that are left</li><li>The total fasted matches the days marked in the grid</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>07</b> / 11</p><h4>The month in numbers</h4><ul class="shot-cases"><li>Fasted, excused, broken and qada totals match the calendar</li><li>The shared image shows days fasted only, never excused or missed days</li><li>Share opens the phone share menu with the image attached</li><li>The shared image is sharp, with no cut text or logo</li><li>The Eid card appears on the right day after 29 or 30 days</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>08</b> / 11</p><h4>Insights</h4><ul class="shot-cases"><li>This year and this month match the days completed in the calendar</li><li>A missed day resets the current streak and keeps the longest one</li><li>Each square in the last 16 weeks matches its day in the calendar</li><li>Adding, changing or removing a fast updates every number here</li><li>Sunnah and qada fasts are counted under their own type</li><li>A new user with no fasts sees zeros, with no errors</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>09</b> / 11</p><h4>Prayer times and reminders</h4><ul class="shot-cases"><li>The suhoor reminder arrives 30 minutes before Fajr, also with the app closed</li><li>The iftar reminder arrives at Maghrib, only on days you fast</li><li>The Sunnah reminder arrives the evening before the fast</li><li>The qada reminder arrives only while there are days left to make up</li><li>A reminder that is switched off never arrives</li><li>Changing the location or the calculation method updates every time <span class="case-tool">Postman</span></li></ul></div>
+            <div class="shot"><p class="shot-count"><b>10</b> / 11</p><h4>Backup and restore</h4><ul class="shot-cases"><li>Restoring a copy brings back every fast with its type and status</li><li>Restoring never repeats days that are already in the log</li><li>A wrong or damaged file shows a clear message and changes nothing</li><li>The log comes back from iCloud after the app is reinstalled on iPhone</li><li>A copy can be saved and restored on both iOS and Android</li><li>Restoring a copy updates the calendar, the qada count and the insights</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>11</b> / 11</p><h4>Six languages</h4><ul class="shot-cases"><li>Choosing a language changes every screen, with no text left from the old one</li><li>Arabic and Urdu read from right to left, the others from left to right</li><li>Long words in Turkish, French and Indonesian are never cut</li><li>Dates, months and times are written correctly in each language</li><li>System follows the language of the phone</li><li>The language is kept after a restart, and reminders arrive in it</li></ul></div>
+          </div>
+          <div class="app-foot"><div class="tag-row"><span class="tag">Manual Testing</span><span class="tag">Postman</span><span class="tag">Date &amp; Time Testing</span><span class="tag">Localization</span></div></div>
+        </article>
+
+        <div class="app-line" style="--c:#8e8be0" aria-hidden="true"><i></i></div>
+
+        <article class="app" id="daleel" style="--c:#8e8be0" aria-labelledby="daleel-name">
+          <div class="app-intro">
+            <div class="app-meta"><span>iOS &amp; Android</span><span>Jan 2026 to Oct 2026</span><span class="app-num"><b>12,000+</b> downloads</span></div>
+            <h3 id="daleel-name">Daleel Hayat Al Muslim</h3>
             <p class="app-role">QA Engineer, Islamic app for iOS and Android</p>
             <p class="app-sum">A daily companion for Muslims: the Quran by surah, juz and tafsir, prayer times, Qibla compass, adhkar, tasbih, and Quran radio and TV. I owned its QA on both platforms. Here is a selection of the test cases I prepared for it.</p>
             <div class="app-links">
@@ -935,213 +1155,127 @@
               <a href="https://apps.apple.com/jo/app/%D8%AF%D9%84%D9%8A%D9%84-%D8%AD%D9%8A%D8%A7%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D9%85/id6472816228" target="_blank" rel="noopener" aria-label="Daleel Hayat Al Muslim on the App Store"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Store</a>
               <a href="https://play.google.com/store/apps/details?id=mahdi.app.muslimlifeguide&amp;hl=en_US" target="_blank" rel="noopener" aria-label="Daleel Hayat Al Muslim on Google Play"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm401.4 214.5l-59.7-34.6-65.5 65.5 65.5 65.5 60.1-34.9c17.6-10.6 17.6-46.9-.4-61.5zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>Google Play</a>
             </div>
-            <div class="app-stats"><div><strong>12,000+</strong>downloads</div></div>
           </div>
+          <div class="app-phone">
+            <div class="phone-row"><button type="button" class="turn prev" aria-label="Previous Daleel screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
+            <div class="phone-tilt"><div class="phone"><div class="screen">
+              <img class="on" src="screens/daleel-02.webp" loading="lazy" alt="Daleel Hayat Al Muslim: Surah list" width="600" height="1246" decoding="async">
+              <img data-src="screens/daleel-03.webp" alt="Daleel Hayat Al Muslim: Juz list" width="600" height="1246" decoding="async">
+              <img data-src="screens/daleel-04.webp" alt="Daleel Hayat Al Muslim: Prayer times" width="600" height="1246" decoding="async">
+              <img data-src="screens/daleel-05.webp" alt="Daleel Hayat Al Muslim: Qibla compass" width="600" height="1246" decoding="async">
+              <img data-src="screens/daleel-06.webp" alt="Daleel Hayat Al Muslim: Quran radio" width="600" height="1246" decoding="async">
+              <img data-src="screens/daleel-07.webp" alt="Daleel Hayat Al Muslim: Adhkar" width="600" height="1246" decoding="async">
+              <img data-src="screens/daleel-08.webp" alt="Daleel Hayat Al Muslim: Virtues and etiquette" width="600" height="1246" decoding="async">
+              <img data-src="screens/daleel-09.webp" alt="Daleel Hayat Al Muslim: Tasbih" width="600" height="1246" decoding="async">
+              <img data-src="screens/daleel-10.webp" alt="Daleel Hayat Al Muslim: Choose a reciter" width="600" height="1246" decoding="async">
+            </div></div></div>
+            <button type="button" class="turn next" aria-label="Next Daleel screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button></div>
+            <div class="ticks" aria-hidden="true"><i class="now"><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
           </div>
-                    <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">2</span>
-            <div><h4>Surah list</h4><ul class="shot-cases"><li>All 114 surahs appear in order with the right name and type (Meccan or Medinan) <span class="case-tool">Katalon Studio</span></li><li>Tapping a surah opens its first page in the Mushaf</li><li>Search finds a surah and shows a clear message when nothing matches</li><li>The Surah, Juz and Tafsir tabs each load their own content</li><li>The recitation card opens the full Quran audio</li><li>Compass, settings and the bottom bar open the right screens</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">3</span>
-            <div><h4>Juz list</h4><ul class="shot-cases"><li>All 30 juz appear in order, each with its opening words</li><li>Tapping a juz opens its first page in the Mushaf</li><li>The last page read is bookmarked automatically and kept after a force close</li><li>The khatma plan gives the right daily portion for short and long periods</li><li>Khatma progress updates after a daily portion is completed</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">4</span>
-            <div><h4>Prayer times</h4><ul class="shot-cases"><li>Prayer and sunrise times match the official timetable for the location</li><li>Changing the location on the map updates every prayer time</li><li>The countdown moves to the next prayer when it reaches zero</li><li>Choosing another day updates the times and the Hijri date</li><li>The month arrows show the right dates at month end and year end</li><li>The prayer notification arrives on time with the app open, in the background, and closed</li><li>Prayer times still show with no internet connection</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">5</span>
-            <div><h4>Qibla compass</h4><ul class="shot-cases"><li>The needle points to the Qibla, compared with a reference compass in different locations</li><li>The turn guide shows the right side and degrees as the phone rotates</li><li>Compass and Simple views give the same direction</li><li>The distance to Makkah is correct for the current location</li><li>No wrong direction is shown when location access is off</li><li>The direction is the same on iOS and Android, side by side</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">6</span>
-            <div><h4>Quran radio</h4><ul class="shot-cases"><li>Tapping a station plays it and updates the player title</li><li>Next and previous follow the list, and previous is disabled on the first station</li><li>Audio continues in the background and on a locked screen</li><li>Playback recovers after a phone call or a lost connection</li><li>Search finds a station from part of its name</li><li>Starred stations appear in Favorites and stay after a restart</li><li>Switching between Clips, Radio and TV never overlaps audio</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">7</span>
-            <div><h4>Adhkar</h4><ul class="shot-cases"><li>The numbers on the two tabs match the cards listed in each</li><li>Each card opens the adhkar of its own category</li><li>Arabic search works with and without hamza and tashkeel</li><li>The star adds a card to Favorites and removes it again</li><li>A personal dhikr can be added and appears in My Adhkar</li><li>Empty and very long text is handled when adding a dhikr</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">8</span>
-            <div><h4>Virtues and etiquette</h4><ul class="shot-cases"><li>Each card opens its own topic with the full text</li><li>Switching tabs during a search shows the right results for each tab</li><li>Favorites keeps the cards starred in both tabs</li><li>Long Arabic titles wrap without being cut on small screens</li><li>Going back from a topic returns to the same place in the list</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">9</span>
-            <div><h4>Tasbih</h4><ul class="shot-cases"><li>Each bead adds exactly one, including during fast counting</li><li>The hundreds counter goes up only at 100 (checked at 99, 100 and 101)</li><li>Choosing another dhikr updates the text on every bead</li><li>The return button updates both counters correctly</li><li>Vibration follows the on and off setting</li><li>Changing the design keeps the current count</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">10</span>
-            <div><h4>Choose a reciter</h4><ul class="shot-cases"><li>The reciters listed match the total shown (236) and the API response <span class="case-tool">Postman</span></li><li>Search finds a reciter by first name or family name</li><li>Names are in alphabetical order, each with the right initial</li><li>Choosing a reciter moves the check mark to that name only</li><li>Play uses the chosen reciter for the open surah</li><li>Changing the reciter during playback stops the first voice</li><li>Closing the list without choosing keeps the current reciter</li></ul><div class="tag-row"><span class="tag">Manual Testing</span><span class="tag">Katalon Studio</span><span class="tag">Cross-Platform QA</span><span class="tag">Location Services</span><span class="tag">Defect Lifecycle</span></div></div>
-          </div></div>
+          <div class="app-shots">
+            <div class="shot on"><p class="shot-count"><b>01</b> / 09</p><h4>Surah list</h4><ul class="shot-cases"><li>All 114 surahs appear in order with the right name and type (Meccan or Medinan) <span class="case-tool">Katalon Studio</span></li><li>Tapping a surah opens its first page in the Mushaf</li><li>Search finds a surah and shows a clear message when nothing matches</li><li>The Surah, Juz and Tafsir tabs each load their own content</li><li>The recitation card opens the full Quran audio</li><li>Compass, settings and the bottom bar open the right screens</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>02</b> / 09</p><h4>Juz list</h4><ul class="shot-cases"><li>All 30 juz appear in order, each with its opening words</li><li>Tapping a juz opens its first page in the Mushaf</li><li>The last page read is bookmarked automatically and kept after a force close</li><li>The khatma plan gives the right daily portion for short and long periods</li><li>Khatma progress updates after a daily portion is completed</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>03</b> / 09</p><h4>Prayer times</h4><ul class="shot-cases"><li>Prayer and sunrise times match the official timetable for the location</li><li>Changing the location on the map updates every prayer time</li><li>The countdown moves to the next prayer when it reaches zero</li><li>Choosing another day updates the times and the Hijri date</li><li>The month arrows show the right dates at month end and year end</li><li>The prayer notification arrives on time with the app open, in the background, and closed</li><li>Prayer times still show with no internet connection</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>04</b> / 09</p><h4>Qibla compass</h4><ul class="shot-cases"><li>The needle points to the Qibla, compared with a reference compass in different locations</li><li>The turn guide shows the right side and degrees as the phone rotates</li><li>Compass and Simple views give the same direction</li><li>The distance to Makkah is correct for the current location</li><li>No wrong direction is shown when location access is off</li><li>The direction is the same on iOS and Android, side by side</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>05</b> / 09</p><h4>Quran radio</h4><ul class="shot-cases"><li>Tapping a station plays it and updates the player title</li><li>Next and previous follow the list, and previous is disabled on the first station</li><li>Audio continues in the background and on a locked screen</li><li>Playback recovers after a phone call or a lost connection</li><li>Search finds a station from part of its name</li><li>Starred stations appear in Favorites and stay after a restart</li><li>Switching between Clips, Radio and TV never overlaps audio</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>06</b> / 09</p><h4>Adhkar</h4><ul class="shot-cases"><li>The numbers on the two tabs match the cards listed in each</li><li>Each card opens the adhkar of its own category</li><li>Arabic search works with and without hamza and tashkeel</li><li>The star adds a card to Favorites and removes it again</li><li>A personal dhikr can be added and appears in My Adhkar</li><li>Empty and very long text is handled when adding a dhikr</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>07</b> / 09</p><h4>Virtues and etiquette</h4><ul class="shot-cases"><li>Each card opens its own topic with the full text</li><li>Switching tabs during a search shows the right results for each tab</li><li>Favorites keeps the cards starred in both tabs</li><li>Long Arabic titles wrap without being cut on small screens</li><li>Going back from a topic returns to the same place in the list</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>08</b> / 09</p><h4>Tasbih</h4><ul class="shot-cases"><li>Each bead adds exactly one, including during fast counting</li><li>The hundreds counter goes up only at 100 (checked at 99, 100 and 101)</li><li>Choosing another dhikr updates the text on every bead</li><li>The return button updates both counters correctly</li><li>Vibration follows the on and off setting</li><li>Changing the design keeps the current count</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>09</b> / 09</p><h4>Choose a reciter</h4><ul class="shot-cases"><li>The reciters listed match the total shown (236) and the API response <span class="case-tool">Postman</span></li><li>Search finds a reciter by first name or family name</li><li>Names are in alphabetical order, each with the right initial</li><li>Choosing a reciter moves the check mark to that name only</li><li>Play uses the chosen reciter for the open surah</li><li>Changing the reciter during playback stops the first voice</li><li>Closing the list without choosing keeps the current reciter</li></ul></div>
+          </div>
+          <div class="app-foot"><div class="tag-row"><span class="tag">Manual Testing</span><span class="tag">Katalon Studio</span><span class="tag">Cross-Platform QA</span><span class="tag">Location Services</span><span class="tag">Defect Lifecycle</span></div></div>
         </article>
-      </div>
-    </div>
-    <div class="app-line" style="--c:#5fc79a" aria-hidden="true"><i></i></div>
-    <div class="show" style="--app:#5fc79a">
-      <div class="show-side"><div class="show-stick">
-        <div class="phone-row"><button type="button" class="turn prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.500 6.500 6.500"/></svg></button>
-        <div class="phone-tilt"><div class="phone"><div class="screen">
-          <img class="on" loading="lazy" src="screens/nafas-01.webp" alt="NAFAS AI Coach: Dashboard" width="600" height="1246" decoding="async">
-          <img data-src="screens/nafas-02.webp" alt="NAFAS AI Coach: Discover gyms" width="600" height="1246" decoding="async">
-          <img data-src="screens/nafas-03.webp" alt="NAFAS AI Coach: Create a program with AI" width="600" height="1246" decoding="async">
-          <img data-src="screens/nafas-04.webp" alt="NAFAS AI Coach: AI assistant" width="600" height="1246" decoding="async">
-          <img data-src="screens/nafas-05.webp" alt="NAFAS AI Coach: My programs" width="600" height="1246" decoding="async">
-          <img data-src="screens/nafas-06.webp" alt="NAFAS AI Coach: Active program" width="600" height="1246" decoding="async">
-          <img data-src="screens/nafas-07.webp" alt="NAFAS AI Coach: InBody" width="600" height="1246" decoding="async">
-          <img data-src="screens/nafas-08.webp" alt="NAFAS AI Coach: InBody upload" width="600" height="1246" decoding="async">
-          <img data-src="screens/nafas-09.webp" alt="NAFAS AI Coach: Program report" width="600" height="1246" decoding="async">
-          <img data-src="screens/nafas-10.webp" alt="NAFAS AI Coach: Nutrition" width="600" height="1246" decoding="async">
-        </div></div></div>
-        <button type="button" class="turn next" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.500 5.500 6.500 6.500-6.500 6.500"/></svg></button></div>
-        <div class="ticks" aria-hidden="true"></div>
-        <div class="apps" role="group" aria-label="Jump to a project"><button type="button">Daleel</button><button type="button" aria-current="true">Nafas</button><button type="button">SOUQ</button><button type="button">KOFE</button><button type="button">Studio HD</button></div>
-      </div></div>
-      <div class="show-steps">
-        <article class="app" id="nafas" style="--c:#5fc79a">
-          <div class="step step-intro" data-n="1" style="--n:1"><div class="stay">
+
+        <div class="app-line" style="--c:#5fc79a" aria-hidden="true"><i></i></div>
+
+        <article class="app" id="nafas" style="--c:#5fc79a" aria-labelledby="nafas-name">
+          <div class="app-intro">
             <div class="app-meta"><span>Web</span><span>Jan 2026 to Sep 2026</span></div>
-            <h3>NAFAS AI Coach</h3>
+            <h3 id="nafas-name">NAFAS AI Coach</h3>
             <p class="app-role">Sole QA Engineer, AI fitness and nutrition platform</p>
             <p class="app-sum">A fitness platform that builds workout programs with AI, follows progress, logs meals, reads InBody results, and helps users find gyms. I covered its quality from end to end. Here is a selection of the test cases I prepared for it.</p>
             <div class="app-links">
               <a class="case" href="nafas.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg>Case study</a>
             </div>
           </div>
+          <div class="app-phone">
+            <div class="phone-row"><button type="button" class="turn prev" aria-label="Previous Nafas screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
+            <div class="phone-tilt"><div class="phone"><div class="screen">
+              <img class="on" src="screens/nafas-02.webp" loading="lazy" alt="NAFAS AI Coach: Discover gyms" width="600" height="1246" decoding="async">
+              <img data-src="screens/nafas-03.webp" alt="NAFAS AI Coach: Create a program with AI" width="600" height="1246" decoding="async">
+              <img data-src="screens/nafas-04.webp" alt="NAFAS AI Coach: AI assistant" width="600" height="1246" decoding="async">
+              <img data-src="screens/nafas-05.webp" alt="NAFAS AI Coach: My programs" width="600" height="1246" decoding="async">
+              <img data-src="screens/nafas-06.webp" alt="NAFAS AI Coach: Active program" width="600" height="1246" decoding="async">
+              <img data-src="screens/nafas-07.webp" alt="NAFAS AI Coach: InBody" width="600" height="1246" decoding="async">
+              <img data-src="screens/nafas-08.webp" alt="NAFAS AI Coach: InBody upload" width="600" height="1246" decoding="async">
+              <img data-src="screens/nafas-09.webp" alt="NAFAS AI Coach: Program report" width="600" height="1246" decoding="async">
+              <img data-src="screens/nafas-10.webp" alt="NAFAS AI Coach: Nutrition" width="600" height="1246" decoding="async">
+            </div></div></div>
+            <button type="button" class="turn next" aria-label="Next Nafas screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button></div>
+            <div class="ticks" aria-hidden="true"><i class="now"><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
           </div>
-                    <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">2</span>
-            <div><h4>Discover gyms</h4><ul class="shot-cases"><li>Each card shows the right name, type, city, rating and starting price</li><li>Prices use the currency of the gym's country (JOD or SAR)</li><li>A gym with no rating or price still displays correctly</li><li>Search finds a gym from part of its name</li><li>Gyms, Coaches and Events each load their own list</li><li>My Gyms shows only the gyms the user saved</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">3</span>
-            <div><h4>Create a program with AI</h4><ul class="shot-cases"><li>The program follows the goal, days and equipment described</li><li>Each ready example creates a program that matches it</li><li>A program is read correctly from a photo and from a PDF</li><li>The draft can be reviewed and changed before starting</li><li>Generate does nothing when there is no description or file</li><li>Damaged or unsupported files show a clear message</li><li>Programs are still generated with many users at once <span class="case-tool">JMeter</span></li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">4</span>
-            <div><h4>AI assistant</h4><ul class="shot-cases"><li>The plan uses the goal, days and equipment given in the chat</li><li>Changing one detail updates the plan and keeps the rest</li><li>Each quick suggestion starts the right conversation</li><li>Photos and files are sent with the message</li><li>Questions outside training get a suitable reply</li><li>Send stays disabled while the message is empty</li><li>Closing the assistant returns to the dashboard</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">5</span>
-            <div><h4>My programs</h4><ul class="shot-cases"><li>Active, Shared and Expired each list the right programs <span class="case-tool">Katalon Studio</span></li><li>The Active label appears only on the running program</li><li>Days, weeks and training counts match the program</li><li>A program created by hand is added to the list</li><li>Programs with the same name open their own details</li><li>A program with 0 days opens without errors</li><li>Long names are shortened in the list and shown in full inside</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">6</span>
-            <div><h4>Active program</h4><ul class="shot-cases"><li>Start opens today's session, and later days stay locked</li><li>Done, Skipped and Adherence update after each day</li><li>The date of each day follows on from the start date</li><li>Editing changes this run only and leaves the original plan</li><li>View report shows the same numbers as this screen</li><li>Ending the program removes its Active status</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">7</span>
-            <div><h4>InBody</h4><ul class="shot-cases"><li>The empty message appears only when there are no tests</li><li>Add Test and Add First Test open the same upload window</li><li>Saving the first test replaces the empty message with the result</li><li>A second test shows the change since the first one</li><li>Moving between Nutrition and InBody keeps the data in both</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">8</span>
-            <div><h4>InBody upload</h4><ul class="shot-cases"><li>Values read from a photo and a PDF match the original report</li><li>Every value is shown for the user to confirm</li><li>A blurred or cropped photo shows a clear message</li><li>A file that is not an InBody report is rejected</li><li>Losing the connection during an upload allows another try</li><li>Closing the window before confirming saves nothing</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">9</span>
-            <div><h4>Program report</h4><ul class="shot-cases"><li>The percent matches the sessions done (1 of 5 is 20%)</li><li>Done, swapped, skipped and rest counts match the user's actions</li><li>The report and the dashboard show the same progress</li><li>Best streak and on time are correct after a missed day</li><li>The date range and number of days match the program</li><li>The ring and message are correct at 0% and 100%</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">10</span>
-            <div><h4>Nutrition</h4><ul class="shot-cases"><li>Calories and macros match the food and its quantity <span class="case-tool">Postman</span></li><li>Adding or removing a food updates the meal and the daily total</li><li>The daily percent matches the intake (1208 of 2136 is 57%)</li><li>Going over a target shows 0 g left, never a negative number</li><li>Each food is saved under the meal it was added to</li><li>Changing the daily target updates the percent and what is left</li><li>A new day starts from zero and keeps the previous day</li></ul><div class="tag-row"><span class="tag">AI Feature Testing</span><span class="tag">Katalon Studio</span><span class="tag">Postman</span><span class="tag">JMeter</span><span class="tag">Trello</span></div></div>
-          </div></div>
+          <div class="app-shots">
+            <div class="shot on"><p class="shot-count"><b>01</b> / 09</p><h4>Discover gyms</h4><ul class="shot-cases"><li>Each card shows the right name, type, city, rating and starting price</li><li>Prices use the currency of the gym's country (JOD or SAR)</li><li>A gym with no rating or price still displays correctly</li><li>Search finds a gym from part of its name</li><li>Gyms, Coaches and Events each load their own list</li><li>My Gyms shows only the gyms the user saved</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>02</b> / 09</p><h4>Create a program with AI</h4><ul class="shot-cases"><li>The program follows the goal, days and equipment described</li><li>Each ready example creates a program that matches it</li><li>A program is read correctly from a photo and from a PDF</li><li>The draft can be reviewed and changed before starting</li><li>Generate does nothing when there is no description or file</li><li>Damaged or unsupported files show a clear message</li><li>Programs are still generated with many users at once <span class="case-tool">JMeter</span></li></ul></div>
+            <div class="shot"><p class="shot-count"><b>03</b> / 09</p><h4>AI assistant</h4><ul class="shot-cases"><li>The plan uses the goal, days and equipment given in the chat</li><li>Changing one detail updates the plan and keeps the rest</li><li>Each quick suggestion starts the right conversation</li><li>Photos and files are sent with the message</li><li>Questions outside training get a suitable reply</li><li>Send stays disabled while the message is empty</li><li>Closing the assistant returns to the dashboard</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>04</b> / 09</p><h4>My programs</h4><ul class="shot-cases"><li>Active, Shared and Expired each list the right programs <span class="case-tool">Katalon Studio</span></li><li>The Active label appears only on the running program</li><li>Days, weeks and training counts match the program</li><li>A program created by hand is added to the list</li><li>Programs with the same name open their own details</li><li>A program with 0 days opens without errors</li><li>Long names are shortened in the list and shown in full inside</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>05</b> / 09</p><h4>Active program</h4><ul class="shot-cases"><li>Start opens today's session, and later days stay locked</li><li>Done, Skipped and Adherence update after each day</li><li>The date of each day follows on from the start date</li><li>Editing changes this run only and leaves the original plan</li><li>View report shows the same numbers as this screen</li><li>Ending the program removes its Active status</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>06</b> / 09</p><h4>InBody</h4><ul class="shot-cases"><li>The empty message appears only when there are no tests</li><li>Add Test and Add First Test open the same upload window</li><li>Saving the first test replaces the empty message with the result</li><li>A second test shows the change since the first one</li><li>Moving between Nutrition and InBody keeps the data in both</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>07</b> / 09</p><h4>InBody upload</h4><ul class="shot-cases"><li>Values read from a photo and a PDF match the original report</li><li>Every value is shown for the user to confirm</li><li>A blurred or cropped photo shows a clear message</li><li>A file that is not an InBody report is rejected</li><li>Losing the connection during an upload allows another try</li><li>Closing the window before confirming saves nothing</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>08</b> / 09</p><h4>Program report</h4><ul class="shot-cases"><li>The percent matches the sessions done (1 of 5 is 20%)</li><li>Done, swapped, skipped and rest counts match the user's actions</li><li>The report and the dashboard show the same progress</li><li>Best streak and on time are correct after a missed day</li><li>The date range and number of days match the program</li><li>The ring and message are correct at 0% and 100%</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>09</b> / 09</p><h4>Nutrition</h4><ul class="shot-cases"><li>Calories and macros match the food and its quantity <span class="case-tool">Postman</span></li><li>Adding or removing a food updates the meal and the daily total</li><li>The daily percent matches the intake (1208 of 2136 is 57%)</li><li>Going over a target shows 0 g left, never a negative number</li><li>Each food is saved under the meal it was added to</li><li>Changing the daily target updates the percent and what is left</li><li>A new day starts from zero and keeps the previous day</li></ul></div>
+          </div>
+          <div class="app-foot"><div class="tag-row"><span class="tag">AI Feature Testing</span><span class="tag">Katalon Studio</span><span class="tag">Postman</span><span class="tag">JMeter</span><span class="tag">Trello</span></div></div>
         </article>
-      </div>
-    </div>
-    <div class="app-line" style="--c:#d9737f" aria-hidden="true"><i></i></div>
-    <div class="show" style="--app:#d9737f">
-      <div class="show-side"><div class="show-stick">
-        <div class="phone-row"><button type="button" class="turn prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.500 6.500 6.500"/></svg></button>
-        <div class="phone-tilt"><div class="phone"><div class="screen">
-          <img class="on" loading="lazy" src="screens/souq-01.webp" alt="SOUQ: Home listings" width="600" height="1246" decoding="async">
-          <img data-src="screens/souq-02.webp" alt="SOUQ: Projects" width="600" height="1246" decoding="async">
-          <img data-src="screens/souq-03.webp" alt="SOUQ: Property filters" width="600" height="1246" decoding="async">
-          <img data-src="screens/souq-04.webp" alt="SOUQ: Listings sorted by nearest" width="600" height="1246" decoding="async">
-          <img data-src="screens/souq-05.webp" alt="SOUQ: Favorites" width="600" height="1246" decoding="async">
-          <img data-src="screens/souq-06.webp" alt="SOUQ: Map regions" width="600" height="1246" decoding="async">
-          <img data-src="screens/souq-07.webp" alt="SOUQ: Map filters" width="600" height="1246" decoding="async">
-          <img data-src="screens/souq-08.webp" alt="SOUQ: Messages" width="600" height="1246" decoding="async">
-          <img data-src="screens/souq-09.webp" alt="SOUQ: My account" width="600" height="1246" decoding="async">
-          <img data-src="screens/souq-10.webp" alt="SOUQ: Account and app settings" width="600" height="1246" decoding="async">
-        </div></div></div>
-        <button type="button" class="turn next" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.500 5.500 6.500 6.500-6.500 6.500"/></svg></button></div>
-        <div class="ticks" aria-hidden="true"></div>
-        <div class="apps" role="group" aria-label="Jump to a project"><button type="button">Daleel</button><button type="button">Nafas</button><button type="button" aria-current="true">SOUQ</button><button type="button">KOFE</button><button type="button">Studio HD</button></div>
-      </div></div>
-      <div class="show-steps">
-        <article class="app" id="souq" style="--c:#d9737f">
-          <div class="step step-intro" data-n="1" style="--n:1"><div class="stay">
+
+        <div class="app-line" style="--c:#d9737f" aria-hidden="true"><i></i></div>
+
+        <article class="app" id="souq" style="--c:#d9737f" aria-labelledby="souq-name">
+          <div class="app-intro">
             <div class="app-meta"><span>Web</span><span>Mar 2025 to Dec 2025</span></div>
-            <h3>SOUQ</h3>
+            <h3 id="souq-name">Alliwan</h3>
             <p class="app-role">QA Engineer, real estate platform</p>
-            <p class="app-sum">A real estate platform for publishing and finding property ads for rent or sale, with filters, a map, favorites and chat. I owned its QA lifecycle. Here is a selection of the test cases I prepared for it.</p>
+            <p class="app-sum">Alliwan, formerly SOUQ, is a real estate platform for publishing and finding property ads for rent or sale, with filters, a map, favorites and chat. I owned its QA lifecycle. Here is a selection of the test cases I prepared for it.</p>
             <div class="app-links">
               <a class="case" href="souq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg>Case study</a>
             </div>
           </div>
+          <div class="app-phone">
+            <div class="phone-row"><button type="button" class="turn prev" aria-label="Previous Alliwan screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
+            <div class="phone-tilt"><div class="phone"><div class="screen">
+              <img class="on" src="screens/souq-02.webp" loading="lazy" alt="Alliwan: Projects" width="600" height="1246" decoding="async">
+              <img data-src="screens/souq-03.webp" alt="Alliwan: Property filters" width="600" height="1246" decoding="async">
+              <img data-src="screens/souq-04.webp" alt="Alliwan: Listings sorted by nearest" width="600" height="1246" decoding="async">
+              <img data-src="screens/souq-05.webp" alt="Alliwan: Favorites" width="600" height="1246" decoding="async">
+              <img data-src="screens/souq-06.webp" alt="Alliwan: Map regions" width="600" height="1246" decoding="async">
+              <img data-src="screens/souq-07.webp" alt="Alliwan: Map filters" width="600" height="1246" decoding="async">
+              <img data-src="screens/souq-08.webp" alt="Alliwan: Messages" width="600" height="1246" decoding="async">
+              <img data-src="screens/souq-09.webp" alt="Alliwan: My account" width="600" height="1246" decoding="async">
+              <img data-src="screens/souq-10.webp" alt="Alliwan: Account and app settings" width="600" height="1246" decoding="async">
+            </div></div></div>
+            <button type="button" class="turn next" aria-label="Next Alliwan screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button></div>
+            <div class="ticks" aria-hidden="true"><i class="now"><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
           </div>
-                    <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">2</span>
-            <div><h4>Projects</h4><ul class="shot-cases"><li>Each card shows the right project name, city and logo</li><li>Opening a project shows only its own properties</li><li>The property count matches the ads inside the project</li><li>Adding or removing a property updates the count</li><li>A project with 0 properties opens with a clear message</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">3</span>
-            <div><h4>Property filters</h4><ul class="shot-cases"><li>Each filter returns only matching ads <span class="case-tool">Katalon Studio</span></li><li>Filters used together return ads that match all of them</li><li>The number on the button matches the ads shown (338)</li><li>Choosing a city lists only its own districts</li><li>Search finds an ad by its number or the phone number</li><li>Saved filters and recent searches apply the same choices again</li><li>Reset clears every choice and the active filters count</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">4</span>
-            <div><h4>Sorted by nearest</h4><ul class="shot-cases"><li>Nearest orders the ads by real distance from the user</li><li>Nearest shows a clear message when location is off</li><li>Price and Recent each put the ads in the right order</li><li>Changing the order keeps the active filters</li><li>Price, rental period and area match the ad itself</li><li>Details that do not apply are hidden, like bedrooms for a building</li><li>Scrolling down shows no repeated or missing ads</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">5</span>
-            <div><h4>Favorites</h4><ul class="shot-cases"><li>A saved ad appears here, and a removed one disappears <span class="case-tool">Postman</span></li><li>Each card shows the same details as the original ad</li><li>Saving the same ad twice adds it only once</li><li>Favorites are kept after signing out and back in</li><li>An ad deleted by its owner is handled without errors</li><li>A clear message shows when there are no favorites</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">6</span>
-            <div><h4>Map regions</h4><ul class="shot-cases"><li>All 12 governorates appear in the right place on the map</li><li>Choosing a region opens the ads of that region only</li><li>For Rent and For Sell each show their own ads</li><li>Zooming in separates labels that are close together</li><li>The location button moves the map to the user's position</li><li>Changing the map layer keeps the region and the filters</li><li>The List button shows the same ads as the map</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">7</span>
-            <div><h4>Map filters</h4><ul class="shot-cases"><li>Each pin sits at the real location of its ad</li><li>The price on each pin matches the ad it opens</li><li>Only ads inside the border of the chosen region are shown</li><li>Choosing Apartment, Villa or Studio keeps only that type</li><li>The number of ads shown matches the pins on the map</li><li>Moving or zooming the map updates the pins and the number</li><li>Closing the region label brings back all regions</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">8</span>
-            <div><h4>Messages</h4><ul class="shot-cases"><li>Messages are sent and received in the right order <span class="case-tool">Postman</span></li><li>A new message moves its conversation to the top</li><li>The date and time match the last message</li><li>Search finds a conversation by the person's name</li><li>A message sent with no connection is not lost or sent twice</li><li>A user cannot open a conversation that is not theirs</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">9</span>
-            <div><h4>My account</h4><ul class="shot-cases"><li>Each item in the list opens its own page</li><li>Changes to personal info are saved and shown after signing in again</li><li>After a password change, only the new password works</li><li>An ad the user hides leaves the results and appears in Hidden Ads</li><li>Upgrade opens the seller plans, and Current Plan shows the right one</li><li>Account pages cannot be opened after signing out</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">10</span>
-            <div><h4>Account and app settings</h4><ul class="shot-cases"><li>Turning notifications off stops them, and turning them on brings them back</li><li>Changing the language updates every page, menu and button</li><li>Arabic turns the layout right to left with no cut text</li><li>Prices, dates and numbers stay correct in both languages</li><li>The chosen language and notification setting are kept after a restart</li></ul><div class="tag-row"><span class="tag">Katalon Studio</span><span class="tag">API Testing</span><span class="tag">Postman Automation</span><span class="tag">Jira</span><span class="tag">Risk-Based Testing</span><span class="tag">Geolocation</span></div></div>
-          </div></div>
+          <div class="app-shots">
+            <div class="shot on"><p class="shot-count"><b>01</b> / 09</p><h4>Projects</h4><ul class="shot-cases"><li>Each card shows the right project name, city and logo</li><li>Opening a project shows only its own properties</li><li>The property count matches the ads inside the project</li><li>Adding or removing a property updates the count</li><li>A project with 0 properties opens with a clear message</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>02</b> / 09</p><h4>Property filters</h4><ul class="shot-cases"><li>Each filter returns only matching ads <span class="case-tool">Katalon Studio</span></li><li>Filters used together return ads that match all of them</li><li>The number on the button matches the ads shown (338)</li><li>Choosing a city lists only its own districts</li><li>Search finds an ad by its number or the phone number</li><li>Saved filters and recent searches apply the same choices again</li><li>Reset clears every choice and the active filters count</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>03</b> / 09</p><h4>Sorted by nearest</h4><ul class="shot-cases"><li>Nearest orders the ads by real distance from the user</li><li>Nearest shows a clear message when location is off</li><li>Price and Recent each put the ads in the right order</li><li>Changing the order keeps the active filters</li><li>Price, rental period and area match the ad itself</li><li>Details that do not apply are hidden, like bedrooms for a building</li><li>Scrolling down shows no repeated or missing ads</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>04</b> / 09</p><h4>Favorites</h4><ul class="shot-cases"><li>A saved ad appears here, and a removed one disappears <span class="case-tool">Postman</span></li><li>Each card shows the same details as the original ad</li><li>Saving the same ad twice adds it only once</li><li>Favorites are kept after signing out and back in</li><li>An ad deleted by its owner is handled without errors</li><li>A clear message shows when there are no favorites</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>05</b> / 09</p><h4>Map regions</h4><ul class="shot-cases"><li>All 12 governorates appear in the right place on the map</li><li>Choosing a region opens the ads of that region only</li><li>For Rent and For Sell each show their own ads</li><li>Zooming in separates labels that are close together</li><li>The location button moves the map to the user's position</li><li>Changing the map layer keeps the region and the filters</li><li>The List button shows the same ads as the map</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>06</b> / 09</p><h4>Map filters</h4><ul class="shot-cases"><li>Each pin sits at the real location of its ad</li><li>The price on each pin matches the ad it opens</li><li>Only ads inside the border of the chosen region are shown</li><li>Choosing Apartment, Villa or Studio keeps only that type</li><li>The number of ads shown matches the pins on the map</li><li>Moving or zooming the map updates the pins and the number</li><li>Closing the region label brings back all regions</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>07</b> / 09</p><h4>Messages</h4><ul class="shot-cases"><li>Messages are sent and received in the right order <span class="case-tool">Postman</span></li><li>A new message moves its conversation to the top</li><li>The date and time match the last message</li><li>Search finds a conversation by the person's name</li><li>A message sent with no connection is not lost or sent twice</li><li>A user cannot open a conversation that is not theirs</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>08</b> / 09</p><h4>My account</h4><ul class="shot-cases"><li>Each item in the list opens its own page</li><li>Changes to personal info are saved and shown after signing in again</li><li>After a password change, only the new password works</li><li>An ad the user hides leaves the results and appears in Hidden Ads</li><li>Upgrade opens the seller plans, and Current Plan shows the right one</li><li>Account pages cannot be opened after signing out</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>09</b> / 09</p><h4>Account and app settings</h4><ul class="shot-cases"><li>Turning notifications off stops them, and turning them on brings them back</li><li>Changing the language updates every page, menu and button</li><li>Arabic turns the layout right to left with no cut text</li><li>Prices, dates and numbers stay correct in both languages</li><li>The chosen language and notification setting are kept after a restart</li></ul></div>
+          </div>
+          <div class="app-foot"><div class="tag-row"><span class="tag">Katalon Studio</span><span class="tag">API Testing</span><span class="tag">Postman Automation</span><span class="tag">Jira</span><span class="tag">Risk-Based Testing</span><span class="tag">Geolocation</span></div></div>
         </article>
-      </div>
-    </div>
-    <div class="app-line" style="--c:#6fa8dc" aria-hidden="true"><i></i></div>
-    <div class="show" style="--app:#6fa8dc">
-      <div class="show-side"><div class="show-stick">
-        <div class="phone-row"><button type="button" class="turn prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.500 6.500 6.500"/></svg></button>
-        <div class="phone-tilt"><div class="phone"><div class="screen">
-          <img class="on" loading="lazy" src="screens/kofe-01.webp" alt="KOFE App: Home screen" width="600" height="1246" decoding="async">
-          <img data-src="screens/kofe-02.webp" alt="KOFE App: Order, earn and redeem in one app" width="600" height="1246" decoding="async">
-          <img data-src="screens/kofe-03.webp" alt="KOFE App: Order ahead" width="600" height="1246" decoding="async">
-          <img data-src="screens/kofe-04.webp" alt="KOFE App: Choosing a coffee" width="600" height="1246" decoding="async">
-          <img data-src="screens/kofe-05.webp" alt="KOFE App: Rewards balance" width="600" height="1246" decoding="async">
-          <img data-src="screens/kofe-06.webp" alt="KOFE App: Redeeming a free drink" width="600" height="1246" decoding="async">
-          <img data-src="screens/kofe-07.webp" alt="KOFE App: Loyalty cards" width="600" height="1246" decoding="async">
-          <img data-src="screens/kofe-08.webp" alt="KOFE App: Coffee shops nearby" width="600" height="1246" decoding="async">
-        </div></div></div>
-        <button type="button" class="turn next" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.500 5.500 6.500 6.500-6.500 6.500"/></svg></button></div>
-        <div class="ticks" aria-hidden="true"></div>
-        <div class="apps" role="group" aria-label="Jump to a project"><button type="button">Daleel</button><button type="button">Nafas</button><button type="button">SOUQ</button><button type="button" aria-current="true">KOFE</button><button type="button">Studio HD</button></div>
-      </div></div>
-      <div class="show-steps">
-        <article class="app" id="kofe" style="--c:#6fa8dc">
-          <div class="step step-intro" data-n="1" style="--n:1"><div class="stay">
+
+        <div class="app-line" style="--c:#6fa8dc" aria-hidden="true"><i></i></div>
+
+        <article class="app" id="kofe" style="--c:#6fa8dc" aria-labelledby="kofe-name">
+          <div class="app-intro">
             <div class="app-meta"><span>iOS &amp; Android</span><span>May 2024 to Jan 2025</span></div>
-            <h3>KOFE App</h3>
+            <h3 id="kofe-name">KOFE App</h3>
             <p class="app-role">QA Engineer, ordering and payments</p>
             <p class="app-sum">A coffee app for finding nearby shops, ordering ahead, paying, and collecting beans to redeem for rewards. I tested it on iOS and Android, from choosing a drink to payment. Here is a selection of the test cases I prepared for it.</p>
             <div class="app-links">
@@ -1149,88 +1283,76 @@
               <a href="https://apps.apple.com/jo/app/kofe/id6738706225" target="_blank" rel="noopener" aria-label="KOFE App on the App Store"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Store</a>
             </div>
           </div>
+          <div class="app-phone">
+            <div class="phone-row"><button type="button" class="turn prev" aria-label="Previous KOFE screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
+            <div class="phone-tilt"><div class="phone"><div class="screen">
+              <img class="on" src="screens/kofe-02.webp" loading="lazy" alt="KOFE App: Order, earn and redeem in one app" width="600" height="1246" decoding="async">
+              <img data-src="screens/kofe-03.webp" alt="KOFE App: Order ahead" width="600" height="1246" decoding="async">
+              <img data-src="screens/kofe-04.webp" alt="KOFE App: Choosing a coffee" width="600" height="1246" decoding="async">
+              <img data-src="screens/kofe-05.webp" alt="KOFE App: Rewards balance" width="600" height="1246" decoding="async">
+              <img data-src="screens/kofe-06.webp" alt="KOFE App: Redeeming a free drink" width="600" height="1246" decoding="async">
+              <img data-src="screens/kofe-07.webp" alt="KOFE App: Loyalty cards" width="600" height="1246" decoding="async">
+              <img data-src="screens/kofe-08.webp" alt="KOFE App: Coffee shops nearby" width="600" height="1246" decoding="async">
+            </div></div></div>
+            <button type="button" class="turn next" aria-label="Next KOFE screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button></div>
+            <div class="ticks" aria-hidden="true"><i class="now"><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
           </div>
-                    <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">2</span>
-            <div><h4>Order, earn and redeem</h4><ul class="shot-cases"><li>An order goes from choosing a drink to payment <span class="case-tool">Katalon Studio</span></li><li>The beans earned appear in the balance of the right shop</li><li>A failed or cancelled payment adds no beans</li><li>Closing the app during payment does not charge twice</li><li>The same journey gives the same result on iOS and Android</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">3</span>
-            <div><h4>Order ahead</h4><ul class="shot-cases"><li>Counter pickup and car pickup reach the shop as the right type</li><li>Only shops that offer car pickup appear under Curb side</li><li>Accepted, declined and cancelled payments show the right result <span class="case-tool">Postman</span></li><li>The discount code lowers the total by the right amount (1%)</li><li>Order Again brings back the same shop and items</li><li>The number of Caffeinators available is right for each shop</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">4</span>
-            <div><h4>Choosing a coffee</h4><ul class="shot-cases"><li>The photo, name and description match the chosen drink</li><li>Extras and quantity together give the right total</li><li>The quantity cannot go below 1</li><li>A special request reaches the shop in Arabic and in English</li><li>The cart keeps the chosen extras, quantity and request</li><li>Closing the page adds nothing to the cart</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">5</span>
-            <div><h4>Rewards balance</h4><ul class="shot-cases"><li>One bean is added per 0.1 JOD (checked at 0.09, 0.10 and 0.11)</li><li>The balance matches the user data in the API <span class="case-tool">Postman</span></li><li>Beans left for the Silver Card stay correct after redeeming</li><li>Each reward shows its right name and bean cost</li><li>A reward above the balance cannot be taken (300 with 210)</li><li>The history lists earned and used beans in date order</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">6</span>
-            <div><h4>Redeeming a free drink</h4><ul class="shot-cases"><li>A full slide redeems the reward, and a partial slide does not</li><li>The right number of beans is taken (210 becomes 185)</li><li>Exactly 25 beans is enough, and 24 is not</li><li>Sliding twice quickly takes the beans only once</li><li>Losing the connection never takes beans without a reward</li><li>The redeemed drink can be used once on the checkout page</li><li>Closing the window keeps the balance the same</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">7</span>
-            <div><h4>Loyalty cards</h4><ul class="shot-cases"><li>Each shop shows its own card, beans and tier</li><li>The tier changes at the exact number of beans, not one before</li><li>The beans value of the tier (X2) is applied to the next order</li><li>Beans left for the next tier go down after each order</li><li>Each tier shows its own name and color</li><li>Opening a card shows the rewards of that shop</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">8</span>
-            <div><h4>Coffee shops nearby</h4><ul class="shot-cases"><li>The distance shown matches the real distance to the shop</li><li>The list goes from the nearest shop to the farthest</li><li>A new location updates the shops and distances</li><li>A clear message shows when location is off</li><li>Show Branches lists the right number of branches (4 and 3)</li><li>Each branch appears in the right place on the map</li><li>A shop with no rating shows dashes, not a zero</li></ul><div class="tag-row"><span class="tag">Payment Flow Testing</span><span class="tag">Katalon Studio</span><span class="tag">API Automation</span><span class="tag">Cross-Platform QA</span><span class="tag">Jira</span></div></div>
-          </div></div>
+          <div class="app-shots">
+            <div class="shot on"><p class="shot-count"><b>01</b> / 07</p><h4>Order, earn and redeem</h4><ul class="shot-cases"><li>An order goes from choosing a drink to payment <span class="case-tool">Katalon Studio</span></li><li>The beans earned appear in the balance of the right shop</li><li>A failed or cancelled payment adds no beans</li><li>Closing the app during payment does not charge twice</li><li>The same journey gives the same result on iOS and Android</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>02</b> / 07</p><h4>Order ahead</h4><ul class="shot-cases"><li>Counter pickup and car pickup reach the shop as the right type</li><li>Only shops that offer car pickup appear under Curb side</li><li>Accepted, declined and cancelled payments show the right result <span class="case-tool">Postman</span></li><li>The discount code lowers the total by the right amount (1%)</li><li>Order Again brings back the same shop and items</li><li>The number of Caffeinators available is right for each shop</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>03</b> / 07</p><h4>Choosing a coffee</h4><ul class="shot-cases"><li>The photo, name and description match the chosen drink</li><li>Extras and quantity together give the right total</li><li>The quantity cannot go below 1</li><li>A special request reaches the shop in Arabic and in English</li><li>The cart keeps the chosen extras, quantity and request</li><li>Closing the page adds nothing to the cart</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>04</b> / 07</p><h4>Rewards balance</h4><ul class="shot-cases"><li>One bean is added per 0.1 JOD (checked at 0.09, 0.10 and 0.11)</li><li>The balance matches the user data in the API <span class="case-tool">Postman</span></li><li>Beans left for the Silver Card stay correct after redeeming</li><li>Each reward shows its right name and bean cost</li><li>A reward above the balance cannot be taken (300 with 210)</li><li>The history lists earned and used beans in date order</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>05</b> / 07</p><h4>Redeeming a free drink</h4><ul class="shot-cases"><li>A full slide redeems the reward, and a partial slide does not</li><li>The right number of beans is taken (210 becomes 185)</li><li>Exactly 25 beans is enough, and 24 is not</li><li>Sliding twice quickly takes the beans only once</li><li>Losing the connection never takes beans without a reward</li><li>The redeemed drink can be used once on the checkout page</li><li>Closing the window keeps the balance the same</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>06</b> / 07</p><h4>Loyalty cards</h4><ul class="shot-cases"><li>Each shop shows its own card, beans and tier</li><li>The tier changes at the exact number of beans, not one before</li><li>The beans value of the tier (X2) is applied to the next order</li><li>Beans left for the next tier go down after each order</li><li>Each tier shows its own name and color</li><li>Opening a card shows the rewards of that shop</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>07</b> / 07</p><h4>Coffee shops nearby</h4><ul class="shot-cases"><li>The distance shown matches the real distance to the shop</li><li>The list goes from the nearest shop to the farthest</li><li>A new location updates the shops and distances</li><li>A clear message shows when location is off</li><li>Show Branches lists the right number of branches (4 and 3)</li><li>Each branch appears in the right place on the map</li><li>A shop with no rating shows dashes, not a zero</li></ul></div>
+          </div>
+          <div class="app-foot"><div class="tag-row"><span class="tag">Payment Flow Testing</span><span class="tag">Katalon Studio</span><span class="tag">API Automation</span><span class="tag">Cross-Platform QA</span><span class="tag">Jira</span></div></div>
         </article>
-      </div>
-    </div>
-    <div class="app-line" style="--c:#d8b26a" aria-hidden="true"><i></i></div>
-    <div class="show" style="--app:#d8b26a">
-      <div class="show-side"><div class="show-stick">
-        <div class="phone-row"><button type="button" class="turn prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.500 6.500 6.500"/></svg></button>
-        <div class="phone-tilt"><div class="phone"><div class="screen">
-          <img class="on" loading="lazy" src="screens/studio-hd-01.webp" alt="Studio HD: Photo home" width="600" height="1246" decoding="async">
-          <img data-src="screens/studio-hd-02.webp" alt="Studio HD: Video home" width="600" height="1246" decoding="async">
-          <img data-src="screens/studio-hd-03.webp" alt="Studio HD: Photo search" width="600" height="1246" decoding="async">
-          <img data-src="screens/studio-hd-04.webp" alt="Studio HD: Video search" width="600" height="1246" decoding="async">
-          <img data-src="screens/studio-hd-05.webp" alt="Studio HD: Categories" width="600" height="1246" decoding="async">
-          <img data-src="screens/studio-hd-06.webp" alt="Studio HD: Favorites" width="600" height="1246" decoding="async">
-        </div></div></div>
-        <button type="button" class="turn next" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.500 5.500 6.500 6.500-6.500 6.500"/></svg></button></div>
-        <div class="ticks" aria-hidden="true"></div>
-        <div class="apps" role="group" aria-label="Jump to a project"><button type="button">Daleel</button><button type="button">Nafas</button><button type="button">SOUQ</button><button type="button">KOFE</button><button type="button" aria-current="true">Studio HD</button></div>
-      </div></div>
-      <div class="show-steps">
-        <article class="app" id="studio-hd" style="--c:#d8b26a">
-          <div class="step step-intro" data-n="1" style="--n:1"><div class="stay">
+
+        <div class="app-line" style="--c:#d8b26a" aria-hidden="true"><i></i></div>
+
+        <article class="app" id="studio-hd" style="--c:#d8b26a" aria-labelledby="studio-hd-name">
+          <div class="app-intro">
             <div class="app-meta"><span>iOS &amp; Android</span><span>May 2024 to Sep 2024</span></div>
-            <h3>Studio HD</h3>
+            <h3 id="studio-hd-name">Studio HD</h3>
             <p class="app-role">QA Engineer, media and content library app</p>
-            <p class="app-sum">A photo and video library for finding wallpapers by search or category, then downloading, saving and sharing them. I owned its QA on iOS and Android. Here is a selection of the test cases I prepared for it.</p>
+            <p class="app-sum">A photo and video library for finding wallpapers by search, color or theme, then downloading, saving and sharing them. I owned its QA on iOS and Android. Here is a selection of the test cases I prepared for it.</p>
             <div class="app-links">
               <a class="case" href="studio-hd.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg>Case study</a>
               <a href="https://apps.apple.com/jo/app/studio-hd/id6473664481" target="_blank" rel="noopener" aria-label="Studio HD on the App Store"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Store</a>
               <a href="https://play.google.com/store/apps/details?id=mahdi.app.wallpapersfreehd&amp;hl=en_US" target="_blank" rel="noopener" aria-label="Studio HD on Google Play"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm401.4 214.5l-59.7-34.6-65.5 65.5 65.5 65.5 60.1-34.9c17.6-10.6 17.6-46.9-.4-61.5zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>Google Play</a>
             </div>
           </div>
+          <div class="app-phone">
+            <div class="phone-row"><button type="button" class="turn prev" aria-label="Previous Studio HD screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
+            <div class="phone-tilt"><div class="phone"><div class="screen">
+              <img class="on" src="screens/studio-hd-01.webp" loading="lazy" alt="Studio HD: Photo gallery" width="600" height="1246" decoding="async">
+              <img data-src="screens/studio-hd-02.webp" alt="Studio HD: Photo details" width="600" height="1246" decoding="async">
+              <img data-src="screens/studio-hd-03.webp" alt="Studio HD: Video gallery" width="600" height="1246" decoding="async">
+              <img data-src="screens/studio-hd-04.webp" alt="Studio HD: Photo search" width="600" height="1246" decoding="async">
+              <img data-src="screens/studio-hd-05.webp" alt="Studio HD: Video search" width="600" height="1246" decoding="async">
+              <img data-src="screens/studio-hd-06.webp" alt="Studio HD: Photo themes" width="600" height="1246" decoding="async">
+              <img data-src="screens/studio-hd-07.webp" alt="Studio HD: Video themes" width="600" height="1246" decoding="async">
+              <img data-src="screens/studio-hd-08.webp" alt="Studio HD: Saved photos" width="600" height="1246" decoding="async">
+              <img data-src="screens/studio-hd-09.webp" alt="Studio HD: Saved videos" width="600" height="1246" decoding="async">
+              <img data-src="screens/studio-hd-10.webp" alt="Studio HD: App launch" width="600" height="1246" decoding="async">
+            </div></div></div>
+            <button type="button" class="turn next" aria-label="Next Studio HD screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button></div>
+            <div class="ticks" aria-hidden="true"><i class="now"><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
           </div>
-                    <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">2</span>
-            <div><h4>Video home</h4><ul class="shot-cases"><li>Each video plays from start to end with picture and sound in sync</li><li>Switching between Photos and Videos shows the right content</li><li>Only one video plays at a time</li><li>A call or leaving the app pauses the video, and it resumes after</li><li>A downloaded video is saved to the phone and plays offline</li><li>Scrolling down loads more videos with no repeats or empty cards</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">3</span>
-            <div><h4>Photo search</h4><ul class="shot-cases"><li>Searching for "sea" shows only photos that match</li><li>Capital letters and extra spaces do not change the results</li><li>A word with no results shows a clear message</li><li>Clearing the search removes the old results</li><li>A new search replaces the old results, even when typed quickly</li><li>A photo from the results is downloaded in full quality</li><li>Searching with no connection shows a message and allows a retry</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">4</span>
-            <div><h4>Video search</h4><ul class="shot-cases"><li>Searching for "football" shows videos only, with no photos</li><li>Each result plays the same video shown on its cover</li><li>Moving to Photos and back keeps the right search in each tab</li><li>Coming back from a video keeps the results and scroll position</li><li>Sharing opens the phone share menu and sends the right video</li><li>The same search works the same way on iOS and Android</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">5</span>
-            <div><h4>Categories</h4><ul class="shot-cases"><li>Each category opens content that matches its name</li><li>Photos and Videos each open their own content in a category</li><li>The refresh button changes the photo at the top</li><li>Favorite, download and share act on the photo shown at the top</li><li>Every category shows its cover and full name</li><li>Going back from a category returns to the same place in the list</li></ul></div>
-          </div></div>
-          <div class="step shot" data-n="1" style="--n:1"><div class="stay-row">
-            <span class="step-icon shot-no" aria-hidden="true">6</span>
-            <div><h4>Favorites</h4><ul class="shot-cases"><li>Tapping the heart adds the item here and turns the heart red</li><li>Tapping the red heart removes the item and updates every screen</li><li>Saved photos and videos each appear in their own tab</li><li>Tapping the heart quickly many times never saves an item twice</li><li>Favorites are kept after closing and updating the app</li><li>A clear message shows when there are no favorites</li></ul><div class="tag-row"><span class="tag">Media Testing</span><span class="tag">Search &amp; Filtering</span><span class="tag">UI Validation</span><span class="tag">Manual Testing</span></div></div>
-          </div></div>
+          <div class="app-shots">
+            <div class="shot on"><p class="shot-count"><b>01</b> / 10</p><h4>Photo gallery</h4><ul class="shot-cases"><li>The photos shown match the API response <span class="case-tool">Postman</span></li><li>Every photo loads, with no empty or repeated cards</li><li>Tall and short photos keep their shape, with no stretching</li><li>Scrolling down loads more photos</li><li>Switching between Photos and Videos shows the right content</li><li>Tapping the heart saves the photo without opening it</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>02</b> / 10</p><h4>Photo details</h4><ul class="shot-cases"><li>Tapping a photo opens the same photo with its own description</li><li>Download saves the photo to the phone in full quality</li><li>Refusing access to the photo library shows a clear message</li><li>Save turns the heart on here and in the gallery</li><li>Share opens the phone share menu with the right photo</li><li>Closing the photo returns to the same place in the gallery</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>03</b> / 10</p><h4>Video gallery</h4><ul class="shot-cases"><li>Each video plays from start to end with picture and sound in sync</li><li>The time on each card matches the length of the video</li><li>Only one video plays at a time</li><li>A call or leaving the app pauses the video, and it resumes after</li><li>A downloaded video is saved to the phone and plays offline</li><li>Scrolling down loads more videos with no repeats or empty cards</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>04</b> / 10</p><h4>Photo search</h4><ul class="shot-cases"><li>Searching for "sun" shows matching photos, and the count matches the API <span class="case-tool">Postman</span></li><li>Choosing a color shows only photos of that color</li><li>Capital letters and extra spaces do not change the results</li><li>A word with no results shows a clear message</li><li>The X clears the word and removes the old results</li><li>A new search replaces the old results, even when typed quickly</li><li>Searching with no connection shows a message and allows a retry</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>05</b> / 10</p><h4>Video search</h4><ul class="shot-cases"><li>Searching for "sky" shows videos only, with no photos</li><li>Each result plays the same video shown on its cover</li><li>Moving to Photos and back keeps the word and the right results</li><li>A word and a color work together</li><li>Coming back from a video keeps the results and scroll position</li><li>The same search works the same way on iOS and Android</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>06</b> / 10</p><h4>Photo themes</h4><ul class="shot-cases"><li>The number of collections at the top matches the themes listed <span class="case-tool">Postman</span></li><li>Each theme opens photos that match its name</li><li>Every theme shows its cover and full name</li><li>Going back from a theme returns to the same place in the list</li><li>Opening a theme with no connection shows a message and allows a retry</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>07</b> / 10</p><h4>Video themes</h4><ul class="shot-cases"><li>Switching to Videos changes the covers and keeps the same themes</li><li>Each theme opens videos only</li><li>A video opened from a theme plays, downloads and shares</li><li>Switching tabs quickly never mixes photos with videos</li><li>The last row can be scrolled clear of the bottom bar</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>08</b> / 10</p><h4>Saved photos</h4><ul class="shot-cases"><li>Tapping the heart adds the photo here and the count goes up by one</li><li>Tapping the red heart removes the photo and updates every screen</li><li>Tapping the heart quickly many times never saves a photo twice</li><li>Saved photos are kept after closing and updating the app</li><li>A clear message shows when nothing is saved</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>09</b> / 10</p><h4>Saved videos</h4><ul class="shot-cases"><li>A saved video appears in this tab only, with its own count</li><li>A saved video plays from here</li><li>Removing a video leaves the saved photos as they are</li><li>Each tab keeps its own count when switching between them</li><li>Opening the list with no connection shows a message, not empty cards</li></ul></div>
+            <div class="shot"><p class="shot-count"><b>10</b> / 10</p><h4>App launch</h4><ul class="shot-cases"><li>The app opens to the gallery from a closed state with no errors</li><li>The logo is centered and sharp on small and large screens</li><li>Opening with no connection leaves this screen and shows a message</li><li>Returning from the background opens the last screen, not this one</li><li>The first launch after an update keeps the saved photos and videos</li></ul></div>
+          </div>
+          <div class="app-foot"><div class="tag-row"><span class="tag">Media Testing</span><span class="tag">Search &amp; Filtering</span><span class="tag">UI Validation</span><span class="tag">Manual Testing</span><span class="tag">Postman</span></div></div>
         </article>
       </div>
     </div>
@@ -1354,11 +1476,49 @@
 
 <script>
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.hero video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
-  // nav scroll state
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 20);
-  }, { passive:true });
+  // the header: it closes into a capsule on the way down, and the dot of the name goes to stand under the part of the page you are in
+  (function(){
+    const nav = document.getElementById('nav'), logo = nav.querySelector('.logo'), home = logo.querySelector('.dot');
+    const still = matchMedia('(prefers-reduced-motion: reduce)'), links = [...nav.querySelectorAll('.nav-links a')], parts = links.map(a => document.querySelector(a.hash));
+    const dot = document.createElement('i'), core = document.createElement('b'); dot.className = 'nav-dot'; dot.setAttribute('aria-hidden', 'true'); dot.append(core); nav.append(dot);
+    let at = null, x = 0, held = false, timer = 0, queued = false, rest = { x:0, y:0 }, closed = false, tops = [], full = 0, Y = 0, H = 0, W = 0;
+    // where every part of the page begins: measured once, and again only when the page changes its size
+    function sizes(){ Y = scrollY; H = innerHeight; tops = parts.map(p => p.getBoundingClientRect().top + Y); full = document.documentElement.scrollHeight; }
+    const left = el => { let v = 0; for (; el && el !== nav; el = el.offsetParent) v += el.offsetLeft; return v; };
+    // the middle of the dot in the name, in its own font
+    function measure(){
+      const c = document.createElement('canvas').getContext('2d'), s = getComputedStyle(home), r = home.getBoundingClientRect(); c.font = s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily;
+      const m = c.measureText('.'), a = m.fontBoundingBoxAscent, d = m.fontBoundingBoxDescent;
+      rest = { x:left(home) + (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2, y:r.top - nav.getBoundingClientRect().top + r.height * a / (a + d) - m.actualBoundingBoxAscent / 2 };
+    }
+    function place(jump){
+      const a = links[at] && links[at].offsetWidth ? links[at] : null, nx = a ? left(a) + a.offsetWidth / 2 : rest.x + (parseFloat(getComputedStyle(logo).getPropertyValue('--go')) || 0), ny = a ? nav.offsetHeight / 2 + 15 : rest.y;
+      dot.style.translate = nx.toFixed(1) + 'px ' + ny.toFixed(1) + 'px'; nav.classList.toggle('away', !!a);
+      if (!jump && !still.matches && Math.abs(nx - x) > 8 && core.animate) core.animate([{ transform:'none' }, { transform:'scale(' + Math.min(5.5, 1 + Math.abs(nx - x) / 45).toFixed(2) + ',.6)', offset:.2 }, { transform:'none' }], { duration:800, easing:'ease-out' });
+      x = nx;
+    }
+    function set(i){
+      if (i === at) return; at = i;
+      links.forEach((a, k) => k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); place();
+    }
+    function where(){
+      if (Y + H > full - 4) return parts.length - 1;
+      const line = Y + H * .42; let k = -1; tops.forEach((t, i) => { if (t <= line) k = i; }); return k;
+    }
+    function look(){
+      const down = Y > (closed ? 12 : 56);
+      if (down !== closed){ closed = down; nav.classList.toggle('scrolled', down); if (at === -1) place(true); }
+      if (!held) set(where());
+    }
+    function free(){ held = false; look(); }
+    function ask(){ if (!queued){ queued = true; requestAnimationFrame(() => { queued = false; look(); }); } }
+    function settle(){ W = innerWidth; nav.classList.add('quiet'); sizes(); measure(); look(); place(true); requestAnimationFrame(() => requestAnimationFrame(() => nav.classList.remove('quiet'))); }
+    addEventListener('scroll', () => { Y = scrollY; if (held){ clearTimeout(timer); timer = setTimeout(free, 160); } ask(); }, { passive:true });
+    links.forEach((a, i) => a.addEventListener('click', () => { held = true; clearTimeout(timer); timer = setTimeout(free, 700); set(i); }));
+    addEventListener('resize', () => { if (innerWidth !== W) settle(); else { sizes(); ask(); } });
+    if (window.ResizeObserver) new ResizeObserver(() => { sizes(); ask(); }).observe(document.body);
+    if (document.fonts) document.fonts.ready.then(settle); settle();
+  })();
   // the hero ring and video rest while the hero is off screen
   (function(){
     var hero = document.querySelector('.hero'), vid = hero && hero.querySelector('video');
@@ -1368,116 +1528,182 @@
       if (vid && !still){ if (on) vid.play().catch(function(){}); else vid.pause(); } }).observe(hero);
   })();
 
-  // projects: the phone follows the step you are reading
+  // projects: every app plays its own screens, and each text changes together with its picture
   (function(){
-    var reduce = matchMedia('(prefers-reduced-motion: reduce)'), small = matchMedia('(max-width:900px)');
-    var OUT = 'cubic-bezier(.23,1,.32,1)', DRAWER = 'cubic-bezier(.32,.72,0,1)', scenes = [];
+    var PLAY = 3800, REST = 10000;   // time for one screen, and how long an arrow press keeps that app still
+    var OUT = 'cubic-bezier(.23,1,.32,1)', DRAWER = 'cubic-bezier(.32,.72,0,1)', reduce = matchMedia('(prefers-reduced-motion: reduce)');
     function all(el, q){ return [].slice.call(el.querySelectorAll(q)); }
+    var apps = all(document, '#work .app');
 
-    all(document, '.show').forEach(function(show, me){
-      var steps = all(show, '.step'), imgs = all(show, '.screen img'), tabs = all(show, '.apps button'), tickBox = show.querySelector('.ticks'),
-          phone = show.querySelector('.phone'), row = show.querySelector('.phone-row'), side = show.querySelector('.show-side'),
-          prev = show.querySelector('.turn.prev'), next = show.querySelector('.turn.next'), now = -1, running = [];
-      var stepOf = []; steps.forEach(function(s, k){ for (var n = 0; n < +s.dataset.n; n++) stepOf.push(k); });
-      tickBox.replaceChildren.apply(tickBox, imgs.map(function(){ return document.createElement('i'); }));
+    apps.forEach(function(app){
+      var shots = all(app, '.shot'), imgs = all(app, '.screen img'), ticks = all(app, '.ticks i'), texts = app.querySelector('.app-shots'),
+          phone = app.querySelector('.phone'), row = app.querySelector('.phone-row'), hold = app.querySelector('.phone-tilt');
+      var n = shots.length, now = 0, want = 0, seen = false, rest = 0, clock = null, slide = [];
 
-      function load(i){ var m = imgs[i]; if (m && m.dataset.src){ m.src = m.dataset.src; m.removeAttribute('data-src'); } }
-      function only(i){ imgs.forEach(function(m, k){ m.classList.toggle('on', k === i); m.style.zIndex = ''; }); }
-      function stop(){ running.forEach(function(a){ a.cancel(); }); running = []; }
-      function go(i){
-        if (i === now) return;
-        var old = now, down = i > old; now = i;
-        steps.forEach(function(s, k){ s.classList.toggle('on', k === stepOf[i]); s.classList.toggle('past', k < stepOf[i]); });
-        texts.forEach(function(s, k){ s.classList.toggle('on', k === stepOf[i]); s.classList.toggle('past', k < stepOf[i]); });
-        [].forEach.call(tickBox.children, function(t, k){ t.classList.toggle('on', k === i); });
-        prev.disabled = me === 0 && i === 0; next.disabled = me === scenes.length - 1 && i === imgs.length - 1;
-        load(i); for (var n = 1; n < 4; n++){ load(i + n); load(i - n); }
-        stop();
-        if (old < 0 || reduce.matches || !phone.animate){ only(i); return; }
+      function load(i){ var m = imgs[(i + n) % n]; if (m.dataset.src){ m.src = m.dataset.src; m.removeAttribute('data-src'); } return m; }
+      function settle(){ slide.forEach(function(a){ a.cancel(); }); slide = []; imgs.forEach(function(m, k){ m.classList.toggle('on', k === now); m.style.zIndex = ''; }); }
+
+      // dir: 1 forward, -1 back, 0 without movement
+      function show(i, dir){
+        var old = now; now = want = i; settle();
+        ticks.forEach(function(t, k){ t.className = k < i ? 'done' : k === i ? 'now' : ''; });
+        if (dir && old !== i){
+          var t = shots[i]; t.classList.add('still'); t.classList.toggle('past', dir < 0); t.getBoundingClientRect(); t.classList.remove('still');
+          shots[old].classList.toggle('past', dir > 0);
+        }
+        shots.forEach(function(t, k){ t.classList.toggle('on', k === i); });
+        if (!dir || old === i || reduce.matches || !phone.animate) return;
         // the next screen slides in over the last one, the way a phone moves between screens
-        only(i); imgs[old].classList.add('on'); imgs[i].style.zIndex = 2;
-        running = [
-          imgs[i].animate([{ transform:'translateX(' + (down ? 100 : -100) + '%)' }, { transform:'none' }], { duration:480, easing:DRAWER }),
-          imgs[old].animate([{ transform:'none', filter:'brightness(1)' }, { transform:'translateX(' + (down ? -24 : 24) + '%)', filter:'brightness(.35)' }], { duration:480, easing:DRAWER, fill:'forwards' })
+        imgs[old].classList.add('on'); imgs[i].style.zIndex = 2;
+        slide = [
+          imgs[i].animate([{ transform:'translateX(' + dir * 100 + '%)' }, { transform:'none' }], { duration:480, easing:DRAWER }),
+          imgs[old].animate([{ transform:'none', filter:'brightness(1)' }, { transform:'translateX(' + dir * -24 + '%)', filter:'brightness(.35)' }], { duration:480, easing:DRAWER, fill:'forwards' })
         ];
-        running[0].onfinish = function(){ only(now); stop(); };
+        slide[0].onfinish = settle;
       }
-
-      // where the reading line is, and how much of the first step has already passed when the phone comes to rest
-      function rest(){ return small.matches ? 74 + side.offsetHeight : 84; }
-      function line(){ return small.matches ? (74 + side.offsetHeight) * .75 + innerHeight * .25 : innerHeight * .5; }
-      function pick(){
-        var box = show.getBoundingClientRect(); if (box.bottom < -innerHeight || box.top > innerHeight * 2) return;
-        arrive();
-        var y = line(), best = 0, dist = 1e9, r = null;
-        steps.forEach(function(s, k){ var b = s.getBoundingClientRect(), d = y < b.top ? b.top - y : y > b.bottom ? y - b.bottom : 0; if (d < dist){ dist = d; best = k; r = b; } });
-        var lead = best === 0 ? line() - rest() : 0, n = +steps[best].dataset.n;
-        if (one){ go(held()); return; }
-        go(stepOf.indexOf(best) + Math.max(0, Math.min(n - 1, Math.floor((y - r.top - lead) / (r.height - lead) * n))));
+      // the bar under the phone is the clock: when it is full, the next screen comes
+      function run(){
+        if (clock){ clock.onfinish = null; clock.cancel(); clock = null; }
+        if (!seen || rest || document.hidden || reduce.matches || !phone.animate) return;
+        clock = ticks[now].firstElementChild.animate([{ transform:'scaleX(0)' }, { transform:'scaleX(1)' }], { duration:PLAY });
+        clock.onfinish = function(){ clock = null; step(1); };
       }
-      // arrows, swipes and app names all move the page to the right screen, so text and phone never disagree
-      function to(i, jump){
-        var k = stepOf[i], r = steps[k].getBoundingClientRect(), n = +steps[k].dataset.n, part = i - stepOf.indexOf(k), lead = k === 0 ? line() - rest() : 0, y;
-        if (part === 0 && (k === 0 || small.matches)) y = r.top - rest() + 2;
-        else y = r.top + lead + (r.height - lead) * (part + .5) / n - line();
-        scrollTo({ top:scrollY + y, behavior:jump || reduce.matches ? 'instant' : 'smooth' });
+      function step(d){
+        var i = want = (want + d + n) % n, m = load(i); load(i + d);
+        function go(){ if (want === i && now !== i){ show(i, d); run(); } }
+        (m.decode ? m.decode() : Promise.resolve()).then(go, go);
       }
-      var aim = -1, aimTimer = 0;
-      function by(d, jump){
-        var i = (aim > -1 ? aim : now) + d;
-        if (i < 0 || i > imgs.length - 1){ var other = scenes[me + d]; if (other) other.to(d > 0 ? 0 : other.count - 1, jump); return; }
-        aim = i; clearTimeout(aimTimer); aimTimer = setTimeout(function(){ aim = -1; }, 700); to(i, jump);
+      // an arrow or a swipe: this app waits, the others carry on
+      function turn(d){
+        clearTimeout(rest); texts.setAttribute('aria-live', 'polite');
+        rest = setTimeout(function(){ rest = 0; texts.setAttribute('aria-live', 'off'); if (seen && !document.hidden && !reduce.matches) step(1); }, REST);
+        run(); step(d);
       }
-      prev.addEventListener('click', function(e){ by(-1, e.detail === 0); }); next.addEventListener('click', function(e){ by(1, e.detail === 0); });
-      var sx = null, holder = show.querySelector('.phone-tilt');
-      holder.addEventListener('touchstart', function(e){ sx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive:true });
-      holder.addEventListener('touchend', function(e){ if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 36) by(dx < 0 ? 1 : -1); }, { passive:true });
-      tabs.forEach(function(t, k){ t.addEventListener('click', function(e){ scenes[k].to(0, e.detail === 0); }); });
+      app.querySelector('.turn.prev').addEventListener('click', function(){ turn(-1); });
+      app.querySelector('.turn.next').addEventListener('click', function(){ turn(1); });
+      var sx = null;
+      hold.addEventListener('touchstart', function(e){ sx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive:true });
+      hold.addEventListener('touchend', function(e){ if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 36) turn(dx < 0 ? 1 : -1); }, { passive:true });
 
       // a new app: its phone turns in as it arrives, in its own colour
       function arrive(){
-        if (!phone.style.transform) return;
-        var r = row.getBoundingClientRect(), seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0); if (seen < r.height * .28) return;
-        phone.style.transform = ''; if (reduce.matches) return;
-        phone.animate([{ transform:'rotateY(' + (r.top > 0 ? -90 : 90) + 'deg) scale(.9)' }, { transform:'rotateY(0) scale(1)' }], { duration:820, easing:OUT });
+        if (!phone.style.transform) return; phone.style.transform = ''; if (reduce.matches) return;
+        phone.animate([{ transform:'rotateY(' + (row.getBoundingClientRect().top > 0 ? -90 : 90) + 'deg) scale(.9)' }, { transform:'rotateY(0) scale(1)' }], { duration:820, easing:OUT });
       }
-      if ('IntersectionObserver' in window && phone.animate) new IntersectionObserver(function(list){
-        var e = list[list.length - 1]; if (reduce.matches){ phone.style.transform = ''; return; }
-        if (e.intersectionRatio === 0){ if (me) phone.style.transform = 'rotateY(90deg)'; } else arrive();
-      }, { threshold:[0, .28, .6] }).observe(row);
-
-      // one screen per step: the next screen starts exactly when the pinned text of the current one would start to move
-      var one = steps.every(function(s){ return s.dataset.n === '1'; }), rel = [];
-      function measure(){ rel = steps.map(function(s){ var c = s.firstElementChild; if (!c) return null; var cs = getComputedStyle(c);
-        return cs.position === 'sticky' ? parseFloat(cs.top) + c.offsetHeight + parseFloat(getComputedStyle(s).paddingBottom) : null; }); }
-      function held(){ var k = 0; for (var j = 1; j < steps.length; j++){ var lim = rel[j - 1] === null ? line() : rel[j - 1];
-        if (steps[j].getBoundingClientRect().top <= lim + 1) k = j; else break; } return k; }
-      // desktop: the texts leave their steps (which stay as scroll length) and stack in one pinned place
-      var texts = [], stack = null, rail = null, desk = matchMedia('(min-width:901px)'), col = show.querySelector('.show-steps');
-      function layout(){
-        if (desk.matches && !stack){
-          stack = document.createElement('div'); stack.className = 'text-stack'; var app = show.querySelector('.app'); if (app) stack.style.setProperty('--c', getComputedStyle(app).getPropertyValue('--c').trim());
-          steps.forEach(function(s){ var w = document.createElement('div'); w.className = s.className.replace(/\b(on|past)\b/g, '') + ' as-text';
-            while (s.firstChild) w.appendChild(s.firstChild); s.classList.add('spacer'); stack.appendChild(w); texts.push(w); });
-          rail = document.createElement('div'); rail.className = 'text-rail'; rail.appendChild(stack); col.insertBefore(rail, col.firstChild);
-        } else if (!desk.matches && stack){
-          texts.forEach(function(w, k){ while (w.firstChild) steps[k].appendChild(w.firstChild); steps[k].classList.remove('spacer'); });
-          rail.remove(); rail = null; stack = null; texts = [];
-        }
-        texts.forEach(function(w, k){ w.classList.toggle('on', steps[k].classList.contains('on')); w.classList.toggle('past', steps[k].classList.contains('past')); });
-      }
-      layout(); desk.addEventListener('change', function(){ layout(); measure(); });
-      measure(); addEventListener('resize', measure); addEventListener('load', measure);
-      function stay(){ show.style.setProperty('--stay', (side.offsetHeight + 74 + 14) + 'px'); }
-      stay(); addEventListener('resize', stay);
-      scenes.push({ pick:pick, to:to, count:imgs.length, start:function(){ go(0); } });
+      show(0, 0);
+      document.addEventListener('visibilitychange', run);
+      if (!('IntersectionObserver' in window)){ seen = true; run(); return; }
+      new IntersectionObserver(function(l){
+        var r = l[l.length - 1].intersectionRatio, on = r >= .5;
+        if (r >= .28) arrive(); else if (r === 0 && phone.animate && !reduce.matches) phone.style.transform = 'rotateY(90deg)';
+        if (on !== seen){ seen = on; if (on){ load(now + 1); load(now + 2); } run(); }
+      }, { threshold:[0, .28, .5] }).observe(row);
+      // once the whole app is off the screen it goes back to its first screen, ready for the next visit
+      new IntersectionObserver(function(l){
+        if (l[l.length - 1].isIntersecting) return;
+        clearTimeout(rest); rest = 0; texts.setAttribute('aria-live', 'off'); show(0, 0); run();
+      }).observe(app);
     });
 
-    scenes.forEach(function(s){ s.start(); });
-    var queued = false;
-    function run(){ queued = false; scenes.forEach(function(s){ s.pick(); }); }
-    function ask(){ if (!queued){ queued = true; requestAnimationFrame(run); } }
-    addEventListener('scroll', ask, { passive:true }); addEventListener('resize', ask); run();
+    // the list of names: it marks the app in the middle of the screen, and goes straight to the one you press
+    var rail = document.querySelector('.app-rail'), list = rail.querySelector('ol'), names = all(document, '.app-rail a'), cur = -1, held = false, timer = 0, queued = false, small = matchMedia('(max-width:1000px)');
+    // the card of the current app, the line through the icons (under the names on a small screen), and the light that walks on it
+    function part(tag, cls, into){ var e = document.createElement(tag); e.className = cls; e.setAttribute('aria-hidden', 'true'); into.appendChild(e); return e; }
+    var card = part('li', 'rail-card still', list), track = part('i', 'rail-track', card), ahead = part('b', '', track), light = part('i', 'rail-light', card); card.setAttribute('role', 'presentation');
+    var segs = names.slice(0, -1).map(function(a){ return part('b', '', part('i', 'rail-seg', a.parentNode)); });
+    // every place is measured once, and again only when something changes its size: moving down the page only reads numbers
+    var box = [], spot = [], wide = 0, tall = 0, half = 0, Y = 0, H = 0, W = 0;
+    function sizes(){
+      Y = scrollY; H = innerHeight; W = innerWidth; card.style.width = '';
+      box = apps.map(function(a){ var r = a.getBoundingClientRect(); return { t:r.top + Y, b:r.bottom + Y }; });
+      spot = names.map(function(a){ var l = a.parentNode; return { x:l.offsetLeft, y:l.offsetTop, w:l.offsetWidth, h:l.offsetHeight }; });
+      wide = Math.max(list.scrollWidth, list.clientWidth); tall = list.clientHeight; half = names[0].querySelector('.rail-ico').offsetHeight / 2;
+    }
+    function put(e, v){ if (e.at !== v){ e.at = v; e.style.transform = v; } }
+    function mark(k, again){
+      var a = names[k], m = spot[k], s = card.style, up = k < cur, fresh = k !== cur;
+      if (!fresh && !again) return;
+      if (fresh){
+        card.classList.toggle('up', up); cur = k;
+        names.forEach(function(b, i){ if (i === k) b.setAttribute('aria-current', 'location'); else b.removeAttribute('aria-current');
+          b.style.setProperty('--side', i < k || (i === k && up) ? '100%' : '0%'); });
+        s.setProperty('--rc', a.style.getPropertyValue('--c'));
+      }
+      s.width = wide + 'px'; s.setProperty('--t', m.y + 'px'); s.setProperty('--b', (tall - m.y - m.h) + 'px'); s.setProperty('--l', m.x + 'px'); s.setProperty('--r', (wide - m.x - m.w) + 'px');
+      if (small.matches){
+        if (again){ var from = spot[0].x, last = spot[spot.length - 1]; track.style.left = from + 'px'; track.style.width = (last.x + last.w - from) + 'px';
+          track.style.background = 'linear-gradient(90deg,' + names.map(function(b, i){ return b.style.getPropertyValue('--c') + ' ' + (spot[i].x + spot[i].w / 2 - from) + 'px'; }).join() + ')'; }
+        if (wide > list.clientWidth) list.scrollTo({ left:m.x + m.w / 2 - list.clientWidth / 2, behavior:reduce.matches ? 'instant' : 'smooth' });
+      }
+    }
+    function near(){
+      var y = Y + H / 2, best = 0, dist = 1e9;
+      box.forEach(function(r, k){ var d = y < r.t ? r.t - y : y > r.b ? y - r.b : 0; if (d < dist){ dist = d; best = k; } });
+      return best;
+    }
+    // the light leaves an icon while you read on past its app, and reaches the next icon exactly when the next app takes the screen
+    function walk(k){
+      var m = spot[k], n = spot[k + 1], p = 0;
+      if (n){ var gone = Y + 108 - box[k].t, left = (box[k].b + box[k + 1].t) / 2 - Y - H / 2; p = gone > 0 ? Math.min(1, gone / Math.max(1, gone + left)) : 0; }
+      if (small.matches){
+        var x = m.x + m.w / 2 + (n ? (n.x + n.w / 2 - m.x - m.w / 2) * p : 0), from = spot[0].x, last = spot[spot.length - 1];
+        put(light, 'translateX(' + x.toFixed(1) + 'px)'); put(ahead, 'scaleX(' + (1 - (x - from) / (last.x + last.w - from)).toFixed(4) + ')'); return;
+      }
+      var step = n ? n.y - m.y : 0, edge = step ? half / step : 0;
+      put(light, 'translateY(' + (m.y + step * p).toFixed(1) + 'px)');
+      // the light is behind an icon at both ends, so the line fills only between them
+      segs.forEach(function(b, i){ put(b, 'scaleY(' + (i < k ? 1 : i > k ? 0 : Math.max(0, Math.min(1, (p - edge) / (1 - 2 * edge))).toFixed(3)) + ')'); });
+    }
+    function look(again){ var k = near(); if (!held) mark(k, again); else if (again) mark(cur, true); walk(k); }
+    function free(){ held = false; look(); }
+    function ask(){ if (!queued){ queued = true; requestAnimationFrame(function(){ queued = false; look(); }); } }
+    // a new size: everything goes to its new place at once
+    function fit(){ card.classList.add('still'); sizes(); look(true); requestAnimationFrame(function(){ requestAnimationFrame(function(){ card.classList.remove('still'); }); }); }
+    addEventListener('scroll', function(){ Y = scrollY; if (held){ clearTimeout(timer); timer = setTimeout(free, 160); } ask(); }, { passive:true });
+    addEventListener('resize', function(){ if (innerWidth !== W) fit(); else { H = innerHeight; ask(); } }); document.addEventListener('visibilitychange', ask); fit();
+    if (document.fonts) document.fonts.ready.then(fit);
+    if (window.ResizeObserver){ var grown = new ResizeObserver(function(){ sizes(); look(true); }); apps.concat(document.body).forEach(function(e){ grown.observe(e); }); }
+    if (!('IntersectionObserver' in window)) rail.classList.add('in');
+    else new IntersectionObserver(function(l, io){ if (l[l.length - 1].isIntersecting){ rail.classList.add('in'); io.disconnect(); } }, { threshold:.25 }).observe(rail);
+    all(document, '.pick, .app-rail a').forEach(function(a){
+      a.addEventListener('click', function(){
+        var k = apps.findIndex(function(x){ return '#' + x.id === a.hash; }); if (k < 0) return;
+        held = true; clearTimeout(timer); timer = setTimeout(free, 700); mark(k);
+      });
+    });
+
+    // back from a case page: stand at its app, even when something stopped the page on its way down
+    var here = document.getElementById(location.hash.slice(1)), visit = performance.getEntriesByType && performance.getEntriesByType('navigation')[0], moved = false;
+    if (here && (!visit || visit.type === 'navigate')){
+      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function(e){ addEventListener(e, function(){ moved = true; }, { once:true, passive:true }); });
+      addEventListener('load', function(){ setTimeout(function(){ if (!moved) here.scrollIntoView({ behavior:'instant' }); }, 60); });
+    }
+
+    // the six phones rise in once
+    var picks = document.querySelector('.picks');
+    if (!('IntersectionObserver' in window)) picks.classList.add('in');
+    else new IntersectionObserver(function(l, io){ if (l[l.length - 1].isIntersecting){ picks.classList.add('in'); io.disconnect(); } }, { threshold:.15 }).observe(picks);
+
+    // while the row is on the screen, one phone after another swipes to its second screen, then back; the phone under the pointer answers at once
+    var six = all(picks, '.pick'), turn = 0, seen = false, touched = false, beat = 0;
+    function swipe(p, on){
+      var im = p.querySelector('img + img');
+      if (im.dataset.src){ im.src = im.dataset.src; delete im.dataset.src; }
+      (im.decode ? im.decode() : Promise.resolve()).then(function(){ p.classList.toggle('turned', on); }, function(){});
+    }
+    function next(){ var p = six[turn % 6]; swipe(p, turn % 12 < 6); turn++; }
+    function pace(){
+      var go = seen && !document.hidden && !reduce.matches;
+      picks.classList.toggle('live', go); clearInterval(beat);
+      if (go && !touched) beat = setInterval(next, 2000);
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(l){ seen = l[l.length - 1].isIntersecting; pace(); }, { threshold:.3 }).observe(picks);
+    document.addEventListener('visibilitychange', pace); if (reduce.addEventListener) reduce.addEventListener('change', pace);
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches){
+      six.forEach(function(p){ p.addEventListener('pointerenter', function(){ swipe(p, !p.classList.contains('turned')); }); });
+      picks.addEventListener('pointerenter', function(){ touched = true; pace(); });
+      picks.addEventListener('pointerleave', function(){ touched = false; pace(); });
+    }
   })();
 
 
@@ -1552,20 +1778,57 @@
 
     var mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', function(){
-      gsap.utils.toArray('.skill-row').forEach(function(row){
-        var cols = row.querySelectorAll('.skill-col'), tl = gsap.timeline({ defaults:{ ease:'power3.out' }, scrollTrigger:{ trigger:row, start:'top 82%', once:true } });
-        tl.fromTo(row, { '--lx':0 }, { '--lx':1, duration:.7, ease:'power3.inOut' }, 0)
-          .fromTo(cols, { '--ly':0 }, { '--ly':1, duration:.7, stagger:.1, ease:'power3.inOut' }, .2);
-        cols.forEach(function(c, k){
-          var at = .3 + k * .14, items = c.querySelectorAll('li');
-          tl.from(c.querySelectorAll('h3, .skill-tool'), { y:22, autoAlpha:0, duration:.6, stagger:.06 }, at)
-            .from(items, { y:14, autoAlpha:0, duration:.45, stagger:.055 }, at + .2);
+      // skills: a light runs along the line and draws it, falls down every divider, the titles come out from behind the line, and each skill lights up as the light passes it. Once; then nothing of it is left.
+      // everything is measured first and then handed to the browser in one go, so it stays smooth while the page moves
+      var cols = gsap.utils.toArray('.skill-col'), lines = gsap.utils.toArray('.skill-row'), RUN = 'cubic-bezier(.65,0,.35,1)', FALL = 'cubic-bezier(.37,0,.63,1)', LAND = 'cubic-bezier(.165,.84,.44,1)';
+      // when each light passes a point on its way (0 is the start, 1 is the end)
+      function runs(v){ return v < .5 ? Math.cbrt(v / 4) : 1 - Math.cbrt((1 - v) / 4); }
+      function falls(v){ return Math.acos(1 - 2 * v) / Math.PI; }
+      function draw(group){
+        var row = group[0].parentNode, grid = row.parentNode, W = row.offsetWidth, y = row.offsetTop + group[0].offsetTop, D = Math.min(950, 500 + W / 2.6), moves = [], extra = [];
+        var plan = group.map(function(c){ var h = c.offsetHeight, x = c.offsetLeft; return { c:c, x:x, h:h, at:D * runs(x / W), time:500 + Math.min(400, h), items:[].map.call(c.querySelectorAll('li'), function(li){ return { li:li, m:(li.offsetTop + li.offsetHeight / 2) / h }; }) }; });
+        function move(e, frames, time, wait, ease, of){ moves.push(e.animate(frames, { duration:time, delay:wait || 0, easing:ease || 'linear', fill:'backwards', pseudoElement:of || null })); }
+        function add(tag, cls, into){ var e = document.createElement(tag); e.className = cls; e.setAttribute('aria-hidden', 'true'); into.appendChild(e); extra.push(e); return e; }
+        function light(x, x2, y2, time, wait, ease, tail){
+          var down = y2 !== y, i = add('i', 'skill-light' + (down ? ' down' : ''), grid), b = i.appendChild(document.createElement('b')), S = down ? 'scaleY(' : 'scaleX(', end = time + 300;
+          i.style.transform = 'translate(' + x2 + 'px,' + y2 + 'px)'; move(i, [{ transform:'translate(' + x + 'px,' + y + 'px)' }, { transform:i.style.transform }], time, wait, ease);
+          move(i, [{ opacity:0 }, { opacity:1, offset:120 / end }, { opacity:1, offset:(time - 80) / end }, { opacity:0 }], end, wait);
+          move(b, [{ transform:S + '0)' }, { transform:S + tail + ')', offset:.48 }, { transform:S + tail + ')', offset:.6 }, { transform:S + '0)' }], time * 1.05, wait);
+        }
+        light(0, W, y, D, 0, RUN, Math.min(1, W / 700).toFixed(2));
+        if (group[0] === row.children[0]){ row.classList.remove('wait'); move(row, [{ transform:'scaleX(0)' }, { transform:'scaleX(1)' }], D, 0, RUN, '::before'); }
+        plan.forEach(function(p, k){
+          p.c.classList.remove('wait'); p.c.classList.add('draws');
+          if (k){ light(p.x, p.x, y + p.h, p.time, p.at, FALL, 1); move(p.c, [{ transform:'scaleY(0)' }, { transform:'scaleY(1)' }], p.time, p.at, FALL, '::before'); }
+          p.c.querySelectorAll('h3, .skill-tool').forEach(function(h){ move(h, [{ transform:'translateY(-96px)' }, { transform:'none' }], 750, p.at + 60, LAND); });
+          p.items.forEach(function(q){
+            var t = p.at + p.time * falls(q.m), flash = add('b', 'skill-flash', q.li); flash.textContent = q.li.firstElementChild.textContent;
+            move(q.li, [{ transform:'translateX(-10px)' }, { transform:'none' }], 550, t, LAND); move(q.li, [{ opacity:0 }, { opacity:1 }], 300, t);
+            move(flash, [{ opacity:1 }, { opacity:0 }], 700, t + 200, 'cubic-bezier(.45,0,.55,1)');
+          });
         });
-      });
+        Promise.all(moves.map(function(a){ return a.finished; })).catch(function(){}).then(function(){ extra.forEach(function(e){ e.remove(); }); group.forEach(function(c){ c.classList.remove('draws'); c.drawn = true; }); });
+      }
+      lines.concat(cols).forEach(function(e){ e.classList.add('wait'); });
+      ScrollTrigger.batch(cols, { start:'top 82%', once:true, onEnter:function(l){
+        var groups = []; l.forEach(function(c){ var g = groups[groups.length - 1]; if (g && g[0].parentNode === c.parentNode && g[0].offsetTop === c.offsetTop) g.push(c); else groups.push([c]); }); groups.forEach(draw);
+      } });
       gsap.utils.toArray('.app-line i').forEach(function(l){
         gsap.fromTo(l, { scaleX:0 }, { scaleX:1, ease:'none', scrollTrigger:{ trigger:l.parentNode, start:'top 92%', end:'top 38%', scrub:.4 } });
       });
       gsap.utils.toArray('.reach').forEach(function(u){ gsap.from(u.children, { y:20, autoAlpha:0, duration:.6, stagger:.07, ease:'power3.out', scrollTrigger:{ trigger:u, start:'top 86%', once:true } }); });
+      return function(){ lines.concat(cols).forEach(function(e){ e.classList.remove('wait'); }); };
+    });
+    mm.add('(prefers-reduced-motion: no-preference) and (hover:hover) and (pointer:fine) and (min-width:861px)', function(){
+      var undo = [];
+      gsap.utils.toArray('.skill-row').forEach(function(row){
+        var beam = document.createElement('i'); beam.className = 'skill-beam'; beam.setAttribute('aria-hidden', 'true'); row.parentNode.appendChild(beam); undo.push(function(){ beam.remove(); });
+        Array.prototype.forEach.call(row.querySelectorAll('.skill-col'), function(c){
+          c.addEventListener('pointerenter', function(){ if (!c.drawn) return; if (!beam.classList.contains('on')) beam.style.transitionDuration = '0s, .35s'; beam.style.top = row.offsetTop + 'px'; beam.style.width = c.offsetWidth + 'px'; beam.style.transform = 'translateX(' + c.offsetLeft + 'px)'; beam.offsetWidth; beam.style.transitionDuration = ''; beam.classList.add('on'); });
+        });
+        row.addEventListener('pointerleave', function(){ beam.classList.remove('on'); });
+      });
+      return function(){ undo.forEach(function(f){ f(); }); };
     });
     addEventListener('load', function(){ ScrollTrigger.refresh(); });
   });
