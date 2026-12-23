@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tamra: QA case study, Mousa Dar Ali</title>
-<meta name="description" content="How Mousa Dar Ali tested Tamra, a fasting app for iOS and Android: manual testing on both platforms, Postman API testing, Hijri dates, prayer times, reminders and six languages.">
+<meta name="description" content="How Mousa Dar Ali tested Tamra, a fasting app for iOS and Android: test cases in TestRail, automation with Katalon Studio, API testing with Postman and defects in Jira, across prayer times, Hijri dates and six languages.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://mousadarali.github.io/Mousa-Dar-Ali-QA/tamra.html">
 <meta property="og:title" content="Tamra: QA case study, Mousa Dar Ali">
-<meta property="og:description" content="How Mousa Dar Ali tested Tamra, a fasting app for iOS and Android: manual testing on both platforms, Postman API testing, Hijri dates, prayer times, reminders and six languages.">
+<meta property="og:description" content="How Mousa Dar Ali tested Tamra, a fasting app for iOS and Android: test cases in TestRail, automation with Katalon Studio, API testing with Postman and defects in Jira, across prayer times, Hijri dates and six languages.">
 <meta property="og:image" content="https://mousadarali.github.io/Mousa-Dar-Ali-QA/share/tamra.jpg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1254">
@@ -27,11 +27,12 @@
 <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 <nav id="nav" aria-label="Main">
   <i class="nav-glass" aria-hidden="true"></i>
-  <a href="index.html" class="logo" aria-label="Mousa, home page">Mousa<span class="dot">.</span></a>
+  <a href="#top" class="logo" aria-label="Mousa, top of this page">Mousa<span class="dot">.</span></a>
   <div class="nav-links">
     <a href="#screen-1">What I tested</a>
   </div>
   <div class="nav-right">
+    <a href="index.html#tamra" class="nav-cta nav-cv nav-all">All projects</a>
     <a href="Mousa_Dar_Ali_QA_Automation_Engineer_CV.pdf" download="Mousa_Dar_Ali_QA_Automation_Engineer_CV.pdf" class="nav-cta nav-cv" aria-label="Download CV"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> CV</a>
   </div>
 </nav>
@@ -43,41 +44,41 @@
       <div class="meta" data-in style="--i:0"><span>iOS &amp; Android</span><span>Aug 2026 to Nov 2026</span><span>Freelance</span></div>
       <h1 data-split>Tamra</h1>
       <p class="role" data-in style="--i:2">QA Engineer, case study</p>
-      <p class="lead" data-in style="--i:3">A fasting app for Ramadan, the Sunnah days and qada, the missed days people make up later. I tested it on both platforms with <b>manual testing</b>, and used <b>Postman</b> to check the data behind the screens.</p>
+      <p class="lead" data-in style="--i:3">Tamra helps people keep their fasts through the year: <b>Ramadan</b>, the <b>Sunnah days</b> and <b>qada</b>, the missed days made up later. It counts down to suhoor and iftar, plans fasts on a Hijri and Gregorian calendar, sends reminders, tracks water and keeps a backup, in six languages.</p>
       <div class="actions" data-in style="--i:4">
         <a class="btn solid" href="https://apps.apple.com/jo/app/tamra-fasting-qada/id6824339774" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Store</a>
         <a class="btn" href="https://play.google.com/store/apps/details?id=app.tamra.tamra&amp;hl=en_US" target="_blank" rel="noopener"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm401.4 214.5l-59.7-34.6-65.5 65.5 65.5 65.5 60.1-34.9c17.6-10.6 17.6-46.9-.4-61.5zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>Google Play</a>
       </div>
       <p class="stat" data-in style="--i:5"><strong>Two calendars</strong>Hijri and Gregorian dates that have to agree on every screen</p>
     </div>
-    <div class="phone-stage" aria-hidden="true"><div class="phone"><div class="screen" data-more="screens/tamra-02.webp screens/tamra-03.webp screens/tamra-04.webp screens/tamra-05.webp screens/tamra-06.webp screens/tamra-07.webp screens/tamra-08.webp screens/tamra-09.webp screens/tamra-10.webp screens/tamra-11.webp"><img class="on" src="screens/tamra-01.webp" alt="" width="600" height="1246"></div></div></div>
+    <div class="phone-stage" aria-hidden="true"><div class="phone"><div class="screen" data-more="screens/tamra-02.webp screens/tamra-03.webp screens/tamra-04.webp screens/tamra-05.webp screens/tamra-06.webp screens/tamra-07.webp screens/tamra-08.webp screens/tamra-10.webp screens/tamra-11.webp screens/tamra-09.webp"><img class="on" src="screens/tamra-01.webp" alt="" width="600" height="1246"></div></div></div>
   </div>
 
   <section aria-labelledby="brief-h">
     <div class="wrap">
-      <p class="kicker reveal">The app in brief</p>
-      <h2 id="brief-h" data-split>One app for every day of fasting</h2>
-      <p class="intro" data-lit>People follow the countdown to suhoor, the meal before dawn, and to iftar at sunset. They log each fast, plan the days they still owe and see their year in numbers. I tested each of those steps on iOS and Android.</p>
+      <p class="kicker reveal">How the work ran</p>
+      <h2 id="brief-h" data-split>From the requirement to the verified fix</h2>
+      <p class="intro" data-lit>Fasting rules came before any screen. I turned them into test cases, ran the cases on both phones, and followed each failure until its fix passed.</p>
       <ul class="features">
-        <li><h3>Live countdown</h3><p>The time left to suhoor and iftar, for the place you are in.</p></li>
-        <li><h3>Fasting calendar</h3><p>Hijri and Gregorian dates, with the Sunnah days marked.</p></li>
-        <li><h3>Qada plan</h3><p>Missed days counted, then planned to finish before Ramadan.</p></li>
-        <li><h3>Ramadan</h3><p>A grid of the month, the last ten nights and the month in numbers.</p></li>
-        <li><h3>Reminders and tips</h3><p>Alerts for suhoor and iftar, food tips and a water counter.</p></li>
-        <li><h3>Six languages</h3><p>Arabic, English, Urdu, Indonesian, Turkish and French.</p></li>
+        <li><h3>Requirements</h3><p>I listed the rules first: when suhoor ends, what makes a day qada, and which screens repeat the same date.</p></li>
+        <li><h3>Cases in TestRail</h3><p>Each rule became a case with steps and an expected result, grouped by the order people open the app.</p></li>
+        <li><h3>Runs on iOS and Android</h3><p>I ran the cases by hand on both platforms and marked each one passed or failed in TestRail.</p></li>
+        <li><h3>Times in Postman</h3><p>I requested prayer times for different places and methods, then compared the response with the screen.</p></li>
+        <li><h3>Katalon Studio</h3><p>Checks that repeat with every build moved to automation, which left my time for dates and reminders.</p></li>
+        <li><h3>Jira and the retest</h3><p>A failed case became a ticket with its steps. When the fix came, I ran that case and the ones around it again.</p></li>
       </ul>
     </div>
   </section>
 
   <section aria-labelledby="care-h">
     <div class="wrap">
-      <p class="kicker reveal">What needed the most care</p>
+      <p class="kicker reveal">Bugs, from the first sign to the retest</p>
       <h2 id="care-h" data-split>Where a small mistake costs someone a fast</h2>
       <ul class="care">
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>01</span></span><h3 data-split>Prayer times and the countdown</h3><p class="care-p">People stop eating and break their fast by this clock. The times have to match the official ones for the place, and stay right after the phone was locked.</p></li>
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>02</span></span><h3 data-split>Hijri and Gregorian dates</h3><p class="care-p">The Hijri month can start on a different day from one country to another. The date, the marked days and the adjustment have to agree on every screen.</p></li>
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>03</span></span><h3 data-split>The qada count</h3><p class="care-p">A missed day has to be added once and removed once. One extra or one lost day gives the person a wrong number of fasts.</p></li>
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>04</span></span><h3 data-split>The fasting log</h3><p class="care-p">The log is kept on the phone, so a saved copy has to bring back every fast with its type and status.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>01</span></span><h3 data-split>The countdown froze behind a locked screen</h3><p class="care-p">After a long lock, the countdown came back with the old time left to Fajr. I found it by locking the phone during a run and comparing the app with a clock. Someone could keep eating after Fajr. The fix passed when the same steps gave the right time on iOS and Android, also across midnight.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>02</span></span><h3 data-split>A Hijri correction left the White Days behind</h3><p class="care-p">Moving the Hijri date by one day changed Today, while the calendar kept the White Days on their old dates. I found it by comparing both screens after each change. A person would plan a Sunnah fast on the wrong day. I verified the fix at -1, 0 and +1, over the end of a month.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>03</span></span><h3 data-split>One broken fast added two days of qada</h3><p class="care-p">Marking a Ramadan day as broken, then as excused, raised the days to make up twice. I found it by moving one day through every status. The user was told to repeat a fast they did not owe. For the retest I changed each status again and compared the count with the calendar.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>04</span></span><h3 data-split>A damaged backup emptied the log</h3><p class="care-p">Restoring an incomplete file showed an error, and the fasts already on the phone were gone. It came out of negative testing with a file I had cut short. One tap could erase the whole record. I verified the fix with damaged, empty and wrong files, and the log stayed as it was.</p></li>
       </ul>
     </div>
   </section>
@@ -86,22 +87,22 @@
     <div class="wrap">
       <p class="kicker reveal">How I tested it, screen by screen</p>
       <h2 id="how-h" data-split>Each screen, and the test cases I prepared for it</h2>
-      <p class="intro" data-lit>For every screen: the tools I used, the kinds of testing it needed, and the test cases that cover what you can see on it.</p>
+      <p class="intro" data-lit>The screens follow the order people use the app. For each one: what mattered on it, the tools I used, the kinds of testing it needed, and the test cases for what you can see.</p>
     </div>
     <div class="wrap"><div class="sc-grid">
       <div class="rail" role="navigation" aria-label="Screens of Tamra" style="--n:11">
         <ol>
-          <li style="--i:0"><a href="#screen-1"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Today</span></a></li>
-          <li style="--i:1"><a href="#screen-2"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Suhoor and water</span></a></li>
-          <li style="--i:2"><a href="#screen-3"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Calendar</span></a></li>
-          <li style="--i:3"><a href="#screen-4"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Planning a fast</span></a></li>
-          <li style="--i:4"><a href="#screen-5"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Qada, the days to make up</span></a></li>
-          <li style="--i:5"><a href="#screen-6"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">The last ten nights</span></a></li>
-          <li style="--i:6"><a href="#screen-7"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">The month in numbers</span></a></li>
-          <li style="--i:7"><a href="#screen-8"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Insights</span></a></li>
-          <li style="--i:8"><a href="#screen-9"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Prayer times and reminders</span></a></li>
-          <li style="--i:9"><a href="#screen-10"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Backup and restore</span></a></li>
-          <li style="--i:10"><a href="#screen-11"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Six languages</span></a></li>
+          <li style="--i:0"><a href="#screen-1"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Six languages</span></a></li>
+          <li style="--i:1"><a href="#screen-2"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Prayer times and reminders</span></a></li>
+          <li style="--i:2"><a href="#screen-3"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Today</span></a></li>
+          <li style="--i:3"><a href="#screen-4"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Suhoor and water</span></a></li>
+          <li style="--i:4"><a href="#screen-5"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Calendar</span></a></li>
+          <li style="--i:5"><a href="#screen-6"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Planning a fast</span></a></li>
+          <li style="--i:6"><a href="#screen-7"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Qada, the days to make up</span></a></li>
+          <li style="--i:7"><a href="#screen-8"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">The last ten nights</span></a></li>
+          <li style="--i:8"><a href="#screen-9"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">The month in numbers</span></a></li>
+          <li style="--i:9"><a href="#screen-10"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Insights</span></a></li>
+          <li style="--i:10"><a href="#screen-11"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Backup and restore</span></a></li>
         </ol>
       </div>
       <div class="sc-list">
@@ -109,15 +110,16 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>01</span> / 11</p>
-            <h3 data-split id="sc1">Today</h3>
+            <h3 data-split id="sc1">Six languages</h3>
+            <p class="lead">Tamra follows the language of the phone from the first launch, so I tested this first. Every later screen repeats dates and fasting terms in six languages and two reading directions. I walked the same path in each one and compared the screens.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Postman</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">API validation</li><li class="chip">Date and time</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Localization</li><li class="chip">Right-to-left layout</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Today"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The countdown matches the official Fajr and Maghrib times for the location</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>At zero, the countdown moves on from the end of suhoor to iftar</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The countdown is still right after the phone was locked or the app was closed</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The fast length equals the time between Fajr and Maghrib</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Complete fast, I broke my fast and I have an excuse each save their own status</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The Hijri date matches the Gregorian date shown under it</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Six languages"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>With System chosen, the app opens in the language of the phone</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Switching to Arabic or Urdu mirrors the arrows, the bars and the calendar too</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>After a switch, no label, date or reminder stays in the old language</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Long words in Turkish, French and Indonesian fit on the smallest screen</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The choice survives a restart, and the next reminder uses it</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-01.webp" alt="Tamra: Today" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-11.webp" alt="Tamra: Six languages" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
@@ -125,15 +127,16 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>02</span> / 11</p>
-            <h3 data-split id="sc2">Suhoor and water</h3>
+            <h3 data-split id="sc2">Prayer times and reminders</h3>
+            <p class="lead">Location, calculation method and Hijri correction are set here, and every countdown in the app depends on them. I checked these settings before any screen that shows a time. Reminders were tested with the app closed, because that is when people need them.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Data persistence</li><li class="chip">Calculations</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li><li class="chip tool">Postman</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Notifications</li><li class="chip">API validation</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Suhoor and water"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each tap on a drop adds one glass, and the number above follows it</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The water count is kept after closing the app and starts again the next night</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The training times move with Maghrib when the location changes</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The tips change with the profile chosen in Settings</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Turning the tips off in Settings removes this card from Today</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The Ramadan grid marks the days fasted, and the total matches it</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Prayer times and reminders"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Changing the location or the calculation method updates every time</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The suhoor reminder arrives 30 minutes before Fajr with the app closed</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>After a trip to another time zone, reminders follow the new Fajr and Maghrib</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A Hijri change of one day moves Today, the calendar and the special days together</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Switching a reminder off also cancels the one already scheduled</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-02.webp" alt="Tamra: Suhoor and water" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-09.webp" alt="Tamra: Prayer times and reminders" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
@@ -141,15 +144,16 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>03</span> / 11</p>
-            <h3 data-split id="sc3">Calendar</h3>
+            <h3 data-split id="sc3">Today</h3>
+            <p class="lead">People stop eating and break their fast by this screen. I compared its times with the official timetable, then watched the moments when it changes: the end of suhoor, Maghrib and midnight. The three buttons decide what the log and the qada count will say.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Date and time</li><li class="chip">Data accuracy</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li><li class="chip tool">Postman</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">API validation</li><li class="chip">Date and time</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Calendar"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Every day shows the right Hijri date under the Gregorian one</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Completed, planned, broken and excused days each show their mark from the legend</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Mondays, Thursdays and the White Days are marked on the right dates</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The completed total matches the days marked in the month</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The arrows move one month at a time, also from December to January</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A Hijri date adjustment moves the special days with it</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Today"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Fajr, Imsak and Maghrib match the official times for the location</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>At Fajr the countdown turns to iftar, with no negative time or repeated minute</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The time left is right after a long lock and after changing the phone clock</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The fast length (12h 38m) equals the time from Fajr to Maghrib</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Changing Complete fast to I broke my fast leaves one status for the day</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-03.webp" alt="Tamra: Calendar" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-01.webp" alt="Tamra: Today" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
@@ -157,15 +161,16 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>04</span> / 11</p>
-            <h3 data-split id="sc4">Planning a fast</h3>
+            <h3 data-split id="sc4">Suhoor and water</h3>
+            <p class="lead">After iftar, this screen guides the night: training time, food tips and a water count. The hours are calculated from Maghrib and Fajr, so I moved the location and checked that they followed. For the water count, the risk was losing it or carrying it into the next night.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Input validation</li><li class="chip">State transition</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Data persistence</li><li class="chip">Calculations</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Planning a fast"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Tapping a day opens it with the right Hijri and Gregorian date</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A future day can only be planned, and the message says why</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Today can also be saved as completed, broken or excused</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Only one type of fast can be chosen at a time</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Save puts the right mark on the calendar straight away</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Closing the sheet without saving changes nothing</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Suhoor and water"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Training after iftar starts one hour after Maghrib (6:32 gives 7:32)</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The water count stops at 0 and 10, also with fast taps</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>5 of 10 is still there after a force close, and the next night starts at 0</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The Ramadan grid and the text agree: day 11 of 29, 10 fasted</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Turning the tips off in Settings removes them from Today only</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-04.webp" alt="Tamra: Planning a fast" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-02.webp" alt="Tamra: Suhoor and water" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
@@ -173,15 +178,16 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>05</span> / 11</p>
-            <h3 data-split id="sc5">Qada, the days to make up</h3>
+            <h3 data-split id="sc5">Calendar</h3>
+            <p class="lead">Two calendars share each square, and a month in one never lines up with a month in the other. I checked the days where both change, then the marks on top of them. A wrong mark here means a fast on the wrong day.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Calculations</li><li class="chip">Boundary values</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Date and time</li><li class="chip">Data accuracy</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Qada, the days to make up"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Completing a qada day lowers the days left by one, and the bar follows</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A broken or excused day in Ramadan is added once, never twice</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The plan ends before Ramadan and uses only the weekdays chosen</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The number of days until Ramadan is correct</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Editing the days left handles zero, one and large numbers</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Today cannot be logged as qada twice</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Calendar"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The Hijri month changes on the right Gregorian day in October</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>White Days, Mondays and Thursdays keep their marks from December into January</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A day that is both Monday and a White Day shows both marks clearly</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Completed (3 days) equals the squares marked as completed</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A status changed in the log updates its square with no restart</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-05.webp" alt="Tamra: Qada, the days to make up" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-03.webp" alt="Tamra: Calendar" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
@@ -189,15 +195,16 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>06</span> / 11</p>
-            <h3 data-split id="sc6">The last ten nights</h3>
+            <h3 data-split id="sc6">Planning a fast</h3>
+            <p class="lead">Tapping a day opens this sheet with its type and status. The rule is that a future day can only be planned, so I tested the edge of that rule around today and midnight. I also left the sheet halfway to see what it would save.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Date and time</li><li class="chip">Boundary values</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Input validation</li><li class="chip">State transition</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for The last ten nights"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The card shows only during the last ten nights of Ramadan</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The night changes at Maghrib, while the day changes at midnight</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Odd nights show the Laylat al-Qadr note, and even nights do not</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A Ramadan of 29 days and one of 30 both show the right nights</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Plan the rest adds only the days that are left</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The total fasted matches the days marked in the grid</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Planning a fast"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Tomorrow offers Planned only, while today also offers completed and broken</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A sheet left open past midnight applies the rule for the new day</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>14 Rajab 1448 opens as 23 December with the White Days label</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Changing Sunnah to Qada on a saved plan moves it and leaves no copy</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Closing without Save keeps the old type and status</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-06.webp" alt="Tamra: The last ten nights" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-04.webp" alt="Tamra: Planning a fast" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
@@ -205,15 +212,16 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>07</span> / 11</p>
-            <h3 data-split id="sc7">The month in numbers</h3>
+            <h3 data-split id="sc7">Qada, the days to make up</h3>
+            <p class="lead">Qada is a debt, so one wrong day matters. I followed a missed day from Ramadan into this count and out again after it was made up. Then I tested the plan against the number of days left before the next Ramadan.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Data consistency</li><li class="chip">Privacy</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Calculations</li><li class="chip">Boundary values</li></ul></dd></div>
             </dl>
             <p class="sc-count">5 test cases</p>
-            <ul class="cases" aria-label="Test cases for The month in numbers"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Fasted, excused, broken and qada totals match the calendar</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The shared image shows days fasted only, never excused or missed days</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Share opens the phone share menu with the image attached</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The shared image is sharp, with no cut text or logo</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The Eid card appears on the right day after 29 or 30 days</span></li></ul>
+            <ul class="cases" aria-label="Test cases for Qada, the days to make up"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A missed Ramadan day is added once, even when its status changes twice</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Making up one day moves 6 left to 5, and undoing it brings 6 back</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The count accepts 0 and 1, and refuses negative numbers and letters</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Plan it for me finishes before Ramadan and skips days already planned</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Log today as qada cannot add the same day twice</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-07.webp" alt="Tamra: The month in numbers" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-05.webp" alt="Tamra: Qada, the days to make up" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
@@ -221,15 +229,16 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>08</span> / 11</p>
-            <h3 data-split id="sc8">Insights</h3>
+            <h3 data-split id="sc8">The last ten nights</h3>
+            <p class="lead">This card appears for a few nights a year, so I had to move the date to reach it. An Islamic night starts at Maghrib while the phone changes its date at midnight. That gap was the main thing I tested.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Calculations</li><li class="chip">Empty states</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Date and time</li><li class="chip">Boundary values</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Insights"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>This year and this month match the days completed in the calendar</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A missed day resets the current streak and keeps the longest one</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each square in the last 16 weeks matches its day in the calendar</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Adding, changing or removing a fast updates every number here</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Sunnah and qada fasts are counted under their own type</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A new user with no fasts sees zeros, with no errors</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for The last ten nights"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Night 27 starts at Maghrib of day 26, before the phone date changes</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Odd nights show the Laylat al-Qadr note, and even nights do not</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A Ramadan of 29 days and one of 30 both end on the right night</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Plan the rest adds only the remaining days and never repeats one</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A day marked as missed here appears in qada automatically</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-08.webp" alt="Tamra: Insights" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-06.webp" alt="Tamra: The last ten nights" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
@@ -237,15 +246,16 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>09</span> / 11</p>
-            <h3 data-split id="sc9">Prayer times and reminders</h3>
+            <h3 data-split id="sc9">The month in numbers</h3>
+            <p class="lead">At Eid, the app closes the month in four numbers and offers an image to share. I added the numbers up against the calendar first. Then I looked at the image as a stranger would, since a missed day is private.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Postman</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Notifications</li><li class="chip">API validation</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Data consistency</li><li class="chip">Privacy</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Prayer times and reminders"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The suhoor reminder arrives 30 minutes before Fajr, also with the app closed</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The iftar reminder arrives at Maghrib, only on days you fast</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The Sunnah reminder arrives the evening before the fast</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The qada reminder arrives only while there are days left to make up</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A reminder that is switched off never arrives</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Changing the location or the calculation method updates every time</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for The month in numbers"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Fasted, excused and broken add up to the days of the month (28, 0 and 1)</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The shared image shows 28 days fasted and never the broken or excused ones</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Changing a day after Eid updates the card and the next shared image</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The card appears on Eid after 29 days and after 30 days</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The image stays sharp, with no cut text, in all six languages</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-09.webp" alt="Tamra: Prayer times and reminders" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-07.webp" alt="Tamra: The month in numbers" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
@@ -253,15 +263,16 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>10</span> / 11</p>
-            <h3 data-split id="sc10">Backup and restore</h3>
+            <h3 data-split id="sc10">Insights</h3>
+            <p class="lead">Every number here is calculated from the log, so I tested it with logs I could count by hand. Streaks were the hard part: a planned day, an excused day and a missed day each affect them differently. I agreed on the rule before testing the number.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Backup and restore</li><li class="chip">Negative testing</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Calculations</li><li class="chip">Empty states</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Backup and restore"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Restoring a copy brings back every fast with its type and status</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Restoring never repeats days that are already in the log</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A wrong or damaged file shows a clear message and changes nothing</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The log comes back from iCloud after the app is reinstalled on iPhone</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A copy can be saved and restored on both iOS and Android</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Restoring a copy updates the calendar, the qada count and the insights</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Insights"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>This year (22) and this month (7) match a count made by hand</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A missed day ends the current streak (2) and keeps the longest (3)</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A streak continues over the end of a month and of a year</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Deleting an old fast updates the totals, the streak and its square</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A new user sees zeros and an empty grid, with no error</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-10.webp" alt="Tamra: Backup and restore" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-08.webp" alt="Tamra: Insights" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
@@ -269,25 +280,20 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>11</span> / 11</p>
-            <h3 data-split id="sc11">Six languages</h3>
+            <h3 data-split id="sc11">Backup and restore</h3>
+            <p class="lead">The log lives on the phone, which makes this the last safety net. I saved a full log, removed the app, installed it again and compared every fast. After that I tried to break the restore with files that were damaged or old.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Localization</li><li class="chip">Right-to-left layout</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Backup and restore</li><li class="chip">Negative testing</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Six languages"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Choosing a language changes every screen, with no text left from the old one</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Arabic and Urdu read from right to left, the others from left to right</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Long words in Turkish, French and Indonesian are never cut</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Dates, months and times are written correctly in each language</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>System follows the language of the phone</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The language is kept after a restart, and reminders arrive in it</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Backup and restore"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A restored copy brings back each fast with its date, type and status</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Restoring the same copy twice adds no repeated days</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A damaged or empty file shows a message and leaves the log unchanged</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Closing the app during a restore keeps the old log or the new one, complete</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A copy saved on Android restores on iPhone with the same totals</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-11.webp" alt="Tamra: Six languages" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/tamra-10.webp" alt="Tamra: Backup and restore" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       </div>
     </div></div>
-    <div class="wrap">
-      <div class="jira reveal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <div><h3>Every defect documented and tracked</h3><p>I documented and tracked the defects from all of these screens, and verified their fixes.</p></div>
-      </div>
-    </div>
   </section>
 
   <div class="end">

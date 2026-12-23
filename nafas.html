@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NAFAS AI Coach: QA case study, Mousa Dar Ali</title>
-<meta name="description" content="How Mousa Dar Ali tested NAFAS AI Coach, an AI fitness and nutrition web platform, as its sole QA Engineer: AI output checks, Katalon Studio automation, Postman API testing, JMeter load testing and Trello defect tracking.">
+<meta name="description" content="How Mousa Dar Ali tested NAFAS AI Coach, an AI fitness and nutrition web platform, as its sole QA Engineer: AI output checks, TestRail test cases, Katalon Studio automation, Postman API testing, JMeter load testing and Jira defect tracking.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://mousadarali.github.io/Mousa-Dar-Ali-QA/nafas.html">
 <meta property="og:title" content="NAFAS AI Coach: QA case study, Mousa Dar Ali">
-<meta property="og:description" content="How Mousa Dar Ali tested NAFAS AI Coach, an AI fitness and nutrition web platform, as its sole QA Engineer: AI output checks, Katalon Studio automation, Postman API testing, JMeter load testing and Trello defect tracking.">
+<meta property="og:description" content="How Mousa Dar Ali tested NAFAS AI Coach, an AI fitness and nutrition web platform, as its sole QA Engineer: AI output checks, TestRail test cases, Katalon Studio automation, Postman API testing, JMeter load testing and Jira defect tracking.">
 <meta property="og:image" content="https://mousadarali.github.io/Mousa-Dar-Ali-QA/share/nafas.jpg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1254">
@@ -27,11 +27,12 @@
 <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 <nav id="nav" aria-label="Main">
   <i class="nav-glass" aria-hidden="true"></i>
-  <a href="index.html" class="logo" aria-label="Mousa, home page">Mousa<span class="dot">.</span></a>
+  <a href="#top" class="logo" aria-label="Mousa, top of this page">Mousa<span class="dot">.</span></a>
   <div class="nav-links">
     <a href="#screen-1">What I tested</a>
   </div>
   <div class="nav-right">
+    <a href="index.html#nafas" class="nav-cta nav-cv nav-all">All projects</a>
     <a href="Mousa_Dar_Ali_QA_Automation_Engineer_CV.pdf" download="Mousa_Dar_Ali_QA_Automation_Engineer_CV.pdf" class="nav-cta nav-cv" aria-label="Download CV"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> CV</a>
   </div>
 </nav>
@@ -43,41 +44,41 @@
       <div class="meta" data-in style="--i:0"><span>Web</span><span>Jan 2026 to Sep 2026</span><span>Freelance</span></div>
       <h1 data-split>NAFAS AI Coach</h1>
       <p class="role" data-in style="--i:2">QA Engineer, case study</p>
-      <p class="lead" data-in style="--i:3">An AI fitness and nutrition platform on the web. I was its <b>sole QA Engineer</b>: regression, exploratory and end-to-end testing, automated testing with <b>Katalon Studio</b>, API testing with <b>Postman</b>, load and stress testing with <b>JMeter</b>, and defect tracking in <b>Trello</b>.</p>
+      <p class="lead" data-in style="--i:3">NAFAS is an AI coach for training and nutrition on the web. It builds a <b>workout program</b> from a description, a photo or a PDF, guides each session and reports the progress. It also counts <b>meals and macros</b>, reads <b>InBody</b> results from a file, and helps people find gyms and coaches.</p>
       <div class="actions" data-in style="--i:4">
         <a class="btn solid" href="#how-h">See how I tested it<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-        <a class="btn" href="#care-h">What needed the most care</a>
+        <a class="btn" href="#care-h">See the bugs</a>
       </div>
       <p class="stat" data-in style="--i:5"><strong>Sole QA Engineer</strong>responsible for quality from end to end</p>
     </div>
-    <div class="phone-stage" aria-hidden="true"><div class="phone"><div class="screen" data-more="screens/nafas-02.webp screens/nafas-03.webp screens/nafas-04.webp screens/nafas-05.webp screens/nafas-06.webp screens/nafas-07.webp screens/nafas-08.webp screens/nafas-09.webp screens/nafas-10.webp"><img class="on" src="screens/nafas-01.webp" alt="" width="600" height="1246"></div></div></div>
+    <div class="phone-stage" aria-hidden="true"><div class="phone"><div class="screen" data-more="screens/nafas-04.webp screens/nafas-03.webp screens/nafas-05.webp screens/nafas-06.webp screens/nafas-11.webp screens/nafas-12.webp screens/nafas-09.webp screens/nafas-13.webp screens/nafas-14.webp screens/nafas-10.webp screens/nafas-15.webp screens/nafas-07.webp screens/nafas-08.webp screens/nafas-16.webp screens/nafas-17.webp screens/nafas-18.webp screens/nafas-02.webp"><img class="on" src="screens/nafas-01.webp" alt="" width="600" height="1246"></div></div></div>
   </div>
 
   <section aria-labelledby="brief-h">
     <div class="wrap">
-      <p class="kicker reveal">The app in brief</p>
-      <h2 id="brief-h" data-split>A training and nutrition coach, built around AI</h2>
-      <p class="intro" data-lit>People describe a goal and get a workout program. Then they follow it day by day, log their meals and add their InBody results. Testing all of that was my job.</p>
+      <p class="kicker reveal">How the work ran</p>
+      <h2 id="brief-h" data-split>From the requirement to the verified fix</h2>
+      <p class="intro" data-lit>AI can answer the same request in two ways, so I needed clear rules for a good answer before testing one. As the sole QA Engineer, I took every defect from the first report to the retest.</p>
       <ul class="features">
-        <li><h3>Programs with AI</h3><p>A workout program from a description, a photo or a PDF.</p></li>
-        <li><h3>AI assistant</h3><p>A chat that asks about the goal, days and equipment, then builds a plan.</p></li>
-        <li><h3>Workouts and progress</h3><p>Daily sessions, adherence, streaks and a program report.</p></li>
-        <li><h3>Nutrition</h3><p>Meals, calories and macros against a daily target.</p></li>
-        <li><h3>InBody</h3><p>Results read from a photo or a PDF, then confirmed by the user.</p></li>
-        <li><h3>Discover</h3><p>Gyms, coaches and events, with ratings and starting prices.</p></li>
+        <li><h3>Rules for a good answer</h3><p>For each AI feature I wrote what must hold every time: the goal, the days and the equipment the user gave.</p></li>
+        <li><h3>Test design in TestRail</h3><p>Fixed screens got exact expected results. AI screens got a list of rules, and one request was run several times.</p></li>
+        <li><h3>Numbers in Postman</h3><p>I sent foods and quantities to the API, then compared calories and macros with the totals on the screen.</p></li>
+        <li><h3>Program list in Katalon</h3><p>Katalon Studio opens Active, Shared and Expired and checks that each program sits in the right list.</p></li>
+        <li><h3>Load in JMeter</h3><p>Creating a program is the heaviest request, so I tested it in JMeter with many users at the same time.</p></li>
+        <li><h3>From Jira to closed</h3><p>The ticket kept the exact request and the answer. After the fix I repeated both, then tested the screens beside them.</p></li>
       </ul>
     </div>
   </section>
 
   <section aria-labelledby="care-h">
     <div class="wrap">
-      <p class="kicker reveal">What needed the most care</p>
+      <p class="kicker reveal">Bugs, from the first sign to the retest</p>
       <h2 id="care-h" data-split>The parts that are easy to get wrong</h2>
       <ul class="care">
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>01</span></span><h3 data-split>Programs written by AI</h3><p class="care-p">AI does not always give the same answer twice, so each plan is compared with what the user asked for: the goal, the days and the equipment.</p></li>
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>02</span></span><h3 data-split>InBody photos and PDFs</h3><p class="care-p">The app reads body measurements from a file, and one wrong value changes the whole picture. I validated the upload, the extracted values and the step where the user confirms them.</p></li>
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>03</span></span><h3 data-split>Numbers that have to add up</h3><p class="care-p">Calories, macros and progress are calculated from what the user does. They have to be right, and the same on every screen that shows them.</p></li>
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>04</span></span><h3 data-split>Many users at once</h3><p class="care-p">The platform has to keep responding when many people use it at the same time, so I ran load and stress tests with JMeter.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>01</span></span><h3 data-split>A program with no training days was saved</h3><p class="care-p">My programs lists a card with 0 days, so an empty plan passed the save step. I found it by comparing each card with the plan inside. The user opens a program with nothing to train. The retest saves plans with 0, 1 and 7 days: 0 has to be refused, and 1 has to read 1 day.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>02</span></span><h3 data-split>The fats left did not add up</h3><p class="care-p">Nutrition shows 5.6 g eaten from a 47 g target and 41.5 g left, where the sum gives 41.4. I found it by adding up the numbers on the screen by hand. People who count macros stop trusting a total like that. The retest adds foods with decimals and compares the screen with the API.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>03</span></span><h3 data-split>The plan used equipment the user did not have</h3><p class="care-p">A request for dumbbells at home came back with a cable exercise. I found it by sending one request several times and checking each exercise. The user cannot finish the session as written. I verified the fix with the same request in different words, and every exercise fitted the equipment.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>04</span></span><h3 data-split>A blurred InBody photo gave a wrong value</h3><p class="care-p">The app read a wrong digit from a blurred photo and showed it like any other value. I found it by comparing the screen with the printed report. A wrong body fat number changes the advice after it. I verified the fix with clear, blurred and cropped photos of the same report.</p></li>
       </ul>
     </div>
   </section>
@@ -86,174 +87,339 @@
     <div class="wrap">
       <p class="kicker reveal">How I tested it, screen by screen</p>
       <h2 id="how-h" data-split>Each screen, and the test cases I prepared for it</h2>
-      <p class="intro" data-lit>For every screen: the tools I used, the kinds of testing it needed, and the test cases that cover what you can see on it.</p>
+      <p class="intro" data-lit>The screens follow the order people use the app. For each one: what mattered on it, the tools I used, the kinds of testing it needed, and the test cases for what you can see.</p>
     </div>
     <div class="wrap"><div class="sc-grid">
-      <div class="rail" role="navigation" aria-label="Screens of NAFAS AI Coach" style="--n:9">
+      <div class="rail" role="navigation" aria-label="Screens of NAFAS AI Coach" style="--n:18">
         <ol>
-          <li style="--i:0"><a href="#screen-1"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Discover gyms</span></a></li>
-          <li style="--i:1"><a href="#screen-2"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Create a program with AI</span></a></li>
-          <li style="--i:2"><a href="#screen-3"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">AI assistant</span></a></li>
-          <li style="--i:3"><a href="#screen-4"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">My programs</span></a></li>
-          <li style="--i:4"><a href="#screen-5"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Active program</span></a></li>
-          <li style="--i:5"><a href="#screen-6"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">InBody</span></a></li>
-          <li style="--i:6"><a href="#screen-7"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">InBody upload</span></a></li>
-          <li style="--i:7"><a href="#screen-8"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Program report</span></a></li>
-          <li style="--i:8"><a href="#screen-9"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Nutrition</span></a></li>
+          <li style="--i:0"><a href="#screen-1"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Welcome</span></a></li>
+          <li style="--i:1"><a href="#screen-2"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Log in</span></a></li>
+          <li style="--i:2"><a href="#screen-3"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Discover gyms</span></a></li>
+          <li style="--i:3"><a href="#screen-4"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Dashboard</span></a></li>
+          <li style="--i:4"><a href="#screen-5"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">AI assistant</span></a></li>
+          <li style="--i:5"><a href="#screen-6"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Create with AI</span></a></li>
+          <li style="--i:6"><a href="#screen-7"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">My programs</span></a></li>
+          <li style="--i:7"><a href="#screen-8"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Active program</span></a></li>
+          <li style="--i:8"><a href="#screen-9"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Start workout</span></a></li>
+          <li style="--i:9"><a href="#screen-10"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Program days</span></a></li>
+          <li style="--i:10"><a href="#screen-11"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Program report</span></a></li>
+          <li style="--i:11"><a href="#screen-12"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">AI analysis</span></a></li>
+          <li style="--i:12"><a href="#screen-13"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Personal records</span></a></li>
+          <li style="--i:13"><a href="#screen-14"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Nutrition</span></a></li>
+          <li style="--i:14"><a href="#screen-15"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Nutrition targets</span></a></li>
+          <li style="--i:15"><a href="#screen-16"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">InBody</span></a></li>
+          <li style="--i:16"><a href="#screen-17"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">InBody upload</span></a></li>
+          <li style="--i:17"><a href="#screen-18"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">InBody review</span></a></li>
         </ol>
       </div>
       <div class="sc-list">
-      <article class="sc" id="screen-1" aria-labelledby="sc2">
+      <article class="sc" id="screen-1" aria-labelledby="sc1">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>01</span> / 09</p>
-            <h3 data-split id="sc2">Discover gyms</h3>
+            <p class="sc-no"><span>01</span> / 18</p>
+            <h3 data-split id="sc1">Welcome</h3>
+            <p class="lead">A new visitor starts here, with three ways in: Google, email or an account they already have. One person may try more than one of them, so all three have to end in the same account. The page also carries its message in English and Arabic.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Authentication</li><li class="chip">Navigation</li></ul></dd></div>
+            </dl>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Welcome"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Google creates an account the first time and signs in after that</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Closing the Google window returns here, with no half-made account</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>An email already used through Google does not create a second account</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Log in opens the login screen, and Back returns here</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A user who is already signed in goes straight to the dashboard</span></li></ul>
+          </div>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-17.webp" alt="NAFAS AI Coach: Welcome" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+        </div>
+      </article>
+      <div class="sc-line" aria-hidden="true"><i></i></div>
+      <article class="sc" id="screen-2" aria-labelledby="sc2">
+        <div class="sc-in">
+          <div class="sc-text">
+            <p class="sc-no"><span>02</span> / 18</p>
+            <h3 data-split id="sc2">Log in</h3>
+            <p class="lead">Login guards everything a user has saved, from programs to InBody results. A wrong password and an unknown email should look the same to a stranger. Phones often add a space or a capital letter to an email, which makes good test data.</p>
+            <dl class="sc-meta">
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Security</li><li class="chip">Input validation</li></ul></dd></div>
+            </dl>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Log in"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A wrong password and an unknown email give the same message</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>An email with a capital letter or a space at the end still logs in</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Many wrong passwords in a row block new tries for a while</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The eye shows and hides the password and keeps what was typed</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A reset link works once, and the old password is refused after it</span></li></ul>
+          </div>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-18.webp" alt="NAFAS AI Coach: Log in" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+        </div>
+      </article>
+      <div class="sc-line" aria-hidden="true"><i></i></div>
+      <article class="sc" id="screen-3" aria-labelledby="sc3">
+        <div class="sc-in">
+          <div class="sc-text">
+            <p class="sc-no"><span>03</span> / 18</p>
+            <h3 data-split id="sc3">Discover gyms</h3>
+            <p class="lead">A visitor can look around here before starting any program. The cards mix countries and currencies, and some gyms have no rating or price yet. I used those incomplete cards first, because they are where a list breaks.</p>
+            <dl class="sc-meta">
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
               <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Search</li><li class="chip">Data accuracy</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Discover gyms"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each card shows the right name, type, city, rating and starting price</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Prices use the currency of the gym's country (JOD or SAR)</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A gym with no rating or price still displays correctly</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Search finds a gym from part of its name</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Gyms, Coaches and Events each load their own list</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>My Gyms shows only the gyms the user saved</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Discover gyms"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A gym in Amman shows JOD and one in Riyadh shows SAR, in every list</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A gym with no rating or price keeps its card, with no 0 or empty label</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>From 200 SAR on the card is the lowest price inside the gym page</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Search works from part of a name, in Arabic and in English</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Moving between Gyms, Coaches and Events keeps the search separate</span></li></ul>
           </div>
           <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-02.webp" alt="NAFAS AI Coach: Discover gyms" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-2" aria-labelledby="sc3">
+      <article class="sc" id="screen-4" aria-labelledby="sc4">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>02</span> / 09</p>
-            <h3 data-split id="sc3">Create a program with AI</h3>
+            <p class="sc-no"><span>04</span> / 18</p>
+            <h3 data-split id="sc4">Dashboard</h3>
+            <p class="lead">The dashboard gathers numbers that belong to other screens: the week, the running program and the next session. Each number has to match its source. A week that is still at zero is a good place to start, since every action should move it.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">JMeter</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">AI output</li><li class="chip">File upload</li><li class="chip">Load and stress</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Data consistency</li><li class="chip">Date and time</li><li class="chip">UI checks</li></ul></dd></div>
             </dl>
-            <p class="sc-count">7 test cases</p>
-            <ul class="cases" aria-label="Test cases for Create a program with AI"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The program follows the goal, days and equipment described</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each ready example creates a program that matches it</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A program is read correctly from a photo and from a PDF</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The draft can be reviewed and changed before starting</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Generate does nothing when there is no description or file</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Damaged or unsupported files show a clear message</span></li><li class="case" style="--k:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Programs are still generated with many users at once</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Dashboard"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Day 1/5 and 20% match the program report at the same moment</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Finishing a session moves 2/3 to 3/3 and updates the week</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The streak changes at midnight in the time zone of the user</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>With no active program, the card offers a way to start one</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The AI button and Start Workout never block the cards behind them</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-03.webp" alt="NAFAS AI Coach: Create a program with AI" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-01.webp" alt="NAFAS AI Coach: Dashboard" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-3" aria-labelledby="sc4">
+      <article class="sc" id="screen-5" aria-labelledby="sc5">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>03</span> / 09</p>
-            <h3 data-split id="sc4">AI assistant</h3>
+            <p class="sc-no"><span>05</span> / 18</p>
+            <h3 data-split id="sc5">AI assistant</h3>
+            <p class="lead">The assistant opens over the dashboard and is the quickest way to ask for a plan. I tested whether it remembers what was said earlier in the chat. Then I tried questions it should refuse, such as medical ones.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
               <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">AI output</li><li class="chip">Input validation</li></ul></dd></div>
             </dl>
-            <p class="sc-count">7 test cases</p>
-            <ul class="cases" aria-label="Test cases for AI assistant"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The plan uses the goal, days and equipment given in the chat</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Changing one detail updates the plan and keeps the rest</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each quick suggestion starts the right conversation</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Photos and files are sent with the message</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Questions outside training get a suitable reply</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Send stays disabled while the message is empty</span></li><li class="case" style="--k:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Closing the assistant returns to the dashboard</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for AI assistant"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Changing the days in a later message keeps the goal and the equipment</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The same request sent several times always respects the days asked for</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A message about pain or illness gets a careful reply and no workout</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A photo or a file is used in the answer, or refused with a reason</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Send stays off for an empty message and for spaces only</span></li></ul>
           </div>
           <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-04.webp" alt="NAFAS AI Coach: AI assistant" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-4" aria-labelledby="sc5">
+      <article class="sc" id="screen-6" aria-labelledby="sc6">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>04</span> / 09</p>
-            <h3 data-split id="sc5">My programs</h3>
+            <p class="sc-no"><span>06</span> / 18</p>
+            <h3 data-split id="sc6">Create with AI</h3>
+            <p class="lead">One description, photo or PDF turns into a full program here. I compared each draft with the request line by line, since a good-looking plan can still ignore the user. Generating is also the heaviest work the platform does, so it went to JMeter.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Katalon Studio</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li><li class="chip tool">JMeter</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">AI output</li><li class="chip">File upload</li><li class="chip">Load and stress</li></ul></dd></div>
+            </dl>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Create with AI"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Programs are still generated with many users at once</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Every exercise in the draft fits the goal, days and equipment described</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A PDF program keeps its days, sets and repeats in the same order</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A description in Arabic gives a program in Arabic</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Pressing Generate twice creates one program</span></li></ul>
+          </div>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-03.webp" alt="NAFAS AI Coach: Create with AI" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+        </div>
+      </article>
+      <div class="sc-line" aria-hidden="true"><i></i></div>
+      <article class="sc" id="screen-7" aria-labelledby="sc7">
+        <div class="sc-in">
+          <div class="sc-text">
+            <p class="sc-no"><span>07</span> / 18</p>
+            <h3 data-split id="sc7">My programs</h3>
+            <p class="lead">Saved programs live in three lists, and only one of them can be running. Several cards here share the same name, so I checked that each one opens its own plan. The small labels for days and weeks showed me where empty plans get through.</p>
+            <dl class="sc-meta">
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li><li class="chip tool">Katalon Studio</li></ul></dd></div>
               <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">UI automation</li><li class="chip">Edge cases</li></ul></dd></div>
             </dl>
-            <p class="sc-count">7 test cases</p>
-            <ul class="cases" aria-label="Test cases for My programs"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Active, Shared and Expired each list the right programs</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The Active label appears only on the running program</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Days, weeks and training counts match the program</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A program created by hand is added to the list</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Programs with the same name open their own details</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A program with 0 days opens without errors</span></li><li class="case" style="--k:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Long names are shortened in the list and shown in full inside</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for My programs"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Active, Shared and Expired each list the right programs</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Starting a second program leaves one Active label only</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Two programs with the same name open their own days</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A plan with 0 training days cannot be saved or started</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Days, weeks and training on the card match the plan inside</span></li></ul>
           </div>
           <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-05.webp" alt="NAFAS AI Coach: My programs" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-5" aria-labelledby="sc6">
+      <article class="sc" id="screen-8" aria-labelledby="sc8">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>05</span> / 09</p>
-            <h3 data-split id="sc6">Active program</h3>
+            <p class="sc-no"><span>08</span> / 18</p>
+            <h3 data-split id="sc8">Active program</h3>
+            <p class="lead">This is the screen people return to on training days. The days have to open in order, so I tried to open a locked day in every way I could. I also edited the run and went back to the original plan to see that it had not moved.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
               <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">End-to-end</li><li class="chip">Data consistency</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Active program"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Start opens today's session, and later days stay locked</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Done, Skipped and Adherence update after each day</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The date of each day follows on from the start date</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Editing changes this run only and leaves the original plan</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>View report shows the same numbers as this screen</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Ending the program removes its Active status</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Active program"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>D2 opens only after D1 is done or skipped, also from a direct link</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Closing the browser during a session keeps the sets already done</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Done, skipped and adherence update together after each day</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Editing this run leaves the original program unchanged</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>End program asks first, then moves the program out of Active</span></li></ul>
           </div>
           <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-06.webp" alt="NAFAS AI Coach: Active program" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-6" aria-labelledby="sc7">
+      <article class="sc" id="screen-9" aria-labelledby="sc9">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>06</span> / 09</p>
-            <h3 data-split id="sc7">InBody</h3>
+            <p class="sc-no"><span>09</span> / 18</p>
+            <h3 data-split id="sc9">Start workout</h3>
+            <p class="lead">One button leads to three ways to train: the running program, a new workout or a plan built with AI. Each path has its own first screen. The cases that need care are the ones where a path has nothing to open.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Empty states</li><li class="chip">Navigation</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Navigation</li><li class="chip">Negative testing</li></ul></dd></div>
             </dl>
             <p class="sc-count">5 test cases</p>
-            <ul class="cases" aria-label="Test cases for InBody"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The empty message appears only when there are no tests</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Add Test and Add First Test open the same upload window</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Saving the first test replaces the empty message with the result</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A second test shows the change since the first one</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Moving between Nutrition and InBody keeps the data in both</span></li></ul>
+            <ul class="cases" aria-label="Test cases for Start workout"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Program opens the session of today, and New workout starts an empty one</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>With no active program, the first choice explains it and offers one</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>With a session already open, the user can continue it or end it</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A double click starts one session</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Closing the window returns to the same place on the dashboard</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-07.webp" alt="NAFAS AI Coach: InBody" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-11.webp" alt="NAFAS AI Coach: Start workout" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-7" aria-labelledby="sc8">
+      <article class="sc" id="screen-10" aria-labelledby="sc10">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>07</span> / 09</p>
-            <h3 data-split id="sc8">InBody upload</h3>
+            <p class="sc-no"><span>10</span> / 18</p>
+            <h3 data-split id="sc10">Program days</h3>
+            <p class="lead">Before training, the user sees the days of the program with the exercises of today. A set, a weight or a day that differs from the plan would send someone into the wrong session. Circuits are the longest entries, so they test the layout too.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">File upload</li><li class="chip">Data extraction</li><li class="chip">Negative testing</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Data consistency</li><li class="chip">Date and time</li><li class="chip">Functional</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for InBody upload"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Values read from a photo and a PDF match the original report</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Every value is shown for the user to confirm</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A blurred or cropped photo shows a clear message</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A file that is not an InBody report is rejected</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Losing the connection during an upload allows another try</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Closing the window before confirming saves nothing</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Program days"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Today marks the right day, also just after midnight</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Exercises, sets and weights match the program they came from</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A circuit of 5 moves lists exactly 5, in the right order</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The check mark appears only when every part of the day is done</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A long list of exercises wraps, and the next days can still be reached</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-08.webp" alt="NAFAS AI Coach: InBody upload" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-12.webp" alt="NAFAS AI Coach: Program days" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-8" aria-labelledby="sc9">
+      <article class="sc" id="screen-11" aria-labelledby="sc11">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>08</span> / 09</p>
-            <h3 data-split id="sc9">Program report</h3>
+            <p class="sc-no"><span>11</span> / 18</p>
+            <h3 data-split id="sc11">Program report</h3>
+            <p class="lead">The report turns the program into numbers, so I built small programs whose results I could work out on paper. One of five sessions has to give 20% here and on the dashboard. A skipped day and a rest day needed separate rules.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
               <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Calculations</li><li class="chip">Boundary values</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Program report"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The percent matches the sessions done (1 of 5 is 20%)</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Done, swapped, skipped and rest counts match the user's actions</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The report and the dashboard show the same progress</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Best streak and on time are correct after a missed day</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The date range and number of days match the program</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The ring and message are correct at 0% and 100%</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Program report"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>1 of 5 sessions gives 20% here and on the dashboard</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A skipped session lowers adherence, and a rest day does not</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The best streak survives a missed day, while the current one restarts</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The ring and its message are right at 0%, at 99% and at 100%</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A session finished after midnight counts for the day it started</span></li></ul>
           </div>
           <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-09.webp" alt="NAFAS AI Coach: Program report" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-9" aria-labelledby="sc10">
+      <article class="sc" id="screen-12" aria-labelledby="sc12">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>09</span> / 09</p>
-            <h3 data-split id="sc10">Nutrition</h3>
+            <p class="sc-no"><span>12</span> / 18</p>
+            <h3 data-split id="sc12">AI analysis</h3>
+            <p class="lead">At the end of the report, AI can explain the journey in words. The text may change each time, but the facts in it may not. One finished day is very little data, which makes it a good test of whether the analysis stays careful.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Postman</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">AI output</li><li class="chip">Data accuracy</li><li class="chip">Negative testing</li></ul></dd></div>
+            </dl>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for AI analysis"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Every number in the analysis matches the report above it</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>After one finished day, it says that the data is still small</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Generating again may change the words and keeps the same facts</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A failed request shows an error and can be tried again</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The journey marks Day 2 and Day 3 as not done until they are</span></li></ul>
+          </div>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-13.webp" alt="NAFAS AI Coach: AI analysis" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+        </div>
+      </article>
+      <div class="sc-line" aria-hidden="true"><i></i></div>
+      <article class="sc" id="screen-13" aria-labelledby="sc13">
+        <div class="sc-in">
+          <div class="sc-text">
+            <p class="sc-no"><span>13</span> / 18</p>
+            <h3 data-split id="sc13">Personal records</h3>
+            <p class="lead">Records are numbers people remember, so a wrong one is noticed quickly. Each row joins a weight, its repetitions and a date. Two rows here show 0 repetitions, which makes them the first ones to question.</p>
+            <dl class="sc-meta">
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Sorting</li><li class="chip">Calculations</li><li class="chip">Data consistency</li></ul></dd></div>
+            </dl>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Personal records"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A set with 0 repetitions is never saved as a record</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Records are ordered by weight, with a clear rule for equal weights</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A heavier set replaces the old record and its date</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Deleting a workout brings back the record that came before it</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Recent Workouts lists the sessions that set the records</span></li></ul>
+          </div>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-14.webp" alt="NAFAS AI Coach: Personal records" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+        </div>
+      </article>
+      <div class="sc-line" aria-hidden="true"><i></i></div>
+      <article class="sc" id="screen-14" aria-labelledby="sc14">
+        <div class="sc-in">
+          <div class="sc-text">
+            <p class="sc-no"><span>14</span> / 18</p>
+            <h3 data-split id="sc14">Nutrition</h3>
+            <p class="lead">Each food changes several numbers at once on this screen. I checked the calculation in the API, then added the rows by hand to catch rounding. Going over a target was the edge I returned to most, because carbs were already past theirs.</p>
+            <dl class="sc-meta">
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li><li class="chip tool">Postman</li></ul></dd></div>
               <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">API validation</li><li class="chip">Calculations</li><li class="chip">Boundary values</li></ul></dd></div>
             </dl>
-            <p class="sc-count">7 test cases</p>
-            <ul class="cases" aria-label="Test cases for Nutrition"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Calories and macros match the food and its quantity</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Adding or removing a food updates the meal and the daily total</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The daily percent matches the intake (1208 of 2136 is 57%)</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Going over a target shows 0 g left, never a negative number</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each food is saved under the meal it was added to</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Changing the daily target updates the percent and what is left</span></li><li class="case" style="--k:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A new day starts from zero and keeps the previous day</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Nutrition"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Calories and macros match the food and its quantity</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The meals add up to the daily total (1208 of 2136 is 57%)</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A quantity of 2.5 gives the same result as 2 and then 0.5</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Past the target (262.5 of 250) the amount left is 0, never negative</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Food added just before midnight stays on its own day</span></li></ul>
           </div>
           <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-10.webp" alt="NAFAS AI Coach: Nutrition" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
+      <div class="sc-line" aria-hidden="true"><i></i></div>
+      <article class="sc" id="screen-15" aria-labelledby="sc15">
+        <div class="sc-in">
+          <div class="sc-text">
+            <p class="sc-no"><span>15</span> / 18</p>
+            <h3 data-split id="sc15">Nutrition targets</h3>
+            <p class="lead">Goal, calories and macros are set together on this page, and the Nutrition screen is measured against them. The four numbers depend on each other: 178, 250 and 47 grams come to about 2136 kcal. Changing one shows whether the rest follow.</p>
+            <dl class="sc-meta">
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Calculations</li><li class="chip">Boundary values</li><li class="chip">Input validation</li></ul></dd></div>
+            </dl>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Nutrition targets"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Protein, carbs and fats add up to the calories, within rounding</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Cut, Maintain and Bulk each give their own targets</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Zero, letters and a very large number are refused with a reason</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Saved targets show on the Nutrition screen at once</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Closing without Save keeps the old targets</span></li></ul>
+          </div>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-15.webp" alt="NAFAS AI Coach: Nutrition targets" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+        </div>
+      </article>
+      <div class="sc-line" aria-hidden="true"><i></i></div>
+      <article class="sc" id="screen-16" aria-labelledby="sc16">
+        <div class="sc-in">
+          <div class="sc-text">
+            <p class="sc-no"><span>16</span> / 18</p>
+            <h3 data-split id="sc16">InBody</h3>
+            <p class="lead">Before the first test this screen is empty, and most new users will see it that way. I checked that the message leads to the upload and then disappears for good. The second result is where comparison starts, so I tested its order too.</p>
+            <dl class="sc-meta">
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Empty states</li><li class="chip">Navigation</li></ul></dd></div>
+            </dl>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for InBody"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The empty message shows only while there are no tests</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Add Test and Add First Test open the same upload</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Two results are ordered by the test date, even if uploaded in reverse</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Deleting the only test brings the empty message back</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>One user can never see the InBody results of another</span></li></ul>
+          </div>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-07.webp" alt="NAFAS AI Coach: InBody" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+        </div>
+      </article>
+      <div class="sc-line" aria-hidden="true"><i></i></div>
+      <article class="sc" id="screen-17" aria-labelledby="sc17">
+        <div class="sc-in">
+          <div class="sc-text">
+            <p class="sc-no"><span>17</span> / 18</p>
+            <h3 data-split id="sc17">InBody upload</h3>
+            <p class="lead">A photo or a PDF becomes body measurements here, and the user confirms them before saving. I compared every value with the original report, including the units. Then I used bad files to see whether the app would admit that it could not read them.</p>
+            <dl class="sc-meta">
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">File upload</li><li class="chip">Data extraction</li><li class="chip">Negative testing</li></ul></dd></div>
+            </dl>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for InBody upload"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Weight, fat and muscle match the paper report, with the right units</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A value the app cannot read stays empty for the user to fill in</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A corrected value is the one that is saved</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A photo that is not an InBody report is refused with a reason</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Closing before Confirm, or losing the connection, saves nothing</span></li></ul>
+          </div>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-08.webp" alt="NAFAS AI Coach: InBody upload" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+        </div>
+      </article>
+      <div class="sc-line" aria-hidden="true"><i></i></div>
+      <article class="sc" id="screen-18" aria-labelledby="sc18">
+        <div class="sc-in">
+          <div class="sc-text">
+            <p class="sc-no"><span>18</span> / 18</p>
+            <h3 data-split id="sc18">InBody review</h3>
+            <p class="lead">After the upload, the values appear next to the photo so the user can correct them. This is the last check before the numbers become history. Left and right values are very close to each other, so a swap would be easy to miss.</p>
+            <dl class="sc-meta">
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Data extraction</li><li class="chip">Data accuracy</li><li class="chip">Input validation</li></ul></dd></div>
+            </dl>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for InBody review"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The 7 values read match the printed report, one by one</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Left and right are never swapped, for lean mass and for fat</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A corrected value is the one shown after Save</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Letters, a negative number or an empty field cannot be saved</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The bars and the total change when a value is corrected</span></li></ul>
+          </div>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/nafas-16.webp" alt="NAFAS AI Coach: InBody review" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+        </div>
+      </article>
       </div>
     </div></div>
-    <div class="wrap">
-      <div class="jira reveal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <div><h3>Every defect tracked in Trello</h3><p>Defects from all of these screens were logged and tracked in Trello, and I ran regression on the flows around them.</p></div>
-      </div>
-    </div>
   </section>
 
   <div class="end">

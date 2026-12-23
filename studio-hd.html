@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Studio HD: QA case study, Mousa Dar Ali</title>
-<meta name="description" content="How Mousa Dar Ali tested Studio HD, a photo and video wallpaper app for iOS and Android: functional, regression, exploratory and end-to-end testing, Postman API testing, cross-platform checks and defect tracking.">
+<meta name="description" content="How Mousa Dar Ali tested Studio HD, a photo and video wallpaper app for iOS and Android: test cases in Excel and Google Sheets, Postman API testing, cross-platform checks and defects tracked in Trello.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://mousadarali.github.io/Mousa-Dar-Ali-QA/studio-hd.html">
 <meta property="og:title" content="Studio HD: QA case study, Mousa Dar Ali">
-<meta property="og:description" content="How Mousa Dar Ali tested Studio HD, a photo and video wallpaper app for iOS and Android: functional, regression, exploratory and end-to-end testing, Postman API testing, cross-platform checks and defect tracking.">
+<meta property="og:description" content="How Mousa Dar Ali tested Studio HD, a photo and video wallpaper app for iOS and Android: test cases in Excel and Google Sheets, Postman API testing, cross-platform checks and defects tracked in Trello.">
 <meta property="og:image" content="https://mousadarali.github.io/Mousa-Dar-Ali-QA/share/studio-hd.jpg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1254">
@@ -27,11 +27,12 @@
 <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 <nav id="nav" aria-label="Main">
   <i class="nav-glass" aria-hidden="true"></i>
-  <a href="index.html" class="logo" aria-label="Mousa, home page">Mousa<span class="dot">.</span></a>
+  <a href="#top" class="logo" aria-label="Mousa, top of this page">Mousa<span class="dot">.</span></a>
   <div class="nav-links">
     <a href="#screen-1">What I tested</a>
   </div>
   <div class="nav-right">
+    <a href="index.html#studio-hd" class="nav-cta nav-cv nav-all">All projects</a>
     <a href="Mousa_Dar_Ali_QA_Automation_Engineer_CV.pdf" download="Mousa_Dar_Ali_QA_Automation_Engineer_CV.pdf" class="nav-cta nav-cv" aria-label="Download CV"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> CV</a>
   </div>
 </nav>
@@ -43,7 +44,7 @@
       <div class="meta" data-in style="--i:0"><span>iOS &amp; Android</span><span>May 2024 to Sep 2024</span><span>Freelance</span></div>
       <h1 data-split>Studio HD</h1>
       <p class="role" data-in style="--i:2">QA Engineer, case study</p>
-      <p class="lead" data-in style="--i:3">A photo and video library for finding wallpapers, then downloading, saving and sharing them. I <b>owned its QA</b>: <b>functional</b>, <b>regression</b>, <b>exploratory</b> and <b>end-to-end</b> testing on both platforms, with <b>Postman</b> for the API behind the photos and videos.</p>
+      <p class="lead" data-in style="--i:3">Studio HD is a library of <b>photo and video wallpapers</b> for iOS and Android. People browse the gallery, <b>search</b> by word or color, or open a theme. They can play a video, download it in full quality, share it, or keep it in a saved list for later.</p>
       <div class="actions" data-in style="--i:4">
         <a class="btn solid" href="https://apps.apple.com/jo/app/studio-hd/id6473664481" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Store</a>
         <a class="btn" href="https://play.google.com/store/apps/details?id=mahdi.app.wallpapersfreehd&amp;hl=en_US" target="_blank" rel="noopener"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm401.4 214.5l-59.7-34.6-65.5 65.5 65.5 65.5 60.1-34.9c17.6-10.6 17.6-46.9-.4-61.5zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>Google Play</a>
@@ -55,29 +56,29 @@
 
   <section aria-labelledby="brief-h">
     <div class="wrap">
-      <p class="kicker reveal">The app in brief</p>
-      <h2 id="brief-h" data-split>Wallpapers and videos, ready to download and share</h2>
-      <p class="intro" data-lit>People search for a photo or a video, or open a theme. Then they download it, save it or share it. I tested each of those steps on iOS and Android.</p>
+      <p class="kicker reveal">How the work ran</p>
+      <h2 id="brief-h" data-split>From the requirement to the verified fix</h2>
+      <p class="intro" data-lit>The process was light and done by hand: a sheet for the cases, a board for the defects and Postman for the content behind the screens.</p>
       <ul class="features">
-        <li><h3>Photos</h3><p>Wallpapers to browse, open and download.</p></li>
-        <li><h3>Videos</h3><p>Clips that play in the app and can be saved to the phone.</p></li>
-        <li><h3>Search</h3><p>By word and by color, with separate results for photos and videos.</p></li>
-        <li><h3>Themes</h3><p>Photos and videos grouped by subject.</p></li>
-        <li><h3>Saved</h3><p>Photos and videos people keep, each in its own tab.</p></li>
-        <li><h3>Download and share</h3><p>Files saved to the phone, or sent from its share menu.</p></li>
+        <li><h3>What the app must do</h3><p>I turned the features into a short list: browse, search, open, download, save and share, for photos and videos.</p></li>
+        <li><h3>Cases in Excel</h3><p>Each row held one case with its steps, its expected result and a column for each platform.</p></li>
+        <li><h3>Results in Google Sheets</h3><p>I kept the results of each run in a shared sheet, so iOS and Android could be compared line by line.</p></li>
+        <li><h3>Content in Postman</h3><p>I checked the lists, the counts and the search results in the API, then looked for the same items on the screen.</p></li>
+        <li><h3>Phones in hand</h3><p>Scrolling, playback, permissions and downloads were tested on both platforms, with a weak connection too.</p></li>
+        <li><h3>Cards in Trello</h3><p>Each defect was a Trello card with its steps and a picture. It moved to done after I repeated the steps on both phones.</p></li>
       </ul>
     </div>
   </section>
 
   <section aria-labelledby="care-h">
     <div class="wrap">
-      <p class="kicker reveal">What needed the most care</p>
+      <p class="kicker reveal">Bugs, from the first sign to the retest</p>
       <h2 id="care-h" data-split>What people notice first in a media app</h2>
       <ul class="care">
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>01</span></span><h3 data-split>Photos and videos that load well</h3><p class="care-p">The content is the whole app. An empty card, a repeated item or a video that stops is the first thing people see.</p></li>
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>02</span></span><h3 data-split>Search that finds the right thing</h3><p class="care-p">Results have to match the word, stay in the right tab and show a clear message when there is nothing to find.</p></li>
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>03</span></span><h3 data-split>Download, save and share</h3><p class="care-p">These are the reasons people open the app, so I tested each one from the first tap to the end.</p></li>
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>04</span></span><h3 data-split>The same app on iOS and Android</h3><p class="care-p">I validated that the app works the same way and looks consistent on both platforms.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>01</span></span><h3 data-split>Fast typing mixed two searches</h3><p class="care-p">Typing a second word quickly showed its title above photos from the first one. I found it by changing the word before the first results had arrived. People see pictures they never asked for. I verified the fix on a slow connection, where the last word typed always owned the results.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>02</span></span><h3 data-split>Download said done with no file on the phone</h3><p class="care-p">With access to the photo library refused, the app still showed that the download was complete. I found it by refusing the permission, then looking in the gallery. The user finds out later that nothing was saved. In the retest I refused, allowed and changed the permission from the phone settings.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>03</span></span><h3 data-split>Two videos played over each other</h3><p class="care-p">Opening a second video from the list left the sound of the first one running. I found it by moving quickly between videos with the volume on. The user has to close the app to stop the noise. The fix passed after fast changes, a phone call and a return from the background.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>04</span></span><h3 data-split>A removed photo kept its red heart</h3><p class="care-p">Removing a photo from Saved lowered the count, while the gallery still showed it as saved. I found it by following one photo across every screen. The user cannot tell what is really kept. I verified the fix by saving and removing from the gallery, the details, search and the saved list.</p></li>
       </ul>
     </div>
   </section>
@@ -86,21 +87,21 @@
     <div class="wrap">
       <p class="kicker reveal">How I tested it, screen by screen</p>
       <h2 id="how-h" data-split>Each screen, and the test cases I prepared for it</h2>
-      <p class="intro" data-lit>For every screen: the tools I used, the kinds of testing it needed, and the test cases that cover what you can see on it.</p>
+      <p class="intro" data-lit>The screens follow the order people use the app. For each one: what mattered on it, the tools I used, the kinds of testing it needed, and the test cases for what you can see.</p>
     </div>
     <div class="wrap"><div class="sc-grid">
       <div class="rail" role="navigation" aria-label="Screens of Studio HD" style="--n:10">
         <ol>
-          <li style="--i:0"><a href="#screen-1"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Photo gallery</span></a></li>
-          <li style="--i:1"><a href="#screen-2"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Photo details</span></a></li>
-          <li style="--i:2"><a href="#screen-3"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Video gallery</span></a></li>
-          <li style="--i:3"><a href="#screen-4"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Photo search</span></a></li>
-          <li style="--i:4"><a href="#screen-5"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Video search</span></a></li>
-          <li style="--i:5"><a href="#screen-6"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Photo themes</span></a></li>
-          <li style="--i:6"><a href="#screen-7"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Video themes</span></a></li>
-          <li style="--i:7"><a href="#screen-8"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Saved photos</span></a></li>
-          <li style="--i:8"><a href="#screen-9"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Saved videos</span></a></li>
-          <li style="--i:9"><a href="#screen-10"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">App launch</span></a></li>
+          <li style="--i:0"><a href="#screen-1"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">App launch</span></a></li>
+          <li style="--i:1"><a href="#screen-2"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Photo gallery</span></a></li>
+          <li style="--i:2"><a href="#screen-3"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Photo details</span></a></li>
+          <li style="--i:3"><a href="#screen-4"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Video gallery</span></a></li>
+          <li style="--i:4"><a href="#screen-5"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Photo search</span></a></li>
+          <li style="--i:5"><a href="#screen-6"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Video search</span></a></li>
+          <li style="--i:6"><a href="#screen-7"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Photo themes</span></a></li>
+          <li style="--i:7"><a href="#screen-8"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Video themes</span></a></li>
+          <li style="--i:8"><a href="#screen-9"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Saved photos</span></a></li>
+          <li style="--i:9"><a href="#screen-10"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Saved videos</span></a></li>
         </ol>
       </div>
       <div class="sc-list">
@@ -108,15 +109,16 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>01</span> / 10</p>
-            <h3 data-split id="sc1">Photo gallery</h3>
+            <h3 data-split id="sc1">App launch</h3>
+            <p class="lead">Everything else depends on this short moment, so it was the first line of every run. I started the app from closed, from the background and after an update. A launch with no connection had to end in a clear message.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Postman</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">API validation</li><li class="chip">UI checks</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Excel</li><li class="chip tool">Google Sheets</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Smoke</li><li class="chip">UI checks</li><li class="chip">Offline</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Photo gallery"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The photos shown match the API response</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Every photo loads, with no empty or repeated cards</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Tall and short photos keep their shape, with no stretching</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Scrolling down loads more photos</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Switching between Photos and Videos shows the right content</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Tapping the heart saves the photo without opening it</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for App launch"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>From closed, the logo leaves for the gallery with no blank screen between</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>With no connection, the app shows a message and a way to try again</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Coming back from the background returns to the last screen</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The first launch after an update keeps the saved photos and videos</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The logo stays sharp and centered on small and large phones</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-01.webp?v=3" alt="Studio HD: Photo gallery" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-10.webp?v=3" alt="Studio HD: App launch" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
@@ -124,15 +126,16 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>02</span> / 10</p>
-            <h3 data-split id="sc2">Photo details</h3>
+            <h3 data-split id="sc2">Photo gallery</h3>
+            <p class="lead">The gallery should keep loading and never repeat itself. I compared the first pages with the API, then scrolled far enough to meet the loading of new ones. Photos of different heights showed me quickly if anything was stretched.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Permissions</li><li class="chip">Navigation</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Excel</li><li class="chip tool">Google Sheets</li><li class="chip tool">Postman</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">API validation</li><li class="chip">UI checks</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Photo details"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Tapping a photo opens the same photo with its own description</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Download saves the photo to the phone in full quality</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Refusing access to the photo library shows a clear message</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Save turns the heart on here and in the gallery</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Share opens the phone share menu with the right photo</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Closing the photo returns to the same place in the gallery</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Photo gallery"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The photos shown match the API response</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Page after page loads with no repeated and no missing photo</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Tall and wide photos keep their shape beside each other</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Fast scrolling fills each card with its own photo</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A heart tapped here does not open the photo</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-02.webp?v=3" alt="Studio HD: Photo details" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-01.webp?v=3" alt="Studio HD: Photo gallery" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
@@ -140,15 +143,16 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>03</span> / 10</p>
-            <h3 data-split id="sc3">Video gallery</h3>
+            <h3 data-split id="sc3">Photo details</h3>
+            <p class="lead">Here the user decides to download, save or share. Each action leaves the app or changes another screen, so I checked the result there as well. The permission question was tested with both answers, and again after changing it in the phone settings.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Media playback</li><li class="chip">Interruptions</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Excel</li><li class="chip tool">Google Sheets</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Permissions</li><li class="chip">Navigation</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Video gallery"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each video plays from start to end with picture and sound in sync</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The time on each card matches the length of the video</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Only one video plays at a time</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A call or leaving the app pauses the video, and it resumes after</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A downloaded video is saved to the phone and plays offline</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Scrolling down loads more videos with no repeats or empty cards</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Photo details"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The downloaded file has the full size of the photo and opens in the gallery</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>With access refused, the app explains and never says the photo was saved</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Two quick taps on Download save one file</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Save turns the heart red here, in the gallery and in Saved</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Closing returns to the same place in the gallery</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-03.webp?v=3" alt="Studio HD: Video gallery" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-02.webp?v=3" alt="Studio HD: Photo details" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
@@ -156,15 +160,16 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>04</span> / 10</p>
-            <h3 data-split id="sc4">Photo search</h3>
+            <h3 data-split id="sc4">Video gallery</h3>
+            <p class="lead">Videos bring sound, length and more data than photos. I watched the time on each card against the real clip, then interrupted playback with a call and a lost connection. Leaving a video halfway was the best way to find sound left behind.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Postman</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">API validation</li><li class="chip">Search</li><li class="chip">Offline</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Excel</li><li class="chip tool">Google Sheets</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Media playback</li><li class="chip">Interruptions</li></ul></dd></div>
             </dl>
-            <p class="sc-count">7 test cases</p>
-            <ul class="cases" aria-label="Test cases for Photo search"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Searching for "sun" shows matching photos, and the count matches the API</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Choosing a color shows only photos of that color</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Capital letters and extra spaces do not change the results</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A word with no results shows a clear message</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The X clears the word and removes the old results</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A new search replaces the old results, even when typed quickly</span></li><li class="case" style="--k:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Searching with no connection shows a message and allows a retry</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Video gallery"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The time on the card (0:05, 0:06, 0:13) equals the length of the clip</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Opening a second video stops the picture and sound of the first</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>After a call, the video waits at the same second</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A weak connection shows loading, then continues from where it stopped</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A downloaded video plays with the connection off</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-04.webp?v=3" alt="Studio HD: Photo search" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-03.webp?v=3" alt="Studio HD: Video gallery" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
@@ -172,15 +177,16 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>05</span> / 10</p>
-            <h3 data-split id="sc5">Video search</h3>
+            <h3 data-split id="sc5">Photo search</h3>
+            <p class="lead">Search takes a word, a color or both. I compared the number of results with the API, then typed the way people do: fast, with spaces and with mistakes. The color row was tested alone before it was joined to a word.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Search</li><li class="chip">Cross-platform</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Excel</li><li class="chip tool">Google Sheets</li><li class="chip tool">Postman</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">API validation</li><li class="chip">Search</li><li class="chip">Offline</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Video search"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Searching for "sky" shows videos only, with no photos</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each result plays the same video shown on its cover</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Moving to Photos and back keeps the word and the right results</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A word and a color work together</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Coming back from a video keeps the results and scroll position</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The same search works the same way on iOS and Android</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Photo search"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Searching for "sun" shows matching photos, and the count matches the API</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Capital letters and extra spaces give the same 80 results</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Typing a new word quickly never shows results from the old one</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Removing the color keeps the word and brings back its results</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>No match shows a message that is different from no connection</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-05.webp?v=3" alt="Studio HD: Video search" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-04.webp?v=3" alt="Studio HD: Photo search" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
@@ -188,15 +194,16 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>06</span> / 10</p>
-            <h3 data-split id="sc6">Photo themes</h3>
+            <h3 data-split id="sc6">Video search</h3>
+            <p class="lead">The same box searches videos, so the danger is mixing the two kinds. I moved between the tabs with a word already typed and checked what each one kept. Then I opened a result and came back to see if my place was still there.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Postman</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">API validation</li><li class="chip">Navigation</li><li class="chip">Offline</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Excel</li><li class="chip tool">Google Sheets</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Search</li><li class="chip">Cross-platform</li></ul></dd></div>
             </dl>
             <p class="sc-count">5 test cases</p>
-            <ul class="cases" aria-label="Test cases for Photo themes"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The number of collections at the top matches the themes listed</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each theme opens photos that match its name</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Every theme shows its cover and full name</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Going back from a theme returns to the same place in the list</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Opening a theme with no connection shows a message and allows a retry</span></li></ul>
+            <ul class="cases" aria-label="Test cases for Video search"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Searching for "sky" shows videos only, each with its length</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Moving to Photos and back keeps the word and both result lists</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Coming back from a video returns to the same result</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The count (80) stays the same after scrolling to the end</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>iOS and Android give the same results for the same word</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-06.webp?v=3" alt="Studio HD: Photo themes" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-05.webp?v=3" alt="Studio HD: Video search" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
@@ -204,15 +211,16 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>07</span> / 10</p>
-            <h3 data-split id="sc7">Video themes</h3>
+            <h3 data-split id="sc7">Photo themes</h3>
+            <p class="lead">People who do not know what to type start from a theme. I matched the 16 collections with the API, then opened them one by one. A theme with the wrong photos looks fine from outside, so I scrolled inside each of them.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Media playback</li><li class="chip">UI checks</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Excel</li><li class="chip tool">Google Sheets</li><li class="chip tool">Postman</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">API validation</li><li class="chip">Navigation</li><li class="chip">Offline</li></ul></dd></div>
             </dl>
             <p class="sc-count">5 test cases</p>
-            <ul class="cases" aria-label="Test cases for Video themes"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Switching to Videos changes the covers and keeps the same themes</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each theme opens videos only</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A video opened from a theme plays, downloads and shares</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Switching tabs quickly never mixes photos with videos</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The last row can be scrolled clear of the bottom bar</span></li></ul>
+            <ul class="cases" aria-label="Test cases for Photo themes"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The number of collections at the top matches the themes listed</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The photos inside a theme fit its name, checked past the first page</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each cover opens its own theme, also after fast scrolling</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Going back returns to the same theme in the list</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A theme opened with no connection offers another try</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-07.webp?v=3" alt="Studio HD: Video themes" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-06.webp?v=3" alt="Studio HD: Photo themes" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
@@ -220,15 +228,16 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>08</span> / 10</p>
-            <h3 data-split id="sc8">Saved photos</h3>
+            <h3 data-split id="sc8">Video themes</h3>
+            <p class="lead">The Videos tab reuses the same themes with other covers and content. I switched between the tabs quickly, because a slow answer can land in the wrong one. Playing, downloading and saving were repeated from inside a theme.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Data persistence</li><li class="chip">Empty states</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Excel</li><li class="chip tool">Google Sheets</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Media playback</li><li class="chip">UI checks</li></ul></dd></div>
             </dl>
             <p class="sc-count">5 test cases</p>
-            <ul class="cases" aria-label="Test cases for Saved photos"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Tapping the heart adds the photo here and the count goes up by one</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Tapping the red heart removes the photo and updates every screen</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Tapping the heart quickly many times never saves a photo twice</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Saved photos are kept after closing and updating the app</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A clear message shows when nothing is saved</span></li></ul>
+            <ul class="cases" aria-label="Test cases for Video themes"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Quick switching between the tabs never mixes photos and videos</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each theme keeps its name and place, and only its cover changes</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A video opened from a theme can be played, saved and downloaded</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Every video inside a theme fits its name, checked past the first page</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The last row can be reached above the bottom bar</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-08.webp?v=3" alt="Studio HD: Saved photos" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-07.webp?v=3" alt="Studio HD: Video themes" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
@@ -236,15 +245,16 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>09</span> / 10</p>
-            <h3 data-split id="sc9">Saved videos</h3>
+            <h3 data-split id="sc9">Saved photos</h3>
+            <p class="lead">People expect a saved photo to be here tomorrow. I saved from the gallery, the details, search and themes, and compared the count each time. Closing and updating the app were the real test of whether the list is kept.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Data consistency</li><li class="chip">Offline</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Excel</li><li class="chip tool">Google Sheets</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Data persistence</li><li class="chip">Empty states</li></ul></dd></div>
             </dl>
             <p class="sc-count">5 test cases</p>
-            <ul class="cases" aria-label="Test cases for Saved videos"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A saved video appears in this tab only, with its own count</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A saved video plays from here</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Removing a video leaves the saved photos as they are</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each tab keeps its own count when switching between them</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Opening the list with no connection shows a message, not empty cards</span></li></ul>
+            <ul class="cases" aria-label="Test cases for Saved photos"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A photo saved from any screen appears once, and 9 becomes 10</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Fast taps on the heart end in one clear state, saved or not</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Removing a photo here clears its heart on every other screen</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The list and its order are kept after a restart and an update</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Removing the last photo shows the empty message</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-09.webp?v=3" alt="Studio HD: Saved videos" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-08.webp?v=3" alt="Studio HD: Saved photos" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
@@ -252,25 +262,20 @@
         <div class="sc-in">
           <div class="sc-text">
             <p class="sc-no"><span>10</span> / 10</p>
-            <h3 data-split id="sc10">App launch</h3>
+            <h3 data-split id="sc10">Saved videos</h3>
+            <p class="lead">Videos have their own tab and their own count beside the photos. I changed one list and watched the other to be sure it stayed still. This closed the run, because it depends on search, themes and playback all working before it.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Smoke</li><li class="chip">UI checks</li><li class="chip">Offline</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Excel</li><li class="chip tool">Google Sheets</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Data consistency</li><li class="chip">Offline</li></ul></dd></div>
             </dl>
             <p class="sc-count">5 test cases</p>
-            <ul class="cases" aria-label="Test cases for App launch"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The app opens to the gallery from a closed state with no errors</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The logo is centered and sharp on small and large screens</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Opening with no connection leaves this screen and shows a message</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Returning from the background opens the last screen, not this one</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The first launch after an update keeps the saved photos and videos</span></li></ul>
+            <ul class="cases" aria-label="Test cases for Saved videos"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Saving a video changes this count (4) and leaves the photos at 9</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A saved video plays from here with its sound and full length</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Removing a video while it plays stops it and updates the count</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>With no connection, the cards show a message and no empty covers</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each tab opens where the user left it</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-10.webp?v=3" alt="Studio HD: App launch" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/studio-hd-09.webp?v=3" alt="Studio HD: Saved videos" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       </div>
     </div></div>
-    <div class="wrap">
-      <div class="jira reveal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <div><h3>Every defect documented and tracked</h3><p>I documented and tracked the defects from all of these screens, and verified their fixes.</p></div>
-      </div>
-    </div>
   </section>
 
   <div class="end">

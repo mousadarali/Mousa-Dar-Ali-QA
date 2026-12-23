@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alliwan: QA case study, Mousa Dar Ali</title>
-<meta name="description" content="How Mousa Dar Ali tested Alliwan, formerly SOUQ, a real estate web platform: end-to-end and risk-based testing, Katalon Studio web UI automation, Postman API testing and automation, map accuracy checks and Jira defect management.">
+<meta name="description" content="How Mousa Dar Ali tested Alliwan, formerly SOUQ, a real estate web platform: end-to-end and risk-based testing, TestRail test cases, Katalon Studio web UI automation, Postman API testing, map accuracy checks and Jira defect management.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://mousadarali.github.io/Mousa-Dar-Ali-QA/souq.html">
 <meta property="og:title" content="Alliwan: QA case study, Mousa Dar Ali">
-<meta property="og:description" content="How Mousa Dar Ali tested Alliwan, formerly SOUQ, a real estate web platform: end-to-end and risk-based testing, Katalon Studio web UI automation, Postman API testing and automation, map accuracy checks and Jira defect management.">
+<meta property="og:description" content="How Mousa Dar Ali tested Alliwan, formerly SOUQ, a real estate web platform: end-to-end and risk-based testing, TestRail test cases, Katalon Studio web UI automation, Postman API testing, map accuracy checks and Jira defect management.">
 <meta property="og:image" content="https://mousadarali.github.io/Mousa-Dar-Ali-QA/share/alliwan.jpg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1254">
@@ -27,11 +27,12 @@
 <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 <nav id="nav" aria-label="Main">
   <i class="nav-glass" aria-hidden="true"></i>
-  <a href="index.html" class="logo" aria-label="Mousa, home page">Mousa<span class="dot">.</span></a>
+  <a href="#top" class="logo" aria-label="Mousa, top of this page">Mousa<span class="dot">.</span></a>
   <div class="nav-links">
     <a href="#screen-1">What I tested</a>
   </div>
   <div class="nav-right">
+    <a href="index.html#souq" class="nav-cta nav-cv nav-all">All projects</a>
     <a href="Mousa_Dar_Ali_QA_Automation_Engineer_CV.pdf" download="Mousa_Dar_Ali_QA_Automation_Engineer_CV.pdf" class="nav-cta nav-cv" aria-label="Download CV"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> CV</a>
   </div>
 </nav>
@@ -43,41 +44,41 @@
       <div class="meta" data-in style="--i:0"><span>Web</span><span>Mar 2025 to Dec 2025</span><span>Freelance</span></div>
       <h1 data-split>Alliwan</h1>
       <p class="role" data-in style="--i:2">QA Engineer, case study</p>
-      <p class="lead" data-in style="--i:3">Alliwan, formerly SOUQ, is a real estate platform for publishing and finding property ads. I <b>owned its QA lifecycle</b>: end-to-end and risk-based testing, web UI automation with <b>Katalon Studio</b>, API testing and automation with <b>Postman</b>, and defect management in <b>Jira</b>.</p>
+      <p class="lead" data-in style="--i:3">Alliwan, formerly SOUQ, is a real estate platform in Jordan for people who <b>rent, buy or sell property</b>. They publish ads, search by city, type and price, see each ad on a <b>map</b>, follow housing projects, save favorites and <b>message the owner</b>.</p>
       <div class="actions" data-in style="--i:4">
         <a class="btn solid" href="#how-h">See how I tested it<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-        <a class="btn" href="#care-h">What needed the most care</a>
+        <a class="btn" href="#care-h">See the bugs</a>
       </div>
       <p class="stat" data-in style="--i:5"><strong>Risk-based testing</strong>the flows the business depends on came first</p>
     </div>
-    <div class="phone-stage" aria-hidden="true"><div class="phone"><div class="screen" data-more="screens/souq-02.webp screens/souq-03.webp screens/souq-04.webp screens/souq-05.webp screens/souq-06.webp screens/souq-07.webp screens/souq-08.webp screens/souq-09.webp screens/souq-10.webp"><img class="on" src="screens/souq-01.webp" alt="" width="600" height="1246"></div></div></div>
+    <div class="phone-stage" aria-hidden="true"><div class="phone"><div class="screen" data-more="screens/souq-04.webp screens/souq-05.webp screens/souq-02.webp screens/souq-08.webp screens/souq-09.webp screens/souq-13.webp screens/souq-14.webp screens/souq-10.webp screens/souq-11.webp screens/souq-12.webp screens/souq-06.webp screens/souq-07.webp screens/souq-03.webp"><img class="on" src="screens/souq-01.webp" alt="" width="600" height="1246"></div></div></div>
   </div>
 
   <section aria-labelledby="brief-h">
     <div class="wrap">
-      <p class="kicker reveal">The app in brief</p>
-      <h2 id="brief-h" data-split>Property ads for rent and sale, on a list and on a map</h2>
-      <p class="intro" data-lit>People publish an ad, or look for one. They filter by city, type and price, check the place on the map, save what they like and message the owner. I tested that whole journey.</p>
+      <p class="kicker reveal">How the work ran</p>
+      <h2 id="brief-h" data-split>From the requirement to the verified fix</h2>
+      <p class="intro" data-lit>A platform this wide cannot get the same attention everywhere. I ranked its flows by what a failure would cost a buyer or an owner, and tested in that order.</p>
       <ul class="features">
-        <li><h3>Ads</h3><p>Property ads for rent or sale, with price, area and location.</p></li>
-        <li><h3>Search and filters</h3><p>City, district, transaction and property type, with saved filters.</p></li>
-        <li><h3>Map</h3><p>Regions of Jordan, with a price on the pin of each ad.</p></li>
-        <li><h3>Projects</h3><p>Housing projects, each with its own list of properties.</p></li>
-        <li><h3>Favorites</h3><p>Saved ads, kept in one place.</p></li>
-        <li><h3>Messages and account</h3><p>Chat between users, personal info, alerts and language.</p></li>
+        <li><h3>Requirements by risk</h3><p>I marked each flow by its cost if it fails. Search, the map, publishing and chat came out on top.</p></li>
+        <li><h3>Suites in TestRail</h3><p>The high-risk flows got the deepest cases and ran first. Smaller pages had shorter checks at the end of a run.</p></li>
+        <li><h3>Filters in Katalon</h3><p>Katalon Studio runs the filters with different sets of data and checks that only matching ads come back.</p></li>
+        <li><h3>Chat and favorites in Postman</h3><p>I tested the requests behind messages and saved ads, including what one user may read of another.</p></li>
+        <li><h3>Map checks by hand</h3><p>A person has to judge a pin on a map, so I compared pins, prices and borders with the ads themselves.</p></li>
+        <li><h3>Defects in Jira</h3><p>I set the severity from the same risk list. A fix was closed after the failed case and its whole flow passed again.</p></li>
       </ul>
     </div>
   </section>
 
   <section aria-labelledby="care-h">
     <div class="wrap">
-      <p class="kicker reveal">What needed the most care</p>
+      <p class="kicker reveal">Bugs, from the first sign to the retest</p>
       <h2 id="care-h" data-split>The flows the business depends on</h2>
       <ul class="care">
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>01</span></span><h3 data-split>Search and filters</h3><p class="care-p">Finding the right property is the reason people come. I automated web UI tests with Katalon Studio, using reusable test objects and data-driven scenarios.</p></li>
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>02</span></span><h3 data-split>Location and map accuracy</h3><p class="care-p">A pin in the wrong place sends someone to the wrong property. I validated the location-based services and how accurately ads appear on the map.</p></li>
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>03</span></span><h3 data-split>Chat between users</h3><p class="care-p">A lost or repeated message can cost a deal. I tested the messages in the app, and the API behind them with Postman.</p></li>
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>04</span></span><h3 data-split>Publishing an ad</h3><p class="care-p">An ad has to appear with the same details its owner entered, so I tested publishing from end to end.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>01</span></span><h3 data-split>One governorate label hides another on the map</h3><p class="care-p">At the opening zoom, the Jarash label covers the one beside it, so that governorate cannot be read. I found it by counting the labels against the 12 governorates. Someone looking there may think it has no ads. The retest opens the map on small and large screens and counts all 12 labels.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>02</span></span><h3 data-split>Reset cleared the choices and kept the results</h3><p class="care-p">After Reset the form looked empty, while the list still showed the filtered ads. I found it by comparing the number on the button before and after. A buyer would think the city has very few properties. I verified the fix by resetting each filter alone, then all of them together.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>03</span></span><h3 data-split>A message sent offline arrived twice</h3><p class="care-p">Sending with a weak connection and pressing again gave the owner the same message two times. I found it by cutting the connection in the middle of a send. It makes a serious buyer look careless. In the retest I repeated the cut and checked the API for one message only.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>04</span></span><h3 data-split>A hidden ad stayed on the map</h3><p class="care-p">Hiding an ad removed it from the list, while its pin still opened from the map. I found it by following one ad through every place it appears. An owner keeps getting calls about a property that is gone. I verified the fix in the list, the map, favorites and a direct link.</p></li>
       </ul>
     </div>
   </section>
@@ -86,174 +87,267 @@
     <div class="wrap">
       <p class="kicker reveal">How I tested it, screen by screen</p>
       <h2 id="how-h" data-split>Each screen, and the test cases I prepared for it</h2>
-      <p class="intro" data-lit>For every screen: the tools I used, the kinds of testing it needed, and the test cases that cover what you can see on it.</p>
+      <p class="intro" data-lit>The screens follow the order people use the app. For each one: what mattered on it, the tools I used, the kinds of testing it needed, and the test cases for what you can see.</p>
     </div>
     <div class="wrap"><div class="sc-grid">
-      <div class="rail" role="navigation" aria-label="Screens of Alliwan" style="--n:9">
+      <div class="rail" role="navigation" aria-label="Screens of Alliwan" style="--n:14">
         <ol>
-          <li style="--i:0"><a href="#screen-1"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Projects</span></a></li>
-          <li style="--i:1"><a href="#screen-2"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Property filters</span></a></li>
-          <li style="--i:2"><a href="#screen-3"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Sorted by nearest</span></a></li>
-          <li style="--i:3"><a href="#screen-4"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Favorites</span></a></li>
-          <li style="--i:4"><a href="#screen-5"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Map regions</span></a></li>
-          <li style="--i:5"><a href="#screen-6"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Map filters</span></a></li>
-          <li style="--i:6"><a href="#screen-7"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Messages</span></a></li>
-          <li style="--i:7"><a href="#screen-8"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">My account</span></a></li>
-          <li style="--i:8"><a href="#screen-9"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Account and app settings</span></a></li>
+          <li style="--i:0"><a href="#screen-1"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Opening Alliwan</span></a></li>
+          <li style="--i:1"><a href="#screen-2"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Ways to sign in</span></a></li>
+          <li style="--i:2"><a href="#screen-3"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Map regions</span></a></li>
+          <li style="--i:3"><a href="#screen-4"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Map filters</span></a></li>
+          <li style="--i:4"><a href="#screen-5"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Property filters</span></a></li>
+          <li style="--i:5"><a href="#screen-6"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Listings</span></a></li>
+          <li style="--i:6"><a href="#screen-7"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Sorted by nearest</span></a></li>
+          <li style="--i:7"><a href="#screen-8"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Favorites</span></a></li>
+          <li style="--i:8"><a href="#screen-9"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Projects</span></a></li>
+          <li style="--i:9"><a href="#screen-10"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Messages</span></a></li>
+          <li style="--i:10"><a href="#screen-11"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">My account</span></a></li>
+          <li style="--i:11"><a href="#screen-12"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Personal info</span></a></li>
+          <li style="--i:12"><a href="#screen-13"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Account preferences</span></a></li>
+          <li style="--i:13"><a href="#screen-14"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Account and app settings</span></a></li>
         </ol>
       </div>
       <div class="sc-list">
-      <article class="sc" id="screen-1" aria-labelledby="sc2">
+      <article class="sc" id="screen-1" aria-labelledby="sc1">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>01</span> / 09</p>
-            <h3 data-split id="sc2">Projects</h3>
+            <p class="sc-no"><span>01</span> / 14</p>
+            <h3 data-split id="sc1">Opening Alliwan</h3>
+            <p class="lead">The logo fills the screen while the platform loads, so it should last only as long as the loading does. People also arrive from a link to one ad, sent by a friend. That link has to survive this screen and the login after it.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Data accuracy</li><li class="chip">Empty states</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Navigation</li><li class="chip">Responsive layout</li></ul></dd></div>
             </dl>
             <p class="sc-count">5 test cases</p>
-            <ul class="cases" aria-label="Test cases for Projects"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each card shows the right project name, city and logo</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Opening a project shows only its own properties</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The property count matches the ads inside the project</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Adding or removing a property updates the count</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A project with 0 properties opens with a clear message</span></li></ul>
+            <ul class="cases" aria-label="Test cases for Opening Alliwan"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A first visit reaches the welcome screen, with no blank page before it</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A signed-in user goes to the map and skips the welcome screen</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A shared link opens its own ad after the logo</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>On a slow connection, the user gets the page or a clear message</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The logo and the name stay centered on a phone and on a wide screen</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/souq-02.webp" alt="Alliwan: Projects" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/souq-11.webp" alt="Alliwan: Opening Alliwan" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-2" aria-labelledby="sc3">
+      <article class="sc" id="screen-2" aria-labelledby="sc2">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>02</span> / 09</p>
-            <h3 data-split id="sc3">Property filters</h3>
+            <p class="sc-no"><span>02</span> / 14</p>
+            <h3 data-split id="sc2">Ways to sign in</h3>
+            <p class="lead">Six ways lead into the platform: mobile number, email, guest, Google, Apple and Facebook. The same person may use two of them on different days. A guest gets in with no account at all, so what a guest can do needs its own checks.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Katalon Studio</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">UI automation</li><li class="chip">Data-driven</li><li class="chip">Search</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Authentication</li><li class="chip">Right-to-left layout</li></ul></dd></div>
             </dl>
-            <p class="sc-count">7 test cases</p>
-            <ul class="cases" aria-label="Test cases for Property filters"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each filter returns only matching ads</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Filters used together return ads that match all of them</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The number on the button matches the ads shown (338)</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Choosing a city lists only its own districts</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Search finds an ad by its number or the phone number</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Saved filters and recent searches apply the same choices again</span></li><li class="case" style="--k:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Reset clears every choice and the active filters count</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Ways to sign in"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A guest can browse ads, and saving one asks for an account</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Cancelling Google, Apple or Facebook returns here with every choice</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The same email through Google and through Email opens one account</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A number typed with 07 or with +962 reaches the same account</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The language button turns this page to Arabic, right to left</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/souq-03.webp" alt="Alliwan: Property filters" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/souq-12.webp" alt="Alliwan: Ways to sign in" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-3" aria-labelledby="sc4">
+      <article class="sc" id="screen-3" aria-labelledby="sc3">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>03</span> / 09</p>
-            <h3 data-split id="sc4">Sorted by nearest</h3>
+            <p class="sc-no"><span>03</span> / 14</p>
+            <h3 data-split id="sc3">Map regions</h3>
+            <p class="lead">Home opens on the map, with a label for each governorate. I counted the labels and compared their places with the real map before testing anything inside them. Around Amman they sit very close, so I tested that area at several zoom levels.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Sorting</li><li class="chip">Geolocation</li><li class="chip">Data accuracy</li></ul></dd></div>
-            </dl>
-            <p class="sc-count">7 test cases</p>
-            <ul class="cases" aria-label="Test cases for Sorted by nearest"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Nearest orders the ads by real distance from the user</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Nearest shows a clear message when location is off</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Price and Recent each put the ads in the right order</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Changing the order keeps the active filters</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Price, rental period and area match the ad itself</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Details that do not apply are hidden, like bedrooms for a building</span></li><li class="case" style="--k:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Scrolling down shows no repeated or missing ads</span></li></ul>
-          </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/souq-04.webp" alt="Alliwan: Sorted by nearest" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
-        </div>
-      </article>
-      <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-4" aria-labelledby="sc5">
-        <div class="sc-in">
-          <div class="sc-text">
-            <p class="sc-no"><span>04</span> / 09</p>
-            <h3 data-split id="sc5">Favorites</h3>
-            <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Postman</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">API validation</li><li class="chip">Data persistence</li></ul></dd></div>
-            </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Favorites"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A saved ad appears here, and a removed one disappears</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each card shows the same details as the original ad</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Saving the same ad twice adds it only once</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Favorites are kept after signing out and back in</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>An ad deleted by its owner is handled without errors</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A clear message shows when there are no favorites</span></li></ul>
-          </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/souq-05.webp" alt="Alliwan: Favorites" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
-        </div>
-      </article>
-      <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-5" aria-labelledby="sc6">
-        <div class="sc-in">
-          <div class="sc-text">
-            <p class="sc-no"><span>05</span> / 09</p>
-            <h3 data-split id="sc6">Map regions</h3>
-            <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
               <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Geolocation</li><li class="chip">Map accuracy</li></ul></dd></div>
             </dl>
-            <p class="sc-count">7 test cases</p>
-            <ul class="cases" aria-label="Test cases for Map regions"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>All 12 governorates appear in the right place on the map</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Choosing a region opens the ads of that region only</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>For Rent and For Sell each show their own ads</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Zooming in separates labels that are close together</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The location button moves the map to the user's position</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Changing the map layer keeps the region and the filters</span></li><li class="case" style="--k:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The List button shows the same ads as the map</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Map regions"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>All 12 governorates can be read and chosen at the opening zoom</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A label opens ads from its own region, checked close to the borders</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>For Rent and For Sell never show an ad of the other kind</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The location button explains itself when permission was refused</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>List and Map show the same ads for the same region</span></li></ul>
           </div>
           <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/souq-06.webp" alt="Alliwan: Map regions" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-6" aria-labelledby="sc7">
+      <article class="sc" id="screen-4" aria-labelledby="sc4">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>06</span> / 09</p>
-            <h3 data-split id="sc7">Map filters</h3>
+            <p class="sc-no"><span>04</span> / 14</p>
+            <h3 data-split id="sc4">Map filters</h3>
+            <p class="lead">Inside a region, each pin carries a price. A pin in the wrong street sends someone to the wrong door, so I opened the pins and compared them with their ads. Then I moved the map and watched whether the number of ads kept up.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
               <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Geolocation</li><li class="chip">Map accuracy</li><li class="chip">Filtering</li></ul></dd></div>
             </dl>
-            <p class="sc-count">7 test cases</p>
-            <ul class="cases" aria-label="Test cases for Map filters"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each pin sits at the real location of its ad</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The price on each pin matches the ad it opens</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Only ads inside the border of the chosen region are shown</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Choosing Apartment, Villa or Studio keeps only that type</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The number of ads shown matches the pins on the map</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Moving or zooming the map updates the pins and the number</span></li><li class="case" style="--k:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Closing the region label brings back all regions</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Map filters"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each pin sits at the address in its ad and shows the same price</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>An ad just outside the border of Amman does not appear</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The text 2 of 2 shown matches the pins after moving and zooming</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Two ads in one building can both be opened</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Closing the Amman label keeps the property type that was chosen</span></li></ul>
           </div>
           <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/souq-07.webp" alt="Alliwan: Map filters" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-7" aria-labelledby="sc8">
+      <article class="sc" id="screen-5" aria-labelledby="sc5">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>07</span> / 09</p>
-            <h3 data-split id="sc8">Messages</h3>
+            <p class="sc-no"><span>05</span> / 14</p>
+            <h3 data-split id="sc5">Property filters</h3>
+            <p class="lead">Filters take a buyer from every ad on the platform to the few that fit. Testing every combination by hand is slow, so Katalon Studio runs them with sets of data. I kept the unusual ones for myself, such as a district left over from another city.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Postman</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li><li class="chip tool">Katalon Studio</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">UI automation</li><li class="chip">Data-driven</li><li class="chip">Search</li></ul></dd></div>
+            </dl>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Property filters"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each filter returns only matching ads</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Show 338 results opens a list of exactly 338 ads</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Changing the city clears a district that belongs to the old one</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Search finds an ad from its number and from the phone, with or without +962</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A saved filter returns with the same choices after signing in again</span></li></ul>
+          </div>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/souq-03.webp" alt="Alliwan: Property filters" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+        </div>
+      </article>
+      <div class="sc-line" aria-hidden="true"><i></i></div>
+      <article class="sc" id="screen-6" aria-labelledby="sc6">
+        <div class="sc-in">
+          <div class="sc-text">
+            <p class="sc-no"><span>06</span> / 14</p>
+            <h3 data-split id="sc6">Listings</h3>
+            <p class="lead">List shows the same ads as the map, one card for each. A villa, an office and a building have different details, so the card has to change with the type. The Map and + buttons float over the last card, which is where the layout can fail.</p>
+            <dl class="sc-meta">
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Data accuracy</li><li class="chip">Right-to-left layout</li><li class="chip">UI checks</li></ul></dd></div>
+            </dl>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Listings"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The price, period, rooms and area on a card match the ad inside</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Arabic and English addresses stay readable on the same list</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The last card scrolls clear of the Map and + buttons</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>An unusual price (1,000,000 JOD a month) reads in full on the card</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>An ad with no photo keeps its size and shows a clear placeholder</span></li></ul>
+          </div>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/souq-01.webp" alt="Alliwan: Listings" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+        </div>
+      </article>
+      <div class="sc-line" aria-hidden="true"><i></i></div>
+      <article class="sc" id="screen-7" aria-labelledby="sc7">
+        <div class="sc-in">
+          <div class="sc-text">
+            <p class="sc-no"><span>07</span> / 14</p>
+            <h3 data-split id="sc7">Sorted by nearest</h3>
+            <p class="lead">Results arrive as a list the user can sort in three ways. I measured the distances myself for Nearest and compared rental periods for Price, since a weekly farm and a monthly studio are different offers. Scrolling far down came last.</p>
+            <dl class="sc-meta">
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Sorting</li><li class="chip">Geolocation</li><li class="chip">Data accuracy</li></ul></dd></div>
+            </dl>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Sorted by nearest"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Nearest follows the real distance and changes when the user moves</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>With location off, Nearest explains why and keeps the last order</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A weekly price and a monthly price are labeled clearly when sorted</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A building shows its area and leaves out bedrooms, with no empty label</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A new ad published while scrolling causes no repeated card</span></li></ul>
+          </div>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/souq-04.webp" alt="Alliwan: Sorted by nearest" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+        </div>
+      </article>
+      <div class="sc-line" aria-hidden="true"><i></i></div>
+      <article class="sc" id="screen-8" aria-labelledby="sc8">
+        <div class="sc-in">
+          <div class="sc-text">
+            <p class="sc-no"><span>08</span> / 14</p>
+            <h3 data-split id="sc8">Favorites</h3>
+            <p class="lead">A saved ad keeps changing after it is saved: the price moves, or the owner deletes it. I used two accounts, one as the buyer and one as the owner, and changed the ad from the other side. The list had to follow every time.</p>
+            <dl class="sc-meta">
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li><li class="chip tool">Postman</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">API validation</li><li class="chip">Data persistence</li></ul></dd></div>
+            </dl>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Favorites"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A saved ad appears here, and a removed one disappears</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A price changed by the owner shows the new price here</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>An ad deleted by its owner leaves a clear state, with no error</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Saving the same ad from the list and the map adds it once</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Saved ads follow the account to another browser</span></li></ul>
+          </div>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/souq-05.webp" alt="Alliwan: Favorites" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+        </div>
+      </article>
+      <div class="sc-line" aria-hidden="true"><i></i></div>
+      <article class="sc" id="screen-9" aria-labelledby="sc9">
+        <div class="sc-in">
+          <div class="sc-text">
+            <p class="sc-no"><span>09</span> / 14</p>
+            <h3 data-split id="sc9">Projects</h3>
+            <p class="lead">A project groups properties under one name. The card says how many properties are inside, so I counted the ads behind it. Irbid Hills has none, which gave me a real empty state to test.</p>
+            <dl class="sc-meta">
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Data accuracy</li><li class="chip">Empty states</li></ul></dd></div>
+            </dl>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Projects"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Al Rawabi shows 5 properties and opens a list of exactly 5</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A project with 0 properties opens with a message and a way back</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Hiding an ad lowers the number on its project card</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Every property inside belongs to the city shown on the card</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Going back returns to the same place in the list</span></li></ul>
+          </div>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/souq-02.webp" alt="Alliwan: Projects" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+        </div>
+      </article>
+      <div class="sc-line" aria-hidden="true"><i></i></div>
+      <article class="sc" id="screen-10" aria-labelledby="sc10">
+        <div class="sc-in">
+          <div class="sc-text">
+            <p class="sc-no"><span>10</span> / 14</p>
+            <h3 data-split id="sc10">Messages</h3>
+            <p class="lead">Chat is where a visit gets arranged, and it carries private details. I tested the order of messages with two accounts at the same time. In Postman, I also asked for a conversation that belonged to someone else.</p>
+            <dl class="sc-meta">
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li><li class="chip tool">Postman</li></ul></dd></div>
               <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">API validation</li><li class="chip">Access control</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Messages"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Messages are sent and received in the right order</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A new message moves its conversation to the top</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The date and time match the last message</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Search finds a conversation by the person's name</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A message sent with no connection is not lost or sent twice</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A user cannot open a conversation that is not theirs</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Messages"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Messages are sent and received in the right order</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A user who asks for the conversation of others is refused</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A message sent with a weak connection arrives once or can be sent again</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A new message moves its conversation to the top with the right time</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A chat about a deleted ad still opens and says the ad is gone</span></li></ul>
           </div>
           <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/souq-08.webp" alt="Alliwan: Messages" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-8" aria-labelledby="sc9">
+      <article class="sc" id="screen-11" aria-labelledby="sc11">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>08</span> / 09</p>
-            <h3 data-split id="sc9">My account</h3>
+            <p class="sc-no"><span>11</span> / 14</p>
+            <h3 data-split id="sc11">My account</h3>
+            <p class="lead">The account page holds the plan, the password and the hidden ads. I followed each change past this page to the place where it should show. Signing out was tested with the back button too, because a shared computer keeps the last page.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
               <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">End-to-end</li><li class="chip">Access control</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for My account"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each item in the list opens its own page</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Changes to personal info are saved and shown after signing in again</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>After a password change, only the new password works</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>An ad the user hides leaves the results and appears in Hidden Ads</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Upgrade opens the seller plans, and Current Plan shows the right one</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Account pages cannot be opened after signing out</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for My account"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>After a password change, the old one is refused on every device</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A hidden ad leaves the list, the map and the project number</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>After signing out, the back button shows no personal data</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Current Plan shows the new plan only after the upgrade is complete</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A phone number already used by another account is refused</span></li></ul>
           </div>
           <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/souq-09.webp" alt="Alliwan: My account" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-9" aria-labelledby="sc10">
+      <article class="sc" id="screen-12" aria-labelledby="sc12">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>09</span> / 09</p>
-            <h3 data-split id="sc10">Account and app settings</h3>
+            <p class="sc-no"><span>12</span> / 14</p>
+            <h3 data-split id="sc12">Personal info</h3>
+            <p class="lead">This page holds the name, the photo and the contact details of the account. Each row is edited alone, so changing one must leave the others as they were. Bio and both mobile numbers are still empty here, which gives a real empty state to test.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Input validation</li><li class="chip">Data consistency</li></ul></dd></div>
+            </dl>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Personal info"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A new name also changes in the welcome line and in old chats</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A long name and an Arabic name are saved exactly as typed</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A new email replaces the old one only after it is confirmed</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The same number cannot fill both mobile fields</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A file that is not an image is refused as a photo, with a reason</span></li></ul>
+          </div>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/souq-13.webp" alt="Alliwan: Personal info" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+        </div>
+      </article>
+      <div class="sc-line" aria-hidden="true"><i></i></div>
+      <article class="sc" id="screen-13" aria-labelledby="sc13">
+        <div class="sc-in">
+          <div class="sc-text">
+            <p class="sc-no"><span>13</span> / 14</p>
+            <h3 data-split id="sc13">Account preferences</h3>
+            <p class="lead">Further down are the country, the user type and Delete Account. Two user types are already too long for their line, which is a useful case for the layout. Deleting the account is the riskiest action on the page, so it gets the strictest checks.</p>
+            <dl class="sc-meta">
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Data consistency</li><li class="chip">UI checks</li></ul></dd></div>
+            </dl>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Account preferences"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Delete Account asks first, and Cancel changes nothing</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>After deletion, the ads of the user leave the list and the map</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A second browser that was signed in is signed out after deletion</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Every chosen user type can be read in full when its row is opened</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A new country leaves the saved mobile numbers as they were</span></li></ul>
+          </div>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/souq-14.webp" alt="Alliwan: Account preferences" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+        </div>
+      </article>
+      <div class="sc-line" aria-hidden="true"><i></i></div>
+      <article class="sc" id="screen-14" aria-labelledby="sc14">
+        <div class="sc-in">
+          <div class="sc-text">
+            <p class="sc-no"><span>14</span> / 14</p>
+            <h3 data-split id="sc14">Account and app settings</h3>
+            <p class="lead">Language and notifications change the whole platform from one place. I switched to Arabic and went through the main flow again, watching prices, numbers and phone digits. Notifications were checked both on and off, from a second account.</p>
+            <dl class="sc-meta">
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
               <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Localization</li><li class="chip">Right-to-left layout</li></ul></dd></div>
             </dl>
             <p class="sc-count">5 test cases</p>
-            <ul class="cases" aria-label="Test cases for Account and app settings"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Turning notifications off stops them, and turning them on brings them back</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Changing the language updates every page, menu and button</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Arabic turns the layout right to left with no cut text</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Prices, dates and numbers stay correct in both languages</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The chosen language and notification setting are kept after a restart</span></li></ul>
+            <ul class="cases" aria-label="Test cases for Account and app settings"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Arabic turns every page right to left, including the filters and the map</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Phone numbers and prices keep their order inside Arabic text</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>With notifications off, a new message arrives silently in the chat</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Turning them on again sends nothing old</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Both choices are kept after signing out and in</span></li></ul>
           </div>
           <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/souq-10.webp" alt="Alliwan: Account and app settings" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       </div>
     </div></div>
-    <div class="wrap">
-      <div class="jira reveal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <div><h3>Every defect managed in Jira</h3><p>Defects from all of these screens were managed in Jira, and I verified the fixes.</p></div>
-      </div>
-    </div>
   </section>
 
   <div class="end">

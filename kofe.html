@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KOFE App: QA case study, Mousa Dar Ali</title>
-<meta name="description" content="How Mousa Dar Ali tested KOFE App, a coffee ordering and payment app for iOS and Android: end-to-end journeys, Katalon Studio mobile automation, Postman API testing and automation, geolocation checks and Jira defect tracking.">
+<meta name="description" content="How Mousa Dar Ali tested KOFE App, a coffee ordering and payment app for iOS and Android: end-to-end journeys, TestRail test cases, Katalon Studio mobile automation, Postman API testing, geolocation checks and Jira defect tracking.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://mousadarali.github.io/Mousa-Dar-Ali-QA/kofe.html">
 <meta property="og:title" content="KOFE App: QA case study, Mousa Dar Ali">
-<meta property="og:description" content="How Mousa Dar Ali tested KOFE App, a coffee ordering and payment app for iOS and Android: end-to-end journeys, Katalon Studio mobile automation, Postman API testing and automation, geolocation checks and Jira defect tracking.">
+<meta property="og:description" content="How Mousa Dar Ali tested KOFE App, a coffee ordering and payment app for iOS and Android: end-to-end journeys, TestRail test cases, Katalon Studio mobile automation, Postman API testing, geolocation checks and Jira defect tracking.">
 <meta property="og:image" content="https://mousadarali.github.io/Mousa-Dar-Ali-QA/share/kofe.jpg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1254">
@@ -27,11 +27,12 @@
 <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 <nav id="nav" aria-label="Main">
   <i class="nav-glass" aria-hidden="true"></i>
-  <a href="index.html" class="logo" aria-label="Mousa, home page">Mousa<span class="dot">.</span></a>
+  <a href="#top" class="logo" aria-label="Mousa, top of this page">Mousa<span class="dot">.</span></a>
   <div class="nav-links">
     <a href="#screen-1">What I tested</a>
   </div>
   <div class="nav-right">
+    <a href="index.html#kofe" class="nav-cta nav-cv nav-all">All projects</a>
     <a href="Mousa_Dar_Ali_QA_Automation_Engineer_CV.pdf" download="Mousa_Dar_Ali_QA_Automation_Engineer_CV.pdf" class="nav-cta nav-cv" aria-label="Download CV"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> CV</a>
   </div>
 </nav>
@@ -43,41 +44,41 @@
       <div class="meta" data-in style="--i:0"><span>iOS &amp; Android</span><span>May 2024 to Jan 2025</span><span>Freelance</span></div>
       <h1 data-split>KOFE App</h1>
       <p class="role" data-in style="--i:2">QA Engineer, case study</p>
-      <p class="lead" data-in style="--i:3">A coffee ordering and payment app. I tested it <b>from choosing a drink to payment</b>: end-to-end and cross-platform testing, mobile automation with <b>Katalon Studio</b>, API testing and automation with <b>Postman</b>, and defect tracking in <b>Jira</b>.</p>
+      <p class="lead" data-in style="--i:3">KOFE is a coffee app for iOS and Android. People find a shop nearby, <b>order ahead</b> for the counter or the car, choose their drink and extras, and <b>pay in the app</b>. Each order adds <b>beans</b> to a loyalty card, and beans turn into free drinks and discounts.</p>
       <div class="actions" data-in style="--i:4">
         <a class="btn solid" href="https://apps.apple.com/jo/app/kofe/id6738706225" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Store</a>
         <a class="btn" href="#how-h">See how I tested it<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       </div>
       <p class="stat" data-in style="--i:5"><strong>Orders and payments</strong>tested from choosing a drink to the payment result</p>
     </div>
-    <div class="phone-stage" aria-hidden="true"><div class="phone"><div class="screen" data-more="screens/kofe-02.webp screens/kofe-03.webp screens/kofe-04.webp screens/kofe-05.webp screens/kofe-06.webp screens/kofe-07.webp screens/kofe-08.webp"><img class="on" src="screens/kofe-01.webp" alt="" width="600" height="1246"></div></div></div>
+    <div class="phone-stage" aria-hidden="true"><div class="phone"><div class="screen" data-more="screens/kofe-08.webp screens/kofe-03.webp screens/kofe-04.webp screens/kofe-09.webp screens/kofe-07.webp screens/kofe-05.webp screens/kofe-06.webp screens/kofe-02.webp"><img class="on" src="screens/kofe-01.webp" alt="" width="600" height="1246"></div></div></div>
   </div>
 
   <section aria-labelledby="brief-h">
     <div class="wrap">
-      <p class="kicker reveal">The app in brief</p>
-      <h2 id="brief-h" data-split>Order ahead, pay in the app, earn free coffee</h2>
-      <p class="intro" data-lit>People find a coffee shop nearby, order before they arrive and pay in the app. Every order adds beans, and beans turn into free drinks. I tested that journey on both platforms.</p>
+      <p class="kicker reveal">How the work ran</p>
+      <h2 id="brief-h" data-split>From the requirement to the verified fix</h2>
+      <p class="intro" data-lit>One order touches the app, the payment, the shop and the beans. I tested each link alone, then the whole chain, since a fault can hide between two parts that both work.</p>
       <ul class="features">
-        <li><h3>Ordering ahead</h3><p>Counter pickup or car pickup, from the shop they choose.</p></li>
-        <li><h3>Drinks and extras</h3><p>Extras, quantity and a special request for each drink.</p></li>
-        <li><h3>Payment</h3><p>Checkout in the app, with discount codes.</p></li>
-        <li><h3>Beans and rewards</h3><p>Beans collected with every order, then redeemed for drinks.</p></li>
-        <li><h3>Loyalty cards</h3><p>A card for each shop, with its own tiers.</p></li>
-        <li><h3>Shops nearby</h3><p>Distance, branches and a map.</p></li>
+        <li><h3>Following one order</h3><p>I drew the path of an order from the shop to the beans, and noted what each step must save.</p></li>
+        <li><h3>Cases in TestRail</h3><p>For every step I wrote a good path, a refused path and an interrupted path, all with the expected balance.</p></li>
+        <li><h3>Orders in Postman</h3><p>I sent orders and payments to the API and checked the total, the status and the beans in each response.</p></li>
+        <li><h3>Order to payment in Katalon</h3><p>Katalon Studio runs the main journey on the phone, from choosing a drink to the payment.</p></li>
+        <li><h3>Interruptions by hand</h3><p>Calls, a lost connection and a closed app need a person at the right second, so I tested those myself.</p></li>
+        <li><h3>Money first in Jira</h3><p>Anything that touched a payment or a balance got the highest severity. I retested it with a full new order.</p></li>
       </ul>
     </div>
   </section>
 
   <section aria-labelledby="care-h">
     <div class="wrap">
-      <p class="kicker reveal">What needed the most care</p>
+      <p class="kicker reveal">Bugs, from the first sign to the retest</p>
       <h2 id="care-h" data-split>Where a mistake costs someone money</h2>
       <ul class="care">
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>01</span></span><h3 data-split>Payments</h3><p class="care-p">A payment must never be taken twice, or taken without an order. I validated the journey from the product to checkout and payment, and tested the payments API with Postman.</p></li>
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>02</span></span><h3 data-split>Beans and rewards</h3><p class="care-p">Beans work like money inside the app. The balance has to be exact after every order and every reward.</p></li>
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>03</span></span><h3 data-split>Shop locations and distance</h3><p class="care-p">People choose a shop by how close it is. I verified the store locations on the map and the accuracy of the distance.</p></li>
-        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>04</span></span><h3 data-split>The same app on iOS and Android</h3><p class="care-p">I automated mobile test scenarios with Katalon Studio, and tested the app across both platforms.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>01</span></span><h3 data-split>A payment was taken with no order</h3><p class="care-p">Closing the app while the payment was running left a charge, and the shop never received the order. I found it by interrupting each step and comparing payments with orders in the API. The customer pays and waits for nothing. For the retest I repeated every interruption: one payment, one order.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>02</span></span><h3 data-split>A second quick slide took the beans again</h3><p class="care-p">Sliding twice on a free drink took 50 beans in place of 25. I found it by repeating the gesture before the first answer came back. The customer loses a reward they had earned. I verified the fix with fast slides on a slow connection, and 210 beans became 185 every time.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>03</span></span><h3 data-split>Extras were counted once for two drinks</h3><p class="care-p">With two drinks and an extra shot, the total added the extra for one drink only. I found it by working out the price by hand for each quantity. The shop loses money on every such order. The fix passed when the item page, the cart and the payment showed the same total.</p></li>
+        <li class="reveal care-row"><span class="care-no" aria-hidden="true"><span>04</span></span><h3 data-split>The list kept distances from the old place</h3><p class="care-p">After moving to another area, the nearby list still showed the first distances. I found it by changing the location while the app was in the background. People would walk to a shop that is no longer the closest. I verified the fix by returning to the app from different places.</p></li>
       </ul>
     </div>
   </section>
@@ -86,140 +87,177 @@
     <div class="wrap">
       <p class="kicker reveal">How I tested it, screen by screen</p>
       <h2 id="how-h" data-split>Each screen, and the test cases I prepared for it</h2>
-      <p class="intro" data-lit>For every screen: the tools I used, the kinds of testing it needed, and the test cases that cover what you can see on it.</p>
+      <p class="intro" data-lit>The screens follow the order people use the app. For each one: what mattered on it, the tools I used, the kinds of testing it needed, and the test cases for what you can see.</p>
     </div>
     <div class="wrap"><div class="sc-grid">
-      <div class="rail" role="navigation" aria-label="Screens of KOFE App" style="--n:7">
+      <div class="rail" role="navigation" aria-label="Screens of KOFE App" style="--n:9">
         <ol>
-          <li style="--i:0"><a href="#screen-1"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Order, earn and redeem</span></a></li>
-          <li style="--i:1"><a href="#screen-2"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Order ahead</span></a></li>
-          <li style="--i:2"><a href="#screen-3"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Choosing a coffee</span></a></li>
-          <li style="--i:3"><a href="#screen-4"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Rewards balance</span></a></li>
-          <li style="--i:4"><a href="#screen-5"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Redeeming a free drink</span></a></li>
+          <li style="--i:0"><a href="#screen-1"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Home</span></a></li>
+          <li style="--i:1"><a href="#screen-2"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Coffee shops nearby</span></a></li>
+          <li style="--i:2"><a href="#screen-3"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Order ahead</span></a></li>
+          <li style="--i:3"><a href="#screen-4"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Choosing a coffee</span></a></li>
+          <li style="--i:4"><a href="#screen-5"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Offers and order status</span></a></li>
           <li style="--i:5"><a href="#screen-6"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Loyalty cards</span></a></li>
-          <li style="--i:6"><a href="#screen-7"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Coffee shops nearby</span></a></li>
+          <li style="--i:6"><a href="#screen-7"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Rewards balance</span></a></li>
+          <li style="--i:7"><a href="#screen-8"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Redeeming a free drink</span></a></li>
+          <li style="--i:8"><a href="#screen-9"><i class="rail-pt" aria-hidden="true"></i><span class="rail-name">Order, earn and redeem</span></a></li>
         </ol>
       </div>
       <div class="sc-list">
-      <article class="sc" id="screen-1" aria-labelledby="sc2">
+      <article class="sc" id="screen-1" aria-labelledby="sc1">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>01</span> / 07</p>
-            <h3 data-split id="sc2">Order, earn and redeem</h3>
+            <p class="sc-no"><span>01</span> / 09</p>
+            <h3 data-split id="sc1">Home</h3>
+            <p class="lead">Home gathers the search, four shortcuts and the shops around the user. Almost everything on it leads to another screen, so each path has to be followed there and back. The location at the top decides what the rest of the page shows.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Katalon Studio</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">End-to-end</li><li class="chip">UI automation</li><li class="chip">Payment flow</li><li class="chip">Cross-platform</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Navigation</li><li class="chip">Geolocation</li></ul></dd></div>
             </dl>
             <p class="sc-count">5 test cases</p>
-            <ul class="cases" aria-label="Test cases for Order, earn and redeem"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>An order goes from choosing a drink to payment</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The beans earned appear in the balance of the right shop</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A failed or cancelled payment adds no beans</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Closing the app during payment does not charge twice</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The same journey gives the same result on iOS and Android</span></li></ul>
+            <ul class="cases" aria-label="Test cases for Home"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Pickup, Speciality, Curb side and Offers each open their own list</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The branches on a card (4 and 2) match the page of the shop</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Changing the location updates Top Picks and the map together</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A banner opens its own offer, and an expired one disappears</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A search with no result says so and keeps the word that was typed</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/kofe-02.webp" alt="KOFE App: Order, earn and redeem" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/kofe-01.webp" alt="KOFE App: Home" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-2" aria-labelledby="sc3">
+      <article class="sc" id="screen-2" aria-labelledby="sc2">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>02</span> / 07</p>
-            <h3 data-split id="sc3">Order ahead</h3>
+            <p class="sc-no"><span>02</span> / 09</p>
+            <h3 data-split id="sc2">Coffee shops nearby</h3>
+            <p class="lead">Ordering starts with choosing a shop, and most people take the closest one. I compared the distances with the real map, then moved and checked them again. A shop with no rating yet was useful for testing what the card does with missing data.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Postman</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Geolocation</li><li class="chip">Map accuracy</li></ul></dd></div>
+            </dl>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Coffee shops nearby"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Brew &amp; Bond at 0.41 km matches the real distance from the user</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Coming back to the app in a new place updates the order and distances</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Show Branches (4 and 3) opens exactly that number on the map</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A shop with no rating shows dashes, never a zero</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>With location refused, a shop can still be found by name</span></li></ul>
+          </div>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/kofe-08.webp" alt="KOFE App: Coffee shops nearby" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+        </div>
+      </article>
+      <div class="sc-line" aria-hidden="true"><i></i></div>
+      <article class="sc" id="screen-3" aria-labelledby="sc3">
+        <div class="sc-in">
+          <div class="sc-text">
+            <p class="sc-no"><span>03</span> / 09</p>
+            <h3 data-split id="sc3">Order ahead</h3>
+            <p class="lead">The customer picks the counter or the car here, and the shop prepares the order from that choice. I followed both types to the other side to see what the shop receives. The payment result had to be clear even when the bank said no.</p>
+            <dl class="sc-meta">
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li><li class="chip tool">Postman</li></ul></dd></div>
               <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">API validation</li><li class="chip">Payment flow</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Order ahead"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Counter pickup and car pickup reach the shop as the right type</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Only shops that offer car pickup appear under Curb side</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Accepted, declined and cancelled payments show the right result</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The discount code lowers the total by the right amount (1%)</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Order Again brings back the same shop and items</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The number of Caffeinators available is right for each shop</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Order ahead"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Accepted, declined and cancelled payments show the right result</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Counter and car pickup reach the shop with the right type</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A shop that closes while the cart is open refuses the order before payment</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A discount code is applied once and removed with its item</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Order Again uses the prices of today</span></li></ul>
           </div>
           <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/kofe-03.webp" alt="KOFE App: Order ahead" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-3" aria-labelledby="sc4">
+      <article class="sc" id="screen-4" aria-labelledby="sc4">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>03</span> / 07</p>
+            <p class="sc-no"><span>04</span> / 09</p>
             <h3 data-split id="sc4">Choosing a coffee</h3>
+            <p class="lead">Extras, quantity and a special request meet on one page, and each of them can change the price or the drink. I worked out the totals by hand for several combinations. The special request was tested in Arabic and English, since a person has to read it.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
               <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Calculations</li><li class="chip">Boundary values</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Choosing a coffee"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The photo, name and description match the chosen drink</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Extras and quantity together give the right total</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The quantity cannot go below 1</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A special request reaches the shop in Arabic and in English</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The cart keeps the chosen extras, quantity and request</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Closing the page adds nothing to the cart</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Choosing a coffee"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Extras are multiplied by the quantity here, in the cart and at payment</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The quantity stops at 1, and removing the item is a separate action</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>An Arabic special request reaches the shop complete, with line breaks</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Changing the branch updates what is available before adding to the cart</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The same drink with other extras is added as its own line</span></li></ul>
           </div>
           <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/kofe-04.webp" alt="KOFE App: Choosing a coffee" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-4" aria-labelledby="sc5">
+      <article class="sc" id="screen-5" aria-labelledby="sc5">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>04</span> / 07</p>
-            <h3 data-split id="sc5">Rewards balance</h3>
+            <p class="sc-no"><span>05</span> / 09</p>
+            <h3 data-split id="sc5">Offers and order status</h3>
+            <p class="lead">This picture shows the moment after an order, with a message on the home page and offers around it. The message has to tell the truth about the payment. The offers have to give the same discount at checkout that they show here.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Postman</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">API validation</li><li class="chip">Boundary values</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Payment flow</li><li class="chip">Data consistency</li><li class="chip">Boundary values</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Rewards balance"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>One bean is added per 0.1 JOD (checked at 0.09, 0.10 and 0.11)</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The balance matches the user data in the API</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Beans left for the Silver Card stay correct after redeeming</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each reward shows its right name and bean cost</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A reward above the balance cannot be taken (300 with 210)</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The history lists earned and used beans in date order</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Offers and order status"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Your order has been placed appears once, after the payment is accepted</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>View Order opens the right order with its current status</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The discount on a banner is the one taken at checkout</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>An offer that ends while the app is open is refused with a reason</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The number available at each shop matches the list inside it</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/kofe-05.webp" alt="KOFE App: Rewards balance" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/kofe-09.webp" alt="KOFE App: Offers and order status" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-5" aria-labelledby="sc6">
+      <article class="sc" id="screen-6" aria-labelledby="sc6">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>05</span> / 07</p>
-            <h3 data-split id="sc6">Redeeming a free drink</h3>
+            <p class="sc-no"><span>06</span> / 09</p>
+            <h3 data-split id="sc6">Loyalty cards</h3>
+            <p class="lead">Each shop has its own card, so beans from one must never appear in another. I placed orders in two shops and followed both balances. The tier change was tested one bean below its limit and exactly on it.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Boundary values</li><li class="chip">Interruptions</li></ul></dd></div>
-            </dl>
-            <p class="sc-count">7 test cases</p>
-            <ul class="cases" aria-label="Test cases for Redeeming a free drink"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A full slide redeems the reward, and a partial slide does not</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The right number of beans is taken (210 becomes 185)</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Exactly 25 beans is enough, and 24 is not</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Sliding twice quickly takes the beans only once</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Losing the connection never takes beans without a reward</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The redeemed drink can be used once on the checkout page</span></li><li class="case" style="--k:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Closing the window keeps the balance the same</span></li></ul>
-          </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/kofe-06.webp" alt="KOFE App: Redeeming a free drink" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
-        </div>
-      </article>
-      <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-6" aria-labelledby="sc7">
-        <div class="sc-in">
-          <div class="sc-text">
-            <p class="sc-no"><span>06</span> / 07</p>
-            <h3 data-split id="sc7">Loyalty cards</h3>
-            <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
               <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Boundary values</li><li class="chip">Calculations</li></ul></dd></div>
             </dl>
-            <p class="sc-count">6 test cases</p>
-            <ul class="cases" aria-label="Test cases for Loyalty cards"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each shop shows its own card, beans and tier</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The tier changes at the exact number of beans, not one before</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The beans value of the tier (X2) is applied to the next order</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Beans left for the next tier go down after each order</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each tier shows its own name and color</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Opening a card shows the rewards of that shop</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Loyalty cards"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Beans from one shop never change the card of another</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Silver starts at its exact number, and one bean below stays on the old tier</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The X2 value applies from the next order after the upgrade and leaves old orders alone</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A cancelled order takes its beans back, and the tier follows</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Cards keep their beans after signing in on a new phone</span></li></ul>
           </div>
           <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/kofe-07.webp" alt="KOFE App: Loyalty cards" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       <div class="sc-line" aria-hidden="true"><i></i></div>
-      <article class="sc" id="screen-7" aria-labelledby="sc8">
+      <article class="sc" id="screen-7" aria-labelledby="sc7">
         <div class="sc-in">
           <div class="sc-text">
-            <p class="sc-no"><span>07</span> / 07</p>
-            <h3 data-split id="sc8">Coffee shops nearby</h3>
+            <p class="sc-no"><span>07</span> / 09</p>
+            <h3 data-split id="sc7">Rewards balance</h3>
+            <p class="lead">Beans work like money, so I treated this balance as an account. Every order and reward had to explain the number, and the history had to add up to it. The rule of one bean per 0.1 JOD gave me clear limits to test.</p>
             <dl class="sc-meta">
-              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">Manual</li></ul></dd></div>
-              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Geolocation</li><li class="chip">Map accuracy</li></ul></dd></div>
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li><li class="chip tool">Postman</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">API validation</li><li class="chip">Boundary values</li></ul></dd></div>
             </dl>
-            <p class="sc-count">7 test cases</p>
-            <ul class="cases" aria-label="Test cases for Coffee shops nearby"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The distance shown matches the real distance to the shop</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The list goes from the nearest shop to the farthest</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A new location updates the shops and distances</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A clear message shows when location is off</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Show Branches lists the right number of branches (4 and 3)</span></li><li class="case" style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Each branch appears in the right place on the map</span></li><li class="case" style="--k:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A shop with no rating shows dashes, not a zero</span></li></ul>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Rewards balance"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The balance matches the user data in the API</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Orders just under and exactly on 0.1 JOD give 0 and 1 bean</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The history, added line by line, gives 210</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>With 210 beans, the reward for 300 stays closed</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>464 more beans to Silver goes down by the beans of the next order</span></li></ul>
           </div>
-          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/kofe-08.webp" alt="KOFE App: Coffee shops nearby" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/kofe-05.webp" alt="KOFE App: Rewards balance" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+        </div>
+      </article>
+      <div class="sc-line" aria-hidden="true"><i></i></div>
+      <article class="sc" id="screen-8" aria-labelledby="sc8">
+        <div class="sc-in">
+          <div class="sc-text">
+            <p class="sc-no"><span>08</span> / 09</p>
+            <h3 data-split id="sc8">Redeeming a free drink</h3>
+            <p class="lead">One slide spends 25 beans, so a mistake here costs the customer a drink. I tested the slide itself first: half a slide, two quick ones and one with no connection. Then I took the free drink to the checkout to see that it could be used only once.</p>
+            <dl class="sc-meta">
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">Functional</li><li class="chip">Boundary values</li><li class="chip">Interruptions</li></ul></dd></div>
+            </dl>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Redeeming a free drink"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Two quick slides take 25 beans once (210 becomes 185)</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A half slide or a closed window leaves the balance at 210</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>25 beans is enough, and 24 is refused</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>If the connection drops, beans and reward are both kept or both changed</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>The free drink lowers one checkout and cannot be used again</span></li></ul>
+          </div>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/kofe-06.webp" alt="KOFE App: Redeeming a free drink" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
+        </div>
+      </article>
+      <div class="sc-line" aria-hidden="true"><i></i></div>
+      <article class="sc" id="screen-9" aria-labelledby="sc9">
+        <div class="sc-in">
+          <div class="sc-text">
+            <p class="sc-no"><span>09</span> / 09</p>
+            <h3 data-split id="sc9">Order, earn and redeem</h3>
+            <p class="lead">With each part tested, I ran the full journey this picture describes: order, pay, earn and redeem. Katalon Studio covers the main path from the drink to the payment. I repeated it by hand with interruptions, on iOS and Android.</p>
+            <dl class="sc-meta">
+              <div><dt>Tools</dt><dd><ul class="chips"><li class="chip tool">TestRail</li><li class="chip tool">Katalon Studio</li></ul></dd></div>
+              <div><dt>Test types</dt><dd><ul class="chips"><li class="chip">End-to-end</li><li class="chip">UI automation</li><li class="chip">Payment flow</li><li class="chip">Cross-platform</li></ul></dd></div>
+            </dl>
+            <p class="sc-count">5 test cases</p>
+            <ul class="cases" aria-label="Test cases for Order, earn and redeem"><li class="case" style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>An order goes from choosing a drink to payment</span></li><li class="case" style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>One order adds its beans once, on the card of the right shop</span></li><li class="case" style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>A failed or refunded payment leaves the balance as it was</span></li><li class="case" style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Closing the app during payment gives one charge and one order</span></li><li class="case" style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>iOS and Android end the same journey with the same balance</span></li></ul>
+          </div>
+          <figure class="sc-shot"><div class="sc-face"><div class="sc-screen"><img src="screens/kofe-02.webp" alt="KOFE App: Order, earn and redeem" width="600" height="1246" loading="lazy" decoding="async"></div></div></figure>
         </div>
       </article>
       </div>
     </div></div>
-    <div class="wrap">
-      <div class="jira reveal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <div><h3>Every defect tracked in Jira</h3><p>Defects from all of these screens were reported and tracked in Jira.</p></div>
-      </div>
-    </div>
   </section>
 
   <div class="end">
