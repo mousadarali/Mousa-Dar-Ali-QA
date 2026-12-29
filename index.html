@@ -857,35 +857,30 @@
 
   /* ================= all app screens, skills board, contact light ================= */
 
-  /* ---------- skills: four columns, two rows, divided by the page's own hairlines ---------- */
-  .skill-grid{ --line:var(--border); position:relative; border-bottom:1px solid var(--line); }
-  .skill-row{ position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
-  .skill-row::before{ content:""; position:absolute; inset:0 0 auto; height:1px; background:var(--line); transform-origin:0 50%; transform:scaleX(var(--lx,1)); }
-  .skill-col{ position:relative; padding:34px 28px 40px; }
-  .skill-col:first-child{ padding-left:0; }
-  .skill-col:last-child{ padding-right:0; }
-  .skill-col + .skill-col::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:1px; background:var(--line); transform-origin:50% 0; transform:scaleY(var(--ly,1)); }
-  .skill-col h3{ font:700 21px/1.2 'Manrope',sans-serif; letter-spacing:-.02em; color:#f1f1f5; }
-  .skill-tool{ margin-top:6px; font-size:15px; font-weight:500; color:var(--accent-2); }
-  .skill-col ul{ list-style:none; margin-top:22px; display:grid; gap:12px; }
-  .skill-col h3 + ul{ margin-top:52px; }
-  @media (max-width:560px){ .skill-col h3 + ul{ margin-top:18px; } }
-  .skill-col li{ display:flex; align-items:flex-start; gap:10px; font-size:15.5px; line-height:1.45; color:#c9cad4; transition:color .2s ease; }
-  .ok{ flex:none; width:16px; height:16px; margin-top:3px; color:#7c7e8b; transition:color .2s ease; }
-  .ok path{ stroke-dasharray:1; stroke-dashoffset:0; }
-  @media (hover:hover) and (pointer:fine){ .skill-col li:hover{ color:#fff; } .skill-col li:hover .ok{ color:var(--accent); } }
-  @media (max-width:1080px) and (min-width:861px){ .skill-col{ padding-inline:20px; } .skill-col li{ font-size:15px; } }
+  /* ---------- skills: one row per area, the name on the left and its skills beside it in three columns ---------- */
+  .kits{ border-bottom:1px solid var(--border); }
+  .kit{ position:relative; display:grid; grid-template-columns:210px minmax(0,1fr); gap:24px; padding:26px 0 28px; font:600 16.5px/1.45 'Manrope',sans-serif; letter-spacing:-.015em; }
+  .kit-line{ position:absolute; inset:0 0 auto; height:1px; background:var(--border); }
+  /* the same light that runs along the line in the certificate cards */
+  .kit-line.go::before{ content:""; position:absolute; left:0; top:0; width:34%; height:1px; opacity:0; background:linear-gradient(90deg,transparent,#6db3ff 80%,#fff); animation:chipLight 1s cubic-bezier(.65,0,.35,1) var(--d,0s) both; }
+  .kit h3{ font:700 24px/1.2 'Manrope',sans-serif; letter-spacing:-.03em; color:var(--accent); }
+  .kit-name p{ margin-top:5px; font:500 15px/1.4 'Inter',sans-serif; letter-spacing:0; color:var(--text-dim); }
+  .kit ul{ list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px 24px; align-content:start; padding-top:3px; }
+  .kit[data-two] ul{ grid-template-columns:calc((100% - 48px) / 3) minmax(0,1fr); }
+  .kit li{ color:#f1f1f5; }
+  @media (max-width:1180px){ .kit ul, .kit[data-two] ul{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width:860px){
-    .skill-row{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .skill-col:nth-child(odd){ padding-left:0; } .skill-col:nth-child(even){ padding-right:0; }
-    .skill-col:nth-child(3)::before{ display:none; }
-    .skill-col:nth-child(n+3){ border-top:1px solid var(--line); }
+    .kit{ grid-template-columns:minmax(0,1fr); gap:12px; padding:22px 0 24px; }
+    .kit-name{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; }
+    .kit-name p{ margin:0; font-size:14.5px; }
+    .kit ul{ padding:0; }
   }
-  @media (max-width:560px){
-    .skill-row{ grid-template-columns:minmax(0,1fr); }
-    .skill-col{ padding:28px 0 30px; }
-    .skill-col + .skill-col::before{ display:none; }
-    .skill-col + .skill-col{ border-top:1px solid var(--line); }
+  @media (max-width:640px){
+    /* the dot belongs to the skill after it. At the start of a line it falls outside the clip, so no line starts or ends with one */
+    .kit{ font-size:16px; }
+    .kit ul, .kit[data-two] ul{ display:flex; flex-wrap:wrap; gap:6px 0; margin-left:-24px; clip-path:inset(0 0 0 24px); }
+    .kit li{ position:relative; padding-left:24px; }
+    .kit li::before{ content:""; position:absolute; left:10px; top:.62em; width:4px; height:4px; border-radius:50%; background:#4a4c59; }
   }
 
   /* ---------- certificates: plain text, the same card language ---------- */
@@ -917,21 +912,6 @@
   .cred-verify:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
   @media (hover:hover) and (pointer:fine){ .cred-verify:hover{ background:#f1f2f4; color:#0b0b0d; border-color:#f1f2f4; } }
   @media (max-width:860px){ .kit2{ grid-template-columns:minmax(0,1fr); } .creds-list{ grid-template-columns:minmax(0,1fr); } .kit2-card, .cred{ padding:22px 20px 24px; } }
-  /* the light that draws the lines when the section arrives. It is there only while it moves */
-  .skill-light{ position:absolute; left:0; top:0; z-index:1; width:1px; height:1px; opacity:0; pointer-events:none; }
-  .skill-light::after{ content:""; position:absolute; left:-2px; top:-2px; width:5px; height:5px; border-radius:50%; background:#fff; box-shadow:0 0 14px 3px var(--accent); }
-  .skill-light b{ position:absolute; right:0; top:0; width:200px; height:1px; background:linear-gradient(90deg, rgba(109,179,255,0), var(--accent)); transform-origin:100% 50%; }
-  .skill-light.down b{ right:auto; left:0; top:auto; bottom:0; width:1px; height:120px; background:linear-gradient(rgba(109,179,255,0), var(--accent)); transform-origin:50% 100%; }
-  .skill-row.wait::before{ transform:scaleX(0); }
-  .skill-col.wait::before{ transform:scaleY(0); }
-  .skill-col.wait :is(h3, .skill-tool, li){ opacity:0; }
-  .skill-col.draws{ clip-path:inset(0 -40px -40px); }
-  .skill-col.draws li{ position:relative; }
-  .skill-flash{ position:absolute; inset:0; font:inherit; color:#fff; text-shadow:0 0 18px rgba(109,179,255,.95); opacity:0; pointer-events:none; }
-  /* with a mouse: the line above the column you point at is lit, and the light follows you from column to column */
-  .skill-beam{ position:absolute; left:0; top:0; height:1px; opacity:0; pointer-events:none; background:linear-gradient(90deg, rgba(109,179,255,0), var(--accent) 50%, rgba(109,179,255,0)); transition:transform .6s var(--ease-drawer), opacity .35s ease; }
-  .skill-beam::after{ content:""; position:absolute; left:0; right:0; top:1px; height:110px; background:radial-gradient(50% 100% at 50% 0, rgba(109,179,255,.1), rgba(109,179,255,0)); }
-  .skill-beam.on{ opacity:1; }
 
   /* ---------- about: text and links share the width and the height ---------- */
   #about{ padding-bottom:120px; }
@@ -1003,6 +983,29 @@
   }
 
   /* certificate rows behave like the About links: white on hover, normal otherwise */
+  /* a learning path: one card, one View, and the whole card opens it */
+  .cred-path{ position:relative; scroll-margin-top:110px; }
+  .cred-path .cred-verify{ flex:none; }
+  .cred-story{ margin-top:16px; font-size:16px; line-height:1.65; color:#a9abb8; text-wrap:pretty; }
+  .cred-story b{ color:#fff; font-weight:650; }
+  .cred-chips{ list-style:none; display:flex; flex-wrap:wrap; gap:7px; margin-top:18px; padding-top:18px; border-top:1px solid #23242c; }
+  .cred-chips li{ font-size:13.5px; line-height:1; padding:8px 11px; border-radius:8px; color:#e4e5ec; background:#17181e; border:1px solid #2a2b34; }
+  /* the skills of a card: a light runs along the line and they rise behind it, once; under the pointer they lift in a small wave */
+  .cred-path .cred-verify::after{ z-index:1; }
+  .cred-chips, .cred-chips li{ position:relative; }
+  .cred-chips.wait li{ opacity:0; }
+  @media (prefers-reduced-motion:no-preference){
+    .cred-chips.go::before{ content:""; position:absolute; left:0; top:-1px; width:34%; height:1px; opacity:0; background:linear-gradient(90deg,transparent,#6db3ff 80%,#fff); animation:chipLight 1s cubic-bezier(.65,0,.35,1) both; }
+    .cred-chips.go li{ animation:chipIn .6s cubic-bezier(.23,1,.32,1) both; animation-delay:calc(.16s + var(--i,0) * 60ms); }
+    .cred-chips.go li::after{ content:""; position:absolute; inset:-1px; border-radius:8px; border:1px solid #6db3ff; background:rgba(109,179,255,.14); opacity:0; pointer-events:none; animation:chipGlow 1s ease-out both; animation-delay:calc(.22s + var(--i,0) * 60ms); }
+  }
+  @keyframes chipLight{ 0%{ opacity:0; transform:none; } 18%, 80%{ opacity:1; } 100%{ opacity:0; transform:translateX(194%); } }
+  @keyframes chipIn{ from{ opacity:0; transform:translateY(14px) scale(.94); } }
+  @keyframes chipGlow{ 0%{ opacity:0; } 25%{ opacity:1; } 100%{ opacity:0; } }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+    .cred-chips li{ transition:transform .2s var(--ease-out), border-color .2s ease, background-color .2s ease; }
+    .cred:hover .cred-chips li{ transform:translateY(-3px); border-color:rgba(109,179,255,.55); background-color:#1a1f29; transition-duration:.35s; transition-delay:calc(var(--i,0) * 28ms); }
+  }
   .cred-badges li{ position:relative; isolation:isolate; min-height:56px; padding-inline:10px; margin-inline:-10px; transition:color .25s ease, padding .4s var(--ease-out); }
   .cred-badges li::before{ content:""; position:absolute; inset:0; z-index:-1; background:#f1f2f4; clip-path:inset(100% 0 0 0); transition:clip-path .4s var(--ease-out); }
   .cred-verify::after{ content:""; position:absolute; inset:0; }
@@ -1435,42 +1438,117 @@
       <div class="eyebrow">Toolkit</div>
       <h2>What I test with</h2>
     </div>
-    <div class="skill-grid">
-      <div class="skill-row">
-        <div class="skill-col">
-          <h3>Automation</h3><p class="skill-tool">Katalon Studio</p>
-          <ul><li><span>Web UI automation</span></li><li><span>Mobile automation (Android &amp; iOS)</span></li><li><span>Data-driven testing</span></li><li><span>Object repository</span></li><li><span>Custom keywords</span></li><li><span>Test suites</span></li><li><span>Groovy</span></li><li><span>Playwright (Currently learning)</span></li></ul>
-        </div>
-        <div class="skill-col">
-          <h3>API</h3><p class="skill-tool">Postman</p>
-          <ul><li><span>REST API testing</span></li><li><span>HTTP methods &amp; status codes</span></li><li><span>Headers &amp; parameters</span></li><li><span>API test automation</span></li><li><span>Collections &amp; environments</span></li><li><span>Pre-request &amp; test scripts</span></li><li><span>JavaScript assertions</span></li><li><span>JSON response validation</span></li><li><span>Authentication &amp; authorization</span></li></ul>
-        </div>
-        <div class="skill-col">
-          <h3>Performance</h3><p class="skill-tool">JMeter</p>
-          <ul><li><span>Load testing</span></li><li><span>Stress testing</span></li><li><span>Results analysis</span></li></ul>
-        </div>
-        <div class="skill-col">
-          <h3>Test design</h3><p class="skill-tool">Techniques</p>
-          <ul><li><span>Test planning</span></li><li><span>Requirements &amp; acceptance criteria</span></li><li><span>Test case design</span></li><li><span>Test scenarios &amp; coverage</span></li><li><span>Risk-based testing</span></li><li><span>Equivalence partitioning</span></li><li><span>Boundary value analysis</span></li><li><span>State transition</span></li><li><span>Defect lifecycle</span></li><li><span>Bug &amp; test execution reports</span></li><li><span>Root cause analysis</span></li><li><span>Production issue investigation</span></li><li><span>SDLC · STLC</span></li><li><span>Agile · Scrum</span></li></ul>
-        </div>
+    <div class="kits">
+      <div class="kit">
+        <i class="kit-line" aria-hidden="true"></i>
+        <div class="kit-name"><h3>Automation</h3> <p>Katalon Studio</p></div>
+        <ul>
+          <li><span>Web UI automation</span></li>
+          <li><span>Mobile automation (Android &amp; iOS)</span></li>
+          <li><span>Data-driven testing</span></li>
+          <li><span>Object repository</span></li>
+          <li><span>Custom keywords</span></li>
+          <li><span>Test suites</span></li>
+          <li><span>Groovy</span></li>
+          <li><span>Playwright (Currently learning)</span></li>
+        </ul>
       </div>
-      <div class="skill-row">
-        <div class="skill-col">
-          <h3>Test types</h3><p class="skill-tool">Manual</p>
-          <ul><li><span>Functional</span></li><li><span>Regression</span></li><li><span>Smoke &amp; sanity</span></li><li><span>Exploratory</span></li><li><span>End-to-end</span></li><li><span>Integration</span></li><li><span>UI &amp; usability</span></li><li><span>Cross-browser</span></li><li><span>Full mobile testing (iOS &amp; Android)</span></li><li><span>Real devices, emulators &amp; simulators</span></li><li><span>Localization</span></li><li><span>Accessibility</span></li><li><span>Security (Basic)</span></li><li><span>UAT support</span></li></ul>
-        </div>
-        <div class="skill-col">
-          <h3>Data</h3><p class="skill-tool">SQL</p>
-          <ul><li><span>Database testing</span></li><li><span>Data validation</span></li><li><span>Queries (SELECT, JOIN, GROUP BY)</span></li><li><span>Aggregate functions (COUNT, SUM, AVG)</span></li></ul>
-        </div>
-        <div class="skill-col">
-          <h3>Bug tracking tool</h3>
-          <ul><li><span>Jira</span></li><li><span>Azure Boards</span></li><li><span>Trello</span></li></ul>
-        </div>
-        <div class="skill-col">
-          <h3>Tools &amp; tech</h3>
-          <ul><li><span>TestRail</span></li><li><span>Confluence</span></li><li><span>Excel &amp; Google Sheets</span></li><li><span>TestFlight</span></li><li><span>JavaScript</span></li><li><span>HTML / CSS</span></li><li><span>Git &amp; GitHub (Basic)</span></li><li><span>CI/CD (Basic)</span></li></ul>
-        </div>
+      <div class="kit">
+        <i class="kit-line" aria-hidden="true"></i>
+        <div class="kit-name"><h3>API</h3> <p>Postman</p></div>
+        <ul>
+          <li><span>REST API testing</span></li>
+          <li><span>HTTP methods &amp; status codes</span></li>
+          <li><span>Headers &amp; parameters</span></li>
+          <li><span>API test automation</span></li>
+          <li><span>Collections &amp; environments</span></li>
+          <li><span>Pre-request &amp; test scripts</span></li>
+          <li><span>JavaScript assertions</span></li>
+          <li><span>JSON response validation</span></li>
+          <li><span>Authentication &amp; authorization</span></li>
+        </ul>
+      </div>
+      <div class="kit">
+        <i class="kit-line" aria-hidden="true"></i>
+        <div class="kit-name"><h3>Performance</h3> <p>JMeter</p></div>
+        <ul>
+          <li><span>Load testing</span></li>
+          <li><span>Stress testing</span></li>
+          <li><span>Results analysis</span></li>
+        </ul>
+      </div>
+      <div class="kit">
+        <i class="kit-line" aria-hidden="true"></i>
+        <div class="kit-name"><h3>Test design</h3> <p>Techniques</p></div>
+        <ul>
+          <li><span>Test planning</span></li>
+          <li><span>Requirements &amp; acceptance criteria</span></li>
+          <li><span>Test case design</span></li>
+          <li><span>Test scenarios &amp; coverage</span></li>
+          <li><span>Risk-based testing</span></li>
+          <li><span>Equivalence partitioning</span></li>
+          <li><span>Boundary value analysis</span></li>
+          <li><span>State transition</span></li>
+          <li><span>Defect lifecycle</span></li>
+          <li><span>Bug &amp; test execution reports</span></li>
+          <li><span>Root cause analysis</span></li>
+          <li><span>Production issue investigation</span></li>
+          <li><span>SDLC · STLC</span></li>
+          <li><span>Agile · Scrum</span></li>
+        </ul>
+      </div>
+      <div class="kit">
+        <i class="kit-line" aria-hidden="true"></i>
+        <div class="kit-name"><h3>Test types</h3> <p>Manual</p></div>
+        <ul>
+          <li><span>Functional</span></li>
+          <li><span>Regression</span></li>
+          <li><span>Smoke &amp; sanity</span></li>
+          <li><span>Exploratory</span></li>
+          <li><span>End-to-end</span></li>
+          <li><span>Integration</span></li>
+          <li><span>UI &amp; usability</span></li>
+          <li><span>Cross-browser</span></li>
+          <li><span>Full mobile testing (iOS &amp; Android)</span></li>
+          <li><span>Real devices, emulators &amp; simulators</span></li>
+          <li><span>Localization</span></li>
+          <li><span>Accessibility</span></li>
+          <li><span>Security (Basic)</span></li>
+          <li><span>UAT support</span></li>
+        </ul>
+      </div>
+      <div class="kit" data-two>
+        <i class="kit-line" aria-hidden="true"></i>
+        <div class="kit-name"><h3>Data</h3> <p>SQL</p></div>
+        <ul>
+          <li><span>Database testing</span></li>
+          <li><span>Data validation</span></li>
+          <li><span>Queries (SELECT, JOIN, GROUP BY)</span></li>
+          <li><span>Aggregate functions (COUNT, SUM, AVG)</span></li>
+        </ul>
+      </div>
+      <div class="kit">
+        <i class="kit-line" aria-hidden="true"></i>
+        <div class="kit-name"><h3>Bug tracking tool</h3></div>
+        <ul>
+          <li><span>Jira</span></li>
+          <li><span>Azure Boards</span></li>
+          <li><span>Trello</span></li>
+        </ul>
+      </div>
+      <div class="kit">
+        <i class="kit-line" aria-hidden="true"></i>
+        <div class="kit-name"><h3>Tools &amp; tech</h3></div>
+        <ul>
+          <li><span>TestRail</span></li>
+          <li><span>Confluence</span></li>
+          <li><span>Excel &amp; Google Sheets</span></li>
+          <li><span>TestFlight</span></li>
+          <li><span>JavaScript</span></li>
+          <li><span>HTML / CSS</span></li>
+          <li><span>Git &amp; GitHub (Basic)</span></li>
+          <li><span>CI/CD (Basic)</span></li>
+        </ul>
       </div>
     </div>
   </div>
@@ -1489,32 +1567,32 @@
         <header class="cred-head"><div><h3>B.A. Finance &amp; Banking</h3><p class="cred-by">Al al-Bayt University</p></div><span class="cred-kind">Degree</span></header>
         
       </article>
-      <article class="cred" style="--o:4">
-        <header class="cred-head"><div><h3>SQL &amp; Databases</h3><p class="cred-by">LinkedIn Learning, 5 course certificates</p></div></header>
-        <p class="cred-line">From how a table is designed to why a query is slow, with SQL for testers along the way.</p>
-        <ul class="cred-badges"><li><span>Programming Foundations: Databases</span><a class="cred-verify" href="certificates/programming-foundations-databases.pdf" target="_blank" rel="noopener" aria-label="View the Programming Foundations: Databases certificate (PDF)">View<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>Learning SQL Programming</span><a class="cred-verify" href="certificates/learning-sql-programming.pdf" target="_blank" rel="noopener" aria-label="View the Learning SQL Programming certificate (PDF)">View<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>SQL Essential Training</span><a class="cred-verify" href="certificates/sql-essential-training.pdf" target="_blank" rel="noopener" aria-label="View the SQL Essential Training certificate (PDF)">View<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>SQL for Testers</span><a class="cred-verify" href="certificates/sql-for-testers.pdf" target="_blank" rel="noopener" aria-label="View the SQL for Testers certificate (PDF)">View<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>Advanced SQL for Query Tuning &amp; Performance Optimization</span><a class="cred-verify" href="certificates/advanced-sql-query-tuning.pdf" target="_blank" rel="noopener" aria-label="View the Advanced SQL for Query Tuning and Performance Optimization certificate (PDF)">View<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li></ul>
+      <article class="cred cred-path" id="sql-path" style="--o:4">
+        <header class="cred-head"><div><h3>SQL &amp; Databases</h3><p class="cred-by">Learning path, 5 LinkedIn Learning certificates</p></div><a class="cred-verify" href="sql-path.html" aria-label="View the 5 SQL &amp; Databases certificates">View<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></header>
+        <p class="cred-story">Five courses that take SQL from <b>database design</b> to <b>query tuning</b>. I learned to plan tables and their relationships, write queries that join and group data from many tables, and use SQL for <b>database testing</b>: checking saved data, creating test data and testing constraints.</p>
+        <ul class="cred-chips" aria-label="Main skills in SQL &amp; Databases"><li>Database design</li><li>SELECT and JOIN</li><li>GROUP BY and HAVING</li><li>Subqueries</li><li>Data integrity</li><li>Test data</li><li>Transactions</li><li>Indexes</li><li>Execution plans</li></ul>
       </article>
-      <article class="cred" style="--o:6">
-        <header class="cred-head"><div><h3>Claude Academy</h3><p class="cred-by">Anthropic, 5 course completion badges</p></div></header>
-        <p class="cred-line">From Claude basics to building with Claude Code, then teaching AI fluency to others.</p>
-        <ul class="cred-badges"><li><span>Claude 101</span><a class="cred-verify" href="https://academy.claude.com/verify/cebbae385f00241f0f0a3b0e8da1c3a3" target="_blank" rel="noopener" aria-label="Verify Claude 101">Verify<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>Claude Code 101</span><a class="cred-verify" href="https://academy.claude.com/verify/a9e18f8baff747b7b77eee10f0e5e6b3" target="_blank" rel="noopener" aria-label="Verify Claude Code 101">Verify<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>Claude Code in action</span><a class="cred-verify" href="https://academy.claude.com/verify/c4d12199f3b4000d8a6eb68338061e4f" target="_blank" rel="noopener" aria-label="Verify Claude Code in action">Verify<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>AI Fluency for builders</span><a class="cred-verify" href="https://academy.claude.com/verify/41ac5afec701445e8ee2206c82afebcf" target="_blank" rel="noopener" aria-label="Verify AI Fluency for builders">Verify<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>Teaching AI Fluency</span><a class="cred-verify" href="https://academy.claude.com/verify/e00dcbb95bd907c47bce31e8e4c4c399" target="_blank" rel="noopener" aria-label="Verify Teaching AI Fluency">Verify<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li></ul>
+      <article class="cred cred-path" id="claude-path" style="--o:6">
+        <header class="cred-head"><div><h3>Claude Academy</h3><p class="cred-by">Learning path, 5 completion badges from Anthropic</p></div><a class="cred-verify" href="claude-path.html" aria-label="View the 5 Claude Academy badges">View<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></header>
+        <p class="cred-story">Five courses on working with AI and <b>checking the result</b>. I learned to give clear goals and context, plan and run work in <b>Claude Code</b>, write <b>acceptance tests</b> before the code, and verify what an agent did on its own. The last course is about teaching these habits to others.</p>
+        <ul class="cred-chips" aria-label="Main skills in Claude Academy"><li>Claude Code</li><li>Acceptance tests</li><li>Plan Mode</li><li>Permissions and hooks</li><li>MCP servers</li><li>Subagents</li><li>Evaluating AI work</li><li>4D Framework</li></ul>
       </article>
       </div>
       <div class="cred-col">
       <article class="cred" style="--o:2">
         <header class="cred-head"><div><h3>Software Quality Assurance Engineering</h3><p class="cred-by">Princess Sumaya University</p></div></header>
-        <p class="cred-line">Testing by hand first, then automating it. Both halves of the job, from the same program.</p>
-        <ol class="cred-modules"><li><h4><span>Software Quality Assurance (Manual)</span></h4><ul class="cred-points"><li>Software testing fundamentals and the QA lifecycle</li><li>Test case design and defect management practices</li><li>Hands-on testing exercises across real-world scenarios</li></ul></li><li><h4><span>Software Quality Assurance Engineering (Automation)</span></h4></li></ol>
+        <p class="cred-story">Testing by hand first, then automating it. <b>Manual</b> covered testing fundamentals, <b>test case design</b> and defect management, with exercises on real-world scenarios. <b>Automation</b> covered web and mobile tests in <b>Katalon Studio</b> and API testing in Postman.</p>
+        <ul class="cred-chips" aria-label="Main skills in Software Quality Assurance Engineering"><li>QA lifecycle</li><li>Test case design</li><li>Defect management</li><li>Katalon Studio</li><li>Groovy</li><li>API testing</li><li>Postman</li><li>Android Emulator</li><li>iOS Simulator</li></ul>
       </article>
       <article class="cred" style="--o:3">
         <header class="cred-head"><div><h3>ISTQB Foundation Level (CTFL)</h3><p class="cred-by">Certified Tester, Foundation Level</p></div><span class="cred-status">In progress</span></header>
-        <p class="cred-line">Studying the standard terms and techniques that QA teams share.</p>
-        <ul class="cred-points"><li>Core testing principles and the fundamental test process</li><li>Static and dynamic testing techniques</li><li>Test management, tools, and industry-standard terminology</li></ul>
+        <p class="cred-story">Studying the standard terms and techniques that QA teams share, from <b>testing principles</b> to <b>static and dynamic testing</b> and <b>test design techniques</b>.</p>
+        <ul class="cred-chips" aria-label="Main skills in ISTQB Foundation Level (CTFL)"><li>Test process</li><li>Test levels and types</li><li>Test management</li><li>Testing tools</li><li>Standard terminology</li></ul>
       </article>
-      <article class="cred" style="--o:5">
-        <header class="cred-head"><div><h3>Agile Project Management with Jira Cloud</h3><p class="cred-by">LinkedIn Learning, 3 course certificates</p></div></header>
-        <p class="cred-line">From setting up a board to automating the work that moves across it.</p>
-        <ul class="cred-badges"><li><span>Projects, Boards, and Issues</span><a class="cred-verify" href="certificates/jira-cloud-1-projects-boards-issues.pdf" target="_blank" rel="noopener" aria-label="View the Projects, Boards, and Issues certificate (PDF)">View<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>Lean and Agile Processes</span><a class="cred-verify" href="certificates/jira-cloud-2-lean-agile-processes.pdf" target="_blank" rel="noopener" aria-label="View the Lean and Agile Processes certificate (PDF)">View<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li><li><span>Advanced Topics</span><a class="cred-verify" href="certificates/jira-cloud-3-advanced-topics.pdf" target="_blank" rel="noopener" aria-label="View the Advanced Topics certificate (PDF)">View<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></li></ul>
+      <article class="cred cred-path" id="jira-path" style="--o:5">
+        <header class="cred-head"><div><h3>Agile Project Management with Jira Cloud</h3><p class="cred-by">Learning path, 3 LinkedIn Learning certificates</p></div><a class="cred-verify" href="jira-path.html" aria-label="View the 3 Agile Project Management with Jira Cloud certificates">View<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></header>
+        <p class="cred-story">From setting up a board to following a whole project. I learned to set up <b>scrum</b> and <b>kanban</b> work in <b>Jira Cloud</b> and to find issues with <b>JQL</b>.</p>
+        <ul class="cred-chips" aria-label="Main skills in Agile Project Management with Jira Cloud"><li>Boards</li><li>Issues</li><li>Epics</li><li>Velocity</li><li>Filters</li><li>Dashboards</li></ul>
       </article>
       </div>
     </div>
@@ -1816,6 +1894,24 @@
   })();
 </script>
 <script>
+  // certificates: the skills of a card come in once, when they are on the screen. Without this script they are simply there.
+  (function(){
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = new IntersectionObserver(function(l){
+      l.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var u = e.target, last = u.lastElementChild; io.unobserve(u);
+        u.classList.add('go'); u.classList.remove('wait');
+        last.addEventListener('animationend', function end(ev){ if (ev.pseudoElement !== '::after') return; last.removeEventListener('animationend', end); u.classList.remove('go'); });
+      });
+    }, { threshold:.4, rootMargin:'0px 0px -6% 0px' });
+    document.querySelectorAll('.cred-chips').forEach(function(u){
+      Array.prototype.forEach.call(u.children, function(li, i){ li.style.setProperty('--i', i); });
+      u.classList.add('wait'); io.observe(u);
+    });
+  })();
+</script>
+<script>
   // mouse interaction: edge glow, gentle tilt, magnetic buttons
   (function(){
     var fine = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -1848,57 +1944,23 @@
 
     var mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', function(){
-      // skills: a light runs along the line and draws it, falls down every divider, the titles come out from behind the line, and each skill lights up as the light passes it. Once; then nothing of it is left.
-      // everything is measured first and then handed to the browser in one go, so it stays smooth while the page moves
-      var cols = gsap.utils.toArray('.skill-col'), lines = gsap.utils.toArray('.skill-row'), RUN = 'cubic-bezier(.65,0,.35,1)', FALL = 'cubic-bezier(.37,0,.63,1)', LAND = 'cubic-bezier(.165,.84,.44,1)';
-      // when each light passes a point on its way (0 is the start, 1 is the end)
-      function runs(v){ return v < .5 ? Math.cbrt(v / 4) : 1 - Math.cbrt((1 - v) / 4); }
-      function falls(v){ return Math.acos(1 - 2 * v) / Math.PI; }
-      function draw(group){
-        var row = group[0].parentNode, grid = row.parentNode, W = row.offsetWidth, y = row.offsetTop + group[0].offsetTop, D = Math.min(950, 500 + W / 2.6), moves = [], extra = [];
-        var plan = group.map(function(c){ var h = c.offsetHeight, x = c.offsetLeft; return { c:c, x:x, h:h, at:D * runs(x / W), time:500 + Math.min(400, h), items:[].map.call(c.querySelectorAll('li'), function(li){ return { li:li, m:(li.offsetTop + li.offsetHeight / 2) / h }; }) }; });
-        function move(e, frames, time, wait, ease, of){ moves.push(e.animate(frames, { duration:time, delay:wait || 0, easing:ease || 'linear', fill:'backwards', pseudoElement:of || null })); }
-        function add(tag, cls, into){ var e = document.createElement(tag); e.className = cls; e.setAttribute('aria-hidden', 'true'); into.appendChild(e); extra.push(e); return e; }
-        function light(x, x2, y2, time, wait, ease, tail){
-          var down = y2 !== y, i = add('i', 'skill-light' + (down ? ' down' : ''), grid), b = i.appendChild(document.createElement('b')), S = down ? 'scaleY(' : 'scaleX(', end = time + 300;
-          i.style.transform = 'translate(' + x2 + 'px,' + y2 + 'px)'; move(i, [{ transform:'translate(' + x + 'px,' + y + 'px)' }, { transform:i.style.transform }], time, wait, ease);
-          move(i, [{ opacity:0 }, { opacity:1, offset:120 / end }, { opacity:1, offset:(time - 80) / end }, { opacity:0 }], end, wait);
-          move(b, [{ transform:S + '0)' }, { transform:S + tail + ')', offset:.48 }, { transform:S + tail + ')', offset:.6 }, { transform:S + '0)' }], time * 1.05, wait);
-        }
-        light(0, W, y, D, 0, RUN, Math.min(1, W / 700).toFixed(2));
-        if (group[0] === row.children[0]){ row.classList.remove('wait'); move(row, [{ transform:'scaleX(0)' }, { transform:'scaleX(1)' }], D, 0, RUN, '::before'); }
-        plan.forEach(function(p, k){
-          p.c.classList.remove('wait'); p.c.classList.add('draws');
-          if (k){ light(p.x, p.x, y + p.h, p.time, p.at, FALL, 1); move(p.c, [{ transform:'scaleY(0)' }, { transform:'scaleY(1)' }], p.time, p.at, FALL, '::before'); }
-          p.c.querySelectorAll('h3, .skill-tool').forEach(function(h){ move(h, [{ transform:'translateY(-96px)' }, { transform:'none' }], 750, p.at + 60, LAND); });
-          p.items.forEach(function(q){
-            var t = p.at + p.time * falls(q.m), flash = add('b', 'skill-flash', q.li); flash.textContent = q.li.firstElementChild.textContent;
-            move(q.li, [{ transform:'translateX(-10px)' }, { transform:'none' }], 550, t, LAND); move(q.li, [{ opacity:0 }, { opacity:1 }], 300, t);
-            move(flash, [{ opacity:1 }, { opacity:0 }], 700, t + 200, 'cubic-bezier(.45,0,.55,1)');
-          });
-        });
-        Promise.all(moves.map(function(a){ return a.finished; })).catch(function(){}).then(function(){ extra.forEach(function(e){ e.remove(); }); group.forEach(function(c){ c.classList.remove('draws'); c.drawn = true; }); });
+      // skills: the light of the certificate cards runs along the line, the name comes in, then the skills brighten one after another in reading order. Once, in under two seconds.
+      var kits = gsap.utils.toArray('.kit');
+      function parts(k){ return { line:k.querySelector('.kit-line'), name:k.querySelector('.kit-name'), li:k.querySelectorAll('li') }; }
+      kits.forEach(function(k){ var p = parts(k); gsap.set([p.name, p.li], { opacity:0 }); });
+      function drawKit(k, wait){
+        var p = parts(k);
+        p.line.style.setProperty('--d', wait + 's'); p.line.classList.add('go');
+        p.line.addEventListener('animationend', function(){ p.line.classList.remove('go'); p.line.removeAttribute('style'); }, { once:true });
+        gsap.timeline({ delay:wait, onComplete:function(){ gsap.set([p.name, p.li], { clearProps:'all' }); } })
+          .to(p.name, { opacity:1, duration:.45, ease:'power2.out' }, .15)
+          .to(p.li, { opacity:1, duration:.5, ease:'power1.out', stagger:{ amount:Math.min(.55, p.li.length * .06) } }, .35);
       }
-      lines.concat(cols).forEach(function(e){ e.classList.add('wait'); });
-      ScrollTrigger.batch(cols, { start:'top 82%', once:true, onEnter:function(l){
-        var groups = []; l.forEach(function(c){ var g = groups[groups.length - 1]; if (g && g[0].parentNode === c.parentNode && g[0].offsetTop === c.offsetTop) g.push(c); else groups.push([c]); }); groups.forEach(draw);
-      } });
+      ScrollTrigger.batch(kits, { start:'top 84%', once:true, onEnter:function(l){ l.forEach(function(k, i){ drawKit(k, Math.min(i * .1, .4)); }); } });
       gsap.utils.toArray('.app-line i').forEach(function(l){
         gsap.fromTo(l, { scaleX:0 }, { scaleX:1, ease:'none', scrollTrigger:{ trigger:l.parentNode, start:'top 92%', end:'top 38%', scrub:.4 } });
       });
       gsap.utils.toArray('.reach').forEach(function(u){ gsap.from(u.children, { y:20, autoAlpha:0, duration:.6, stagger:.07, ease:'power3.out', scrollTrigger:{ trigger:u, start:'top 86%', once:true } }); });
-      return function(){ lines.concat(cols).forEach(function(e){ e.classList.remove('wait'); }); };
-    });
-    mm.add('(prefers-reduced-motion: no-preference) and (hover:hover) and (pointer:fine) and (min-width:861px)', function(){
-      var undo = [];
-      gsap.utils.toArray('.skill-row').forEach(function(row){
-        var beam = document.createElement('i'); beam.className = 'skill-beam'; beam.setAttribute('aria-hidden', 'true'); row.parentNode.appendChild(beam); undo.push(function(){ beam.remove(); });
-        Array.prototype.forEach.call(row.querySelectorAll('.skill-col'), function(c){
-          c.addEventListener('pointerenter', function(){ if (!c.drawn) return; if (!beam.classList.contains('on')) beam.style.transitionDuration = '0s, .35s'; beam.style.top = row.offsetTop + 'px'; beam.style.width = c.offsetWidth + 'px'; beam.style.transform = 'translateX(' + c.offsetLeft + 'px)'; beam.offsetWidth; beam.style.transitionDuration = ''; beam.classList.add('on'); });
-        });
-        row.addEventListener('pointerleave', function(){ beam.classList.remove('on'); });
-      });
-      return function(){ undo.forEach(function(f){ f(); }); };
     });
     addEventListener('load', function(){ ScrollTrigger.refresh(); });
   });

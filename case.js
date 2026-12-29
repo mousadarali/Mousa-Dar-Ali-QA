@@ -91,8 +91,8 @@
 
   // ---------- the first phone: it swipes from one screen to the next, like the phones on the main page ----------
   (function(){
-    var screen = hero.querySelector('.screen'), phone = hero.querySelector('.phone'), list = (screen.dataset.more || '').split(' ').filter(Boolean);
-    var imgs = [screen.querySelector('img')], now = 0, busy = false, seen = true, touched = false, beat = 0;
+    var screen = hero.querySelector('.screen'), phone = hero.querySelector('.phone'), list = (screen && screen.dataset.more || '').split(' ').filter(Boolean);
+    var imgs = [screen && screen.querySelector('img')], now = 0, busy = false, seen = true, touched = false, beat = 0;
     if (!list.length || !imgs[0].animate) return;
     function get(i){
       if (!imgs[i]){ var m = new Image(600, 1246); m.alt = ''; m.src = list[i - 1]; screen.appendChild(m); imgs[i] = m; }
